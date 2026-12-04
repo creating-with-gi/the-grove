@@ -1,0 +1,93 @@
+# Decisions & the thinking behind them
+
+I'm keeping this log because I want to remember why I made certain decisions, especially when the project looks completely different a year from now.
+
+Some decisions will work out. Some probably won't. I'll document both.
+
+---
+
+## Decision 001 — Expand beyond AEO
+
+**What I was questioning**
+
+Do I want to specialize in AI visibility, or do I want to understand the bigger picture of how businesses interact with their customers?
+
+**What I decided**
+
+Expand the curriculum to include customer intelligence, customer experience, business analysis and consulting. Keep AEO as a developing specialization.
+
+**Why**
+
+I want to understand the problem before deciding which solution to recommend. AI visibility may be relevant to some businesses, but it won't address every customer or operational problem.
+
+**Status:** Adopted. Long-term service direction is still developing.
+
+---
+
+## Decision 002 — Revisit the curriculum before advancing
+
+**What I noticed**
+
+I was completing assignments but needed additional instruction to understand some of the concepts behind them.
+
+**What I was questioning**
+
+If I need AI to explain every step of an assignment, am I actually learning how to perform the work independently?
+
+**What I decided**
+
+Request a comprehensive curriculum audit and strengthen the foundational lessons before advancing.
+
+**Why**
+
+I want to be able to explain my reasoning, defend my recommendations and recognize when I don't have enough information.
+
+Completing the course alone won't demonstrate that.
+
+**Status:** Curriculum revisions in progress.
+
+---
+
+## Decision 003 — Start with a smaller consulting service
+
+**What I was considering**
+
+Building an agency that offers customer intelligence, growth strategy and AI-powered business solutions.
+
+**What I decided**
+
+Start by developing and validating a limited Customer Clarity Audit.
+
+**Why**
+
+There are several skills I still need to develop before I can confidently offer more complex services.
+
+Starting with a smaller engagement gives me an opportunity to test the service, understand client expectations and evaluate how much work goes into delivering it.
+
+**What I still need to find out**
+
+- Whether businesses recognize the problem I'm investigating.
+- Whether they're willing to pay for the service.
+- How long the audit takes to complete.
+- Whether the recommendations are useful and actionable.
+- Whether the service can eventually become profitable.
+
+**Status:** Proposed. Pricing and demand have not been validated.
+
+---
+
+## Decision 004 — Preserve the project outside of AI platforms
+
+**What I was questioning**
+
+What happens to everything I've built if I stop paying for the AI platform I used to create it?
+
+**What I decided**
+
+Maintain portable backups, preserve the documentation and start learning GitHub.
+
+**Why**
+
+I want to be able to access, understand and continue developing my own project regardless of which AI tools I'm using.
+
+**Status:** In progress.
