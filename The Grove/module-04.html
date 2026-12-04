@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 — Think like an analyst — the grove</title>
+<meta name="description" content="Clean, count, name the denominator, and write findings you can trace — including the ones that don't fit.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">skip to the page</a>
+<header class="site-head">
+  <a class="brand stop-first" href="index.html">the <em>Grove</em></a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="stop-first" href="index.html">home</a>
+    <a class="stop-first" href="lessons.html">lessons</a>
+    <a class="stop-first" href="homework.html">practice</a>
+    <a class="stop-first" href="tracker.html">progress</a>
+  </nav>
+</header>
+<main class="mod" id="main">
+  <section class="mod-head">
+    <p class="eyebrow">module 04 · phase 3 · analyze</p>
+    <h1>Think like an analyst</h1>
+    <p class="mod-tag">Clean it, count it, name the denominator, then write what the count can actually support.</p>
+    <p class="reading">two sittings · 14 parts · 25 minutes to read, 2 hours with the sheet</p>
+  </section>
+
+  <section class="timer-wrap" aria-label="timer">
+    <div class="timer" id="timer" data-module="p04">
+      <div class="timer-left">
+        <span class="timer-label">time on this one</span>
+        <span class="timer-clock" id="clock" role="timer" aria-label="time on this page">00:00</span>
+      </div>
+      <div class="timer-actions">
+        <button class="btn primary" id="tstart" type="button">start the clock</button>
+        <button class="btn" id="tstop" type="button" hidden>stop &amp; log it</button>
+      </div>
+    </div>
+    <p class="timer-note" id="tnote" aria-live="polite">Nothing counted yet. Start when you actually start reading.</p>
+  </section>
+
+  <section class="mod-body">
+<details class="legend">
+  <summary><span class="legend-tags" aria-hidden="true"><span class="tag">F</span><span class="tag">O</span><span class="tag">H</span><span class="tag">HO</span></span> evidence legend · keep it where you can see it</summary>
+  <div class="legend-body">
+    <ul><li><strong>[F] Verified fact.</strong> Checked against an authoritative source for that exact claim. Save the source, date and scope.</li><li><strong>[O] Observed evidence.</strong> What you saw, heard or measured under stated conditions. A review records someone's account; an AI answer records what the run displayed. Neither verifies its claims.</li><li><strong>[H] Hypothesis.</strong> What you think the evidence might mean. Say how you'd check it. “Not checked” is allowed.</li><li><strong>[HO] Hypothetical outcome.</strong> What could happen if the idea holds. Name the condition and how you'd measure it. Never put it in the results column.</li></ul>
+    <p>Label each claim. Add row IDs and a limit to each finding. In a <strong>Hypothetical example</strong>, <strong>[O, simulated]</strong> is not real evidence. Leave [F] out if there isn't one.</p>
+  </div>
+</details>
+
+<aside class="callout" aria-label="note"><p><strong>A count is not a cause.</strong> Six of twenty-four rows mention cancellation. That supports "six of the twenty-four observations I collected mention cancellation". It does not support "25% of buyers struggle" or "cancellation confusion causes churn". The gap between those sentences is this whole page.</p></aside>
+
+<section class="frame card" aria-labelledby="fb-04">
+  <h2 id="fb-04">Before you start</h2>
+  <p class="phase-line">Phase 3 · Analyze. The one assignment: Build a customer question map and three evidence-backed findings. <a href="homework.html#phase-3">see it on the practice page</a>.</p>
+  <dl>
+    <dt>prerequisites</dt><dd>Module 03. You need a coded research log with IDs, sources and dates. This page analyses the log you already have; it does not collect a new sample.</dd>
+    <dt>what you'll be able to do</dt><dd>Clean a sheet, count with a denominator, spot missingness, read a pivot, map a journey, and write three findings with alternatives and limits.</dd>
+    <dt>why a business cares</dt><dd>The loudest complaint is not always the first thing to fix. A quieter issue can block a key decision. A defensible count is how you tell the difference.</dd>
+    <dt>your step on the assignment</dt><dd>Clean the log, build the question map, then fill <code>templates/findings.csv</code> — three rows, each traceable.</dd>
+    <dt>the three colours</dt><dd>Green, yellow and red AI use are set out on the <a href="homework.html#colours">practice page</a>.</dd>
+  </dl>
+</section>
+
+<section class="topic"><h2>1 · What you'll be able to do</h2><div class="prose">
+<p>Turn the log into a question map and three findings someone else could trace. Show the counts without making them say more than they do. Then look for the explanation that isn't yours.</p>
+</div></section>
+
+<section class="topic"><h2>2 · The plain version</h2><div class="prose">
+<p>A <strong>journey</strong> is what a person does to get something done. Pick one person, one goal and a few stages: discover, compare, decide, then buy or inquire. Add after-purchase only if it matters.</p>
+<p><strong>Friction</strong> is the extra work, uncertainty or barrier in the way. A hard-to-find answer is an observation. A lost sale is not, unless you can show it.</p>
+<p>You are not trying to prove the business is broken. You are trying to find the smallest true statement that would help someone decide what to do next.</p>
+</div></section>
+
+<section class="topic"><h2>3 · Know your two datasets before you count</h2><div class="prose">
+<p>The course ships two synthetic sales files. They teach different lessons, and one of them cannot support a rate at all.</p>
+<div class="table-wrap">
+<table>
+<caption>what each file can and cannot support</caption>
+<thead><tr><th>File</th><th>What it contains</th><th>What you can say</th><th>What you cannot say</th></tr></thead>
+<tbody>
+<tr><td><code>data/shop-sales-synthetic.csv</code></td><td>42 products with price, channels, photo count, a "views" count and "units sold".</td><td>Comparisons between products on the same column, with the limit stated.</td><td>Conversion, revenue, profit or "what this shop earns". The period and channel behind <em>views</em> and <em>units_sold</em> are not defined in the file.</td></tr>
+<tr><td><code>data/practice-scenario-sales.csv</code></td><td>12 rows of page-level data for a stated 90-day window, with a stated attribution rule and a known tracking gap.</td><td>Counts and shares within that window, funnel steps, and the effect of the gap.</td><td>Anything about the market, causation, profit, or another shop.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Read <code>data/README.md</code> before you use either one. If a dataset has no stated period, you cannot compute a rate from it. That is not a technicality; it is the difference between a finding and a fabrication.</p>
+</div></section>
+
+<section class="topic"><h2>4 · Clean, then count</h2><div class="prose">
+<p>Open Google Sheets. Leave the source log alone. Work in a clean tab.</p>
+<ol>
+<li><strong>One header row, one ID per row.</strong> Trim stray spaces. Use one date format (YYYY-MM-DD).</li>
+<li><strong>Flag duplicates by origin and meaning.</strong> Same review on two sites is one origin. Two people describing the same experience are two rows, one theme.</li>
+<li><strong>Record exclusions.</strong> A row you drop needs a reason in a separate column, not a silent delete.</li>
+<li><strong>Use "unknown" rather than inventing a value.</strong> A blank is not a zero, and a zero is not a blank.</li>
+<li><strong>Keep the primary code single.</strong> One primary topic per included row, so the main count doesn't double-count. Secondary tags go in their own column.</li>
+</ol>
+<p>Then count. If column G is the primary topic, <code>=COUNTIF(Clean!G2:G,A2)</code> counts the label in A2. Count nonblank included IDs for the denominator. Say "mentions in this sample", not "percent of customers".</p>
+
+<h3>Numerator, denominator, claim</h3>
+<div class="table-wrap">
+<table>
+<caption>the same count supports different sentences depending on the denominator</caption>
+<thead><tr><th>Count</th><th>Denominator</th><th>Sentence it supports</th><th>Sentence it does not</th></tr></thead>
+<tbody>
+<tr><td>6 rows mention cancellation</td><td>24 included observations</td><td>"6 of the 24 observations I collected mention cancellation."</td><td>"25% of buyers struggle with cancellation."</td></tr>
+<tr><td>180 orders</td><td>260 checkout starts</td><td>"180 of 260 checkout sessions in this window produced an order."</td><td>"Checkout converts at 69% across the business."</td></tr>
+<tr><td>18 orders</td><td>A 76-day window with a 14-day gap</td><td>"18 orders were recorded in the period covered by tracking."</td><td>"This page underperforms the others." (The gap may explain it.)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Missingness</h3>
+<p><strong>Blank</strong> usually means "not applicable" or "not recorded". <strong>Zero</strong> means "measured, and it was zero". They are different. A tracking gap is a third thing: measured for part of the window.</p>
+<p>In the practice scenario, the checkout row has no add-to-cart value because the action doesn't exist there. Home and support rows have blanks for the same reason. The face masks row has a 14-day gap. If you treat any of those blanks as zero, your funnel is wrong and your finding is wrong.</p>
+<p><strong>Rule:</strong> every chart says its denominator, its window and what was missing. If you cannot state all three, you are not ready to chart.</p>
+</div></section>
+
+<section class="topic"><h2>5 · Pivot, then look</h2><div class="prose">
+<p>Select the headered clean range. Insert → Pivot table. Rows: primary topic. Columns: journey stage. Values: count of nonblank observation IDs (COUNTA). Check the grand total against the number of included rows. Filter source or stage only when you name the filter in the result.</p>
+<p><strong>Worked count from the practice scenario.</strong> Take one page at a time. The <code>Shop all</code> row records 260 add-to-cart sessions against 1,500 product-view sessions: 260 ÷ 1,500 ≈ <strong>17.3%</strong>. The <code>Checkout</code> row records 180 orders attributed to it against 260 checkout starts: 180 ÷ 260 ≈ <strong>69.2%</strong>. Both are page-level shares, scoped to the window and the last-product-page rule — and neither is a benchmark.</p>
+<p><strong>Do not add the order column down the page.</strong> An order is attributed to the last product page the session touched, so one session can appear in several rows. Summing page rows counts some orders more than once and produces a number that describes no one. This file has no storewide order count; say so instead of totalling the column.</p>
+<p><strong>What the numbers do not say:</strong> why anyone left, whether the same people appear in several rows (they may), or what would happen after a change. Those need a different method.</p>
+</div></section>
+
+<section class="topic"><h2>6 · Journey map, then alternative explanations</h2><div class="prose">
+<p>A journey map commonly has five elements: an actor, a scenario and expectations, journey phases, actions/mindsets/emotions, and opportunities <strong><span class="tag">F</span></strong> (NN/g). One actor per map. If you map "customers" you have mapped no one.</p>
+<p><strong>Hypothetical map · online course.</strong> Actor: a working adult comparing courses. Scenario: "Can I fit this in, and is it live?" Phases: discover → compare → decide → enrol → study. At <em>compare</em>: reads the syllabus, looks for a schedule, checks the refund policy. At <em>decide</em>: hesitates over live vs recorded and the time estimate. Opportunities: put the format and weekly time where the comparison happens.</p>
+<p><strong>Now the alternative explanations.</strong> For every finding, write at least one other explanation you have not ruled out:</p>
+<ul>
+<li><strong>Measurement:</strong> the tracking gap, a changed definition, a double-count.</li>
+<li><strong>Selection:</strong> who posts reviews, which platform, who was invited.</li>
+<li><strong>Timing:</strong> seasonality, a launch, a price change, a holiday.</li>
+<li><strong>Mix:</strong> a new product, a new channel, a different customer group.</li>
+<li><strong>Chance:</strong> a small sample with a lot of noise.</li>
+</ul>
+<p><strong>Commercial significance</strong> is the next question: if this is true, does it matter to the decision, and how much? A clarity problem on a page with 12 visits a month is real and probably not first. The same problem on the checkout page is a different conversation. Say which one you have.</p>
+</div></section>
+
+<section class="topic"><h2>7 · The sales exercise, corrected</h2><div class="prose">
+<p><strong>Hypothetical · <span class="tag">O, simulated</span>.</strong> Open <code>data/shop-sales-synthetic.csv</code>. Do not diagnose. Observe.</p>
+<ol>
+<li>Sort by <code>units_sold</code>. Note the five highest and five lowest. Write what you see, with SKUs and counts.</li>
+<li>For each group, write one <em>observation</em>, one <em>hypothesis</em>, one <em>alternative</em>, and one <em>check</em> that could tell them apart.</li>
+<li>Mark anything the file cannot tell you: the period, the channel mix, returns, traffic source, whether the products are comparable.</li>
+</ol>
+<div class="practice-box">
+<h3>Worked example</h3>
+<p><strong>Observation:</strong> TS-033 to TS-037 have 0 photos, 198–336 views each, and 1–4 sales. <strong>Hypothesis:</strong> listings without photos may convert less well. <strong>Alternative:</strong> these may be newer products, or the views may come from a channel where photos matter less. <strong>Check:</strong> list dates, channel breakdown, and a before/after for one listing that gains photos. <strong>Limit:</strong> the file gives no period and no channel for <em>views</em>, so no rate can be computed.</p>
+<p><strong>Not acceptable:</strong> "No photos caused the low sales." That is a diagnosis from a file that cannot support it.</p>
+</div>
+<p>Then run the same observation → hypothesis → check pattern on <code>data/practice-scenario-sales.csv</code>, where you <em>can</em> compute a rate — and where the tracking gap is the point.</p>
+</div></section>
+
+<section class="topic"><h2>8 · Your turn</h2><div class="prose">
+<p>Build the <strong>customer question map and three findings</strong>. Use the same log, not a new sample.</p>
+<p><strong>Map:</strong> stage · question in buyer language · source IDs and count · answer and location (clear / partial / not found / not checked) · friction or access note.</p>
+<p><strong>Three findings</strong> in <code>templates/findings.csv</code>: <code>evidence_ids</code>, <code>count</code>, <code>denominator</code>, <code>observation</code>, <code>hypothesis</code>, <code>alternatives</code>, <code>confidence_rationale</code>, <code>next_check</code>.</p>
+<p>Each finding gets: <strong>[F]</strong> a checked fact if there is one; <strong>[O]</strong> what you saw and where; <strong>[H]</strong> one plausible explanation, an alternative, and a way to test; <strong>[HO]</strong> only if you name a conditional outcome and a measure. If the evidence is thin, narrow the claim instead of filling the gap.</p>
+</div></section>
+
+<section class="topic"><h2>9 · Knowledge check, with the reasoning</h2><div class="prose">
+<details><summary>If 6 of 24 rows mention cancellation, what can you say?</summary><p>Six of the 24 included observations mention it. You can't say 25% of all buyers struggled, or that it caused cancellations. State the sample and the window.</p></details>
+<details><summary>A blank in a count column: zero or missing?</summary><p>Usually missing or not applicable. A zero must be measured. Treating a blank as zero changes every rate that uses it.</p></details>
+<details><summary>Why can't you compute a conversion rate from the 42-product file?</summary><p>Because <em>views</em> and <em>units_sold</em> have no stated period, channel or uniqueness. Without a denominator defined the same way for both, the rate is not defined — even if the arithmetic works.</p></details>
+<details><summary>Your finding is "no photos, low sales". What is the alternative you must write?</summary><p>At least one: newness, channel mix, product type, price, or chance. Then name the check that would separate them.</p></details>
+<details><summary>A page with 12 visits a month has a clarity problem. Is it the first fix?</summary><p>It may be real and still not first. Commercial significance depends on volume, margin and the decision. Say what you know and let the ranking reflect it.</p></details>
+</div></section>
+
+<section class="topic"><h2>10 · Completion rubric</h2><div class="prose">
+<p>Score 0/1/2. This is the Phase 3 gate; the question map and findings table are the evidence.</p>
+<div class="table-wrap">
+<table>
+<caption>gate 3 · question map and findings</caption>
+<thead><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><td><strong>Evidence integrity</strong></td><td>Counts have no source IDs or denominator.</td><td>Some traceability; missingness unaddressed.</td><td>Every finding cites IDs, a count, a named denominator, a window and a limitation.</td></tr>
+<tr><td><strong>Reasoning</strong></td><td>Observation and cause are mixed.</td><td>Hypothesis stated but alternatives thin.</td><td>Observation, hypothesis, at least one alternative and a next check are separate and coherent.</td></tr>
+<tr><td><strong>Commercial relevance</strong></td><td>No link to a decision.</td><td>Generic link to "improving the site".</td><td>Each finding names the decision and the rough significance.</td></tr>
+<tr><td><strong>Feasibility</strong></td><td>Findings need data you don't have.</td><td>Next checks are vague.</td><td>Next checks are small, lawful and possible this month.</td></tr>
+<tr><td><strong>Communication</strong></td><td>Chart or table unreadable.</td><td>Readable but unlabelled.</td><td>Chart names its unit, window, sample and takeaway; a reader can check it.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="scorekey">PASS: at least 8/10, no zero, and evidence integrity = 2.</p>
+<p><strong>Targeted retry:</strong> if evidence integrity is 1, rebuild one finding from raw rows with IDs and a denominator. If reasoning is 1, write three alternative explanations for your strongest finding and one check for each.</p>
+</div></section>
+
+<section class="topic"><h2>11 · Read only what you need</h2><div class="prose">
+<ul>
+<li><a href="https://www.nngroup.com/articles/journey-mapping-101/" rel="noopener">Nielsen Norman Group · Journey Mapping 101</a> — actor, scenario, phases, actions and opportunities.</li>
+<li><a href="https://support.google.com/a/users/answer/9282959?hl=en" rel="noopener">Google Sheets Learning Center · Sheets training and help</a> — links to cleaning and analysis guides, not a course to finish.</li>
+<li><a href="https://support.google.com/docs/answer/1272900?hl=en" rel="noopener">Google Sheets Help · Create and use pivot tables</a> — headers and how to add rows, columns and values.</li>
+<li><a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/" rel="noopener">W3C WAI · Introduction to Web Accessibility</a> — keyboard access, text alternatives and why no tool alone can determine accessibility.</li>
+</ul>
+</div></section>
+
+<section class="topic"><h2>12 · Time and difficulty</h2><div class="prose"><p>25 minutes for the lesson and the knowledge check. 90–120 minutes for the clean sheet, pivot, map and three findings. Beginner-plus. A clean pivot and three honest findings are enough; you do not need a dashboard.</p></div></section>
+
+<section class="topic"><h2>13 · AI boundaries</h2><div class="prose">
+<p><strong>Green:</strong> explain a formula or check arithmetic on synthetic data.</p>
+<p><strong>Yellow:</strong> help tidy a redacted sheet or format a chart after you have counted it.</p>
+<p><strong>Red:</strong> choose categories, check pages, interpret patterns, write findings and decide priority. Never let AI invent a row, a denominator or a cause.</p>
+</div></section>
+
+<section class="topic"><h2>14 · Keep this</h2><div class="prose"><p>Save the cleaned sheet, the pivot, one chart and the one-page question map. Keep the three labelled findings in the audit. Publish only redacted or permitted evidence, and keep the limitations sentence next to the finding — not buried at the end.</p></div></section>
+  </section>
+
+  <section class="hw-box">
+    <h2 class="eyebrow">so you actually learn it</h2>
+    <p>Phase 3 has one assignment: the question map and three findings. Use <code>templates/findings.csv</code>. Run the corrected sales exercise first, because it teaches the difference between an observation and a diagnosis. <a href="homework.html#phase-3">See the assignment and the gate</a>.</p>
+    <p>Optional rehearsal, 20 minutes: open the practice scenario, pick one page, and write three sentences — one the data supports, one it partly supports, one it cannot support. Label each one.</p>
+  </section>
+
+  <section class="notes">
+    <label for="note-p04">notes for this one</label>
+    <textarea id="note-p04" data-id="p04" rows="6" placeholder="the bit that clicked, the bit that didn't, the thing you want to try"></textarea>
+    <span class="saved" id="saved-p04" aria-live="polite"></span>
+  </section>
+
+  <nav class="mod-actions" aria-label="Lesson">
+    <a class="btn primary stop-first" href="module-05.html">next: 05 What AEO actually is</a>
+    <a class="btn stop-first" href="module-03.html">back: 03</a>
+    <a class="btn stop-first" href="lessons.html">all the lessons</a>
+    <a class="btn stop-first" href="index.html">go home</a>
+  </nav>
+  <p class="mod-hint">leaving through these buttons stops the clock and saves the minutes.</p>
+</main>
+<footer class="site-foot">
+  <span class="sign">stay soft with me.</span>
+  <span class="foot-note">made for giselle — with love, spark</span>
+</footer>
+<script src="js/grove.js"></script>
+<script>Grove.modulePage("p04");</script>
+</body>
+</html>

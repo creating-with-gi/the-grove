@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 — How AI decides what to say — the grove</title>
+<meta name="description" content="Crawl, index, retrieve, cite — and the difference between what an engine documents and what we merely infer.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">skip to the page</a>
+<header class="site-head">
+  <a class="brand stop-first" href="index.html">the <em>Grove</em></a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="stop-first" href="index.html">home</a>
+    <a class="stop-first" href="lessons.html">lessons</a>
+    <a class="stop-first" href="homework.html">practice</a>
+    <a class="stop-first" href="tracker.html">progress</a>
+  </nav>
+</header>
+<main class="mod" id="main">
+  <section class="mod-head">
+    <p class="eyebrow">module 06 · phase 4 · test</p>
+    <h1>How AI decides what to say</h1>
+    <p class="mod-tag">Four stages, three kinds of claim, and a rule for each.</p>
+    <p class="reading">one sitting · 12 parts · 25 minutes</p>
+  </section>
+
+  <section class="timer-wrap" aria-label="timer">
+    <div class="timer" id="timer" data-module="p06">
+      <div class="timer-left">
+        <span class="timer-label">time on this one</span>
+        <span class="timer-clock" id="clock" role="timer" aria-label="time on this page">00:00</span>
+      </div>
+      <div class="timer-actions">
+        <button class="btn primary" id="tstart" type="button">start the clock</button>
+        <button class="btn" id="tstop" type="button" hidden>stop &amp; log it</button>
+      </div>
+    </div>
+    <p class="timer-note" id="tnote" aria-live="polite">Nothing counted yet. Start when you actually start reading.</p>
+  </section>
+
+  <section class="mod-body">
+<details class="legend">
+  <summary><span class="legend-tags" aria-hidden="true"><span class="tag">F</span><span class="tag">O</span><span class="tag">H</span><span class="tag">HO</span></span> evidence legend · keep it where you can see it</summary>
+  <div class="legend-body">
+    <ul><li><strong>[F] Verified fact.</strong> Checked against an authoritative source for that exact claim. Save the source, date and scope.</li><li><strong>[O] Observed evidence.</strong> What you saw, heard or measured under stated conditions. A review records someone's account; an AI answer records what the run displayed. Neither verifies its claims.</li><li><strong>[H] Hypothesis.</strong> What you think the evidence might mean. Say how you'd check it. “Not checked” is allowed.</li><li><strong>[HO] Hypothetical outcome.</strong> What could happen if the idea holds. Name the condition and how you'd measure it. Never put it in the results column.</li></ul>
+    <p>Label each claim. Add row IDs and a limit to each finding. In a <strong>Hypothetical example</strong>, <strong>[O, simulated]</strong> is not real evidence. Leave [F] out if there isn't one.</p>
+  </div>
+</details>
+
+<aside class="callout" aria-label="note"><p><strong>Three kinds of claim, three different rules.</strong>A documented behaviour from Google's own pages is not a fact about ChatGPT. A crawler document is not a citation promise. And a plausible explanation of why an answer looked the way it did is a hypothesis until you test it.</p></aside>
+
+<section class="frame card" aria-labelledby="fb-06">
+  <h2 id="fb-06">Before you start</h2>
+  <p class="phase-line">Phase 4 · Test. The one assignment: Run one documented AI visibility experiment. <a href="homework.html#phase-4">see it on the practice page</a>.</p>
+  <dl>
+    <dt>prerequisites</dt><dd>Module 05 and the method memo. You need a question that AEO actually fits.</dd>
+    <dt>what you'll be able to do</dt><dd>Separate documented behaviour from inference, and trace an answer through crawl, index, retrieval and citation.</dd>
+    <dt>why a business cares</dt><dd>It changes what you promise. "Your page is blocked from crawling" is actionable. "The model doesn't like you" is a story.</dd>
+    <dt>your step on the assignment</dt><dd>Classify each claim in your experiment report: documented for this engine, observed, or hypothesis. Mark the unknowns.</dd>
+    <dt>the three colours</dt><dd>Green, yellow and red AI use are set out on the <a href="homework.html#colours">practice page</a>.</dd>
+  </dl>
+</section>
+
+<section class="topic"><h2>1 · What you'll be able to do</h2><div class="prose">
+<p>Explain how an answer gets built without pretending to know more than the documentation says. Classify a claim accurately, and stop a universal engine assertion before it reaches a client.</p>
+</div></section>
+
+<section class="topic"><h2>2 · The plain version</h2><div class="prose">
+<p>An answer engine does not read your mind or the whole web at once. It does a few things in sequence: fetch pages, store and understand them, retrieve the parts that seem relevant to the question, then compose an answer with links.</p>
+<p>Four stages, and each one can fail differently. A page that is blocked is not indexed. A page that is indexed may never be retrieved. A page that is retrieved may not be cited. A page that is cited may be misquoted.</p>
+<p>Your job is to know which stage you are looking at — and to say so only when you have evidence for that stage.</p>
+</div></section>
+
+<section class="topic"><h2>3 · Crawl, index, retrieve, cite</h2><div class="prose">
+<div class="table-wrap">
+<table>
+<caption>four stages · what can be documented, observed or only hypothesised</caption>
+<thead><tr><th>Stage</th><th>What happens</th><th>What you can check</th><th>What stays a hypothesis</th></tr></thead>
+<tbody>
+<tr><td><strong>Crawl</strong></td><td>A bot fetches a URL, subject to robots.txt, links and server response.</td><td>Public crawl directives, whether a page returns content without a login, whether the engine documents the bot.</td><td>Whether this particular bot visited this page today.</td></tr>
+<tr><td><strong>Index</strong></td><td>The content is parsed and stored, often with the text that was rendered.</td><td>Whether the page appears in the engine's own index tools, if offered; whether the main content is in the initial HTML.</td><td>How much of the page was kept, or how it was weighted.</td></tr>
+<tr><td><strong>Retrieve</strong></td><td>Ranking systems select candidate passages; fan-out adds related queries.</td><td>That Google documents RAG and query fan-out <strong><span class="tag">F</span></strong> (S-01). The exact ranking weights are not public.</td><td>Why this page was or wasn't selected for this question.</td></tr>
+<tr><td><strong>Cite</strong></td><td>The interface chooses which sources to show and how to phrase the answer.</td><td>What the answer displayed, verbatim, with date, engine, mode and locale.</td><td>Why those sources and not others; whether the display is stable.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Access is not inclusion.</strong> Allowing a crawler makes a page eligible; it does not guarantee indexing, retrieval or a citation. OpenAI's documentation describes its bots and robots.txt controls, and makes no ranking or citation claim <strong><span class="tag">F</span></strong> (C-03).</p>
+</div></section>
+
+<section class="topic"><h2>4 · Three kinds of claim, and how to phrase each</h2><div class="prose">
+<div class="table-wrap">
+<table>
+<caption>say what you know, in the right voice</caption>
+<thead><tr><th>Kind</th><th>Example</th><th>How to write it</th></tr></thead>
+<tbody>
+<tr><td><strong>Documented for this engine</strong></td><td>Google says AI features use RAG and fan-out over the Search index.</td><td>"Google's documentation says…" — name the page and date. Do not extend it to other engines.</td></tr>
+<tr><td><strong>Documented for another engine</strong></td><td>OpenAI documents OAI-SearchBot and robots.txt eligibility.</td><td>"OpenAI's documentation says eligibility requires…" — and stop there.</td></tr>
+<tr><td><strong>Observed</strong></td><td>On 5 December, in this mode, the answer did not name the business.</td><td>"In this run…" — date, engine, mode, locale, capture.</td></tr>
+<tr><td><strong>Hypothesis</strong></td><td>The page may not be retrieved because the price is only in an image.</td><td>"One possible explanation is… The check would be…"</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Universal assertions to avoid:</strong> "AI prefers long content", "AI trusts reviews more", "schema makes you visible", "chatbots only cite the top ten results". Each may be true somewhere, for some engine, some day. None is documented as a general rule, and none belongs in a report as a fact.</p>
+</div></section>
+
+<section class="topic"><h2>5 · Why the same question gives two answers</h2><div class="prose">
+<p>Even with the same prompt, two runs can differ. Reasons you can name:</p>
+<ul>
+<li><strong>Fan-out:</strong> the model generates different related queries on different runs.</li>
+<li><strong>Mode:</strong> chat, search-grounded, shopping and voice use different retrieval.</li>
+<li><strong>Locale and language:</strong> the index and the result set change by region.</li>
+<li><strong>Personalization and sign-in state:</strong> history and account context can change results.</li>
+<li><strong>Freshness:</strong> a page published between runs can enter the index.</li>
+<li><strong>Model version:</strong> the interface may route to a different model without saying so.</li>
+</ul>
+<p>This is why the log records mode, locale and personalization state, and why "two runs" is a check on stability, not a measure of frequency.</p>
+</div></section>
+
+<section class="topic"><h2>6 · One worked example, with the reasoning</h2><div class="prose">
+<p><strong>Hypothetical · <span class="tag">O, simulated</span>.</strong> A question: "Does [course] include live classes?" The answer says "self-paced" and cites a review site, not the course page.</p>
+<ul>
+<li><strong>Crawl:</strong> the course page is public and not blocked in robots.txt. Checked on the date. <strong>[O]</strong></li>
+<li><strong>Index:</strong> the page appears in a site search for its own title. Weak evidence of indexing. <strong>[O]</strong></li>
+<li><strong>Retrieve:</strong> Google documents RAG and fan-out <strong>[F]</strong> (S-01), but not why this page lost to a review site — that is <strong>[H]</strong>.</li>
+<li><strong>Cite:</strong> the run cited the review site twice and the course page zero times. <strong>[O]</strong></li>
+</ul>
+<p><strong>Report sentence:</strong> "In this run, the answer described the course as self-paced and cited a third-party review rather than the course page. The course page is public and its schedule is in the initial HTML. Why it was not retrieved is not documented; the next check is a second run and a comparison with the page's format and date."</p>
+<p>Note what is not in that sentence: "AI prefers reviews", "the page is invisible", "this is costing enrolments".</p>
+</div></section>
+
+<section class="topic"><h2>7 · Same mechanism, another business</h2><div class="prose">
+<p><strong>Hypothetical examples · <span class="tag">H</span>.</strong> A roofer's service-area page is blocked by a staging password: crawl stage. A SaaS pricing page renders prices with JavaScript that the crawler may not run: index stage. A creator's membership benefits live only in a video: retrieval stage. A café's hours are correct in the answer but a year old: accuracy, not access.</p>
+</div></section>
+
+<section class="topic"><h2>8 · Mistakes this page is trying to prevent</h2><div class="prose">
+<p><strong>Universal engine claims.</strong> One documentation page, one engine.</p>
+<p><strong>Confusing eligibility with inclusion.</strong> Allowing a bot is not being cited.</p>
+<p><strong>Diagnosing retrieval from one run.</strong> Run it twice before you write a sentence about stability.</p>
+<p><strong>Calling an absence a cause.</strong> "Not named" is not "losing sales".</p>
+<p><strong>Skipping the access check.</strong> If the page cannot be read, the answer is not a mystery.</p>
+<p><strong>Reading the interface as a source of truth.</strong> The answer is an output; verify its claims against the page.</p>
+</div></section>
+
+<section class="topic"><h2>9 · Guided practice, with feedback</h2><div class="prose">
+<p><strong>Try it (10 minutes).</strong> Label each sentence: documented Google, documented other engine, observed, or hypothesis.</p>
+<ol>
+<li>"Google's AI features use query fan-out."</li>
+<li>"ChatGPT prefers pages with schema markup."</li>
+<li>"On 5 December, the answer cited two review sites and no first-party page."</li>
+<li>"The page may not be indexed because its main text loads after a script."</li>
+<li>"OpenAI says OAI-SearchBot must be allowed for eligibility in ChatGPT search."</li>
+</ol>
+<div class="practice-box">
+<h3>Worked answers</h3>
+<p><strong>1</strong> documented Google (S-01). <strong>2</strong> hypothesis at best — no such documented rule; do not print it. <strong>3</strong> observed, with a date. <strong>4</strong> hypothesis with a check. <strong>5</strong> documented other engine (C-03), eligibility only.</p>
+<p><strong>Why 2 fails:</strong> it sounds like a finding and is actually a belief. If you want to test it, write the check and the measure first.</p>
+</div>
+</div></section>
+
+<section class="topic"><h2>10 · Your turn</h2><div class="prose">
+<p>In your experiment report, add a <strong>claim classification table</strong>. Every sentence that explains the result gets one of: documented (with source), observed (with date and capture), hypothesis (with check), or cut. Part of the Phase 4 assignment.</p>
+<p>Then write one paragraph titled "What this run cannot tell us". It should name at least two limits: stability, representativeness, why retrieval happened, or the effect on sales.</p>
+</div></section>
+
+<section class="topic"><h2>11 · Knowledge check, with the reasoning</h2><div class="prose">
+<details><summary>Does allowing a crawler guarantee a citation?</summary><p>No. It can make a page eligible. Indexing, retrieval and citation are separate stages, and the engine's display is its own choice.</p></details>
+<details><summary>Can you use Google's fan-out documentation to explain Bing's answers?</summary><p>No. It documents Google. Other engines document their own behaviour, and their results can differ.</p></details>
+<details><summary>What is the difference between "not indexed" and "not retrieved"?</summary><p>Indexed means stored and available to be selected. Retrieved means selected for this question. A page can be indexed and never retrieved, or retrieved and not cited.</p></details>
+<details><summary>Why record personalization state?</summary><p>Because signed-in history can change results. Without it, two runs are not comparable.</p></details>
+<details><summary>A page is behind a login. Which stage fails first?</summary><p>Crawl/access. There is nothing for the engine to read, so retrieval and citation are not the explanation.</p></details>
+</div></section>
+
+<section class="topic"><h2>12 · Completion rubric, time and AI boundaries</h2><div class="prose">
+<p>Score 0/1/2. This contributes to the Phase 4 gate.</p>
+<div class="table-wrap">
+<table>
+<caption>gate 4 · claim classification</caption>
+<thead><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><td><strong>Evidence integrity</strong></td><td>Claims have no source or date.</td><td>Some sourced; engine scope vague.</td><td>Every documented claim names the page; every observation names the run.</td></tr>
+<tr><td><strong>Reasoning</strong></td><td>Observation and cause mixed.</td><td>Hypotheses stated but untestable.</td><td>Each hypothesis has a check; each limit is named.</td></tr>
+<tr><td><strong>Commercial relevance</strong></td><td>No decision in view.</td><td>Vague visibility goal.</td><td>Tied to a named buying decision.</td></tr>
+<tr><td><strong>Feasibility</strong></td><td>Needs data no one can get.</td><td>Checks are broad.</td><td>Checks are small, lawful and possible.</td></tr>
+<tr><td><strong>Communication</strong></td><td>Jargon.</td><td>Readable but imprecise.</td><td>An owner can see what is known, what is guessed and what is next.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="scorekey">PASS: at least 8/10, no zero, and evidence integrity = 2.</p>
+<p><strong>Time:</strong> 25 minutes to read and classify the practice sentences; 20 minutes to add the table to your report. Beginner-plus.</p>
+<p><strong>Green:</strong> explain a stage; format a blank classification table. <strong>Yellow:</strong> summarise a public documentation page you then open yourself. <strong>Red:</strong> classify the claims, decide what the run means, write the limits. Never let AI tell you why an engine chose an answer.</p>
+<p><strong>Keep:</strong> the classification table and the "what this run cannot tell us" paragraph. They are the difference between a report and a pitch.</p>
+</div></section>
+
+<section class="topic"><h2>Read only what you need</h2><div class="prose">
+<ul>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Google Search Central · AI optimization guide</a> — RAG, fan-out and Google's own limits. Google-specific.</li>
+<li><a href="https://platform.openai.com/docs/bots" rel="noopener">OpenAI · Bots</a> — which bots exist and how robots.txt controls them. Eligibility only; no ranking or citation claim.</li>
+<li><a href="https://schema.org/docs/gs.html" rel="noopener">Schema.org · Getting started</a> — what markup is for. Not a ranking or AI-placement claim.</li>
+</ul>
+</div></section>
+  </section>
+
+  <section class="hw-box">
+    <h2 class="eyebrow">so you actually learn it</h2>
+    <p>Phase 4 has one assignment: one documented experiment. The claim classification table is part of the report, not an extra piece. <a href="homework.html#phase-4">See the assignment and the gate</a>.</p>
+    <p>Optional rehearsal, 10 minutes: take one sentence you believe about AI search and try to find the documentation that says it. If you cannot, rewrite the sentence as a hypothesis with a check.</p>
+  </section>
+
+  <section class="notes">
+    <label for="note-p06">notes for this one</label>
+    <textarea id="note-p06" data-id="p06" rows="6" placeholder="the bit that clicked, the bit that didn't, the thing you want to try"></textarea>
+    <span class="saved" id="saved-p06" aria-live="polite"></span>
+  </section>
+
+  <nav class="mod-actions" aria-label="Lesson">
+    <a class="btn primary stop-first" href="module-07.html">next: 07 The four question types</a>
+    <a class="btn stop-first" href="module-05.html">back: 05</a>
+    <a class="btn stop-first" href="lessons.html">all the lessons</a>
+    <a class="btn stop-first" href="index.html">go home</a>
+  </nav>
+  <p class="mod-hint">leaving through these buttons stops the clock and saves the minutes.</p>
+</main>
+<footer class="site-foot">
+  <span class="sign">stay soft with me.</span>
+  <span class="foot-note">made for giselle — with love, spark</span>
+</footer>
+<script src="js/grove.js"></script>
+<script>Grove.modulePage("p06");</script>
+</body>
+</html>

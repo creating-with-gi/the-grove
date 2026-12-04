@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 — Think like a business owner — the grove</title>
+<meta name="description" content="Models, money, problems and fit: the four things to understand before you look for something to fix.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">skip to the page</a>
+<header class="site-head">
+  <a class="brand stop-first" href="index.html">the <em>Grove</em></a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="stop-first" href="index.html">home</a>
+    <a class="stop-first" href="lessons.html">lessons</a>
+    <a class="stop-first" href="homework.html">practice</a>
+    <a class="stop-first" href="tracker.html">progress</a>
+  </nav>
+</header>
+<main class="mod" id="main">
+  <section class="mod-head">
+    <p class="eyebrow">module 01 · phase 1 · understand</p>
+    <h1>Think like a business owner</h1>
+    <p class="mod-tag">Models, money, problems and fit — the four things to understand before you look for something to fix.</p>
+    <p class="reading">three or four sittings · 01A–01D · about 90 minutes with the practice</p>
+  </section>
+
+  <section class="timer-wrap" aria-label="timer">
+    <div class="timer" id="timer" data-module="p01">
+      <div class="timer-left">
+        <span class="timer-label">time on this one</span>
+        <span class="timer-clock" id="clock" role="timer" aria-label="time on this page">00:00</span>
+      </div>
+      <div class="timer-actions">
+        <button class="btn primary" id="tstart" type="button">start the clock</button>
+        <button class="btn" id="tstop" type="button" hidden>stop &amp; log it</button>
+      </div>
+    </div>
+    <p class="timer-note" id="tnote" aria-live="polite">Nothing counted yet. Start when you actually start reading.</p>
+  </section>
+
+  <section class="mod-body">
+<details class="legend">
+  <summary><span class="legend-tags" aria-hidden="true"><span class="tag">F</span><span class="tag">O</span><span class="tag">H</span><span class="tag">HO</span></span> evidence legend · keep it where you can see it</summary>
+  <div class="legend-body">
+    <ul><li><strong>[F] Verified fact.</strong> Checked against an authoritative source for that exact claim. Save the source, date and scope.</li><li><strong>[O] Observed evidence.</strong> What you saw, heard or measured under stated conditions. A review records someone's account; an AI answer records what the run displayed. Neither verifies its claims.</li><li><strong>[H] Hypothesis.</strong> What you think the evidence might mean. Say how you'd check it. “Not checked” is allowed.</li><li><strong>[HO] Hypothetical outcome.</strong> What could happen if the idea holds. Name the condition and how you'd measure it. Never put it in the results column.</li></ul>
+    <p>Label each claim. Add row IDs and a limit to each finding. In a <strong>Hypothetical example</strong>, <strong>[O, simulated]</strong> is not real evidence. Leave [F] out if there isn't one.</p>
+  </div>
+</details>
+
+<aside class="callout" aria-label="note"><p><strong>Every number here is a teaching assumption.</strong> The worked examples use invented prices, margins and hours to show the arithmetic. They are not benchmarks, market rates or evidence that a business will sell more. When you use a number from a real business, name where it came from and what it does not cover. Never turn a hypothetical into a result.</p></aside>
+
+<section class="frame card" aria-labelledby="fb-01">
+  <h2 id="fb-01">Before you start</h2>
+  <p class="phase-line">Phase 1 · Understand. The one assignment: Compare three businesses from different industries; pick one. <a href="homework.html#phase-1">see it on the practice page</a>.</p>
+  <dl>
+    <dt>prerequisites</dt><dd>Module 00. You need a browser, somewhere to keep notes, and the willingness to write "unknown" instead of guessing.</dd>
+    <dt>what you'll be able to do</dt><dd>Explain how a business makes money, who decides, what the numbers mean, what problem is worth studying, and whether this business is a fit for an audit.</dd>
+    <dt>why a business cares</dt><dd>You can write a beautiful report about the wrong sale. This module is how you avoid that.</dd>
+    <dt>your step on the assignment</dt><dd>Do 01A–01D in order. Then fill the three rows of <code>templates/business-comparison.csv</code> and write the scope note.</dd>
+    <dt>the three colours</dt><dd>Green, yellow and red AI use are set out on the <a href="homework.html#colours">practice page</a>.</dd>
+  </dl>
+</section>
+
+<section class="topic"><h2>What this module is for</h2><div class="prose">
+<p>A business owner does not wake up thinking about answer engines. They think about whether this month's revenue covers the costs, whether the right people are finding them, and which decision they can actually make this week.</p>
+<p>If you cannot describe how a business gets paid, who decides, and what a change would be worth, then any "finding" you produce is a guess with nicer formatting. So we start here: four short sections, each one a lens.</p>
+<ul>
+<li><strong>01A · Models and roles.</strong> How money comes in, and who buys, pays, uses and approves.</li>
+<li><strong>01B · Economics.</strong> Revenue, margin, cash, break-even, and what a pilot really costs.</li>
+<li><strong>01C · Problems and questions.</strong> Turning a complaint into something you can actually study.</li>
+<li><strong>01D · Qualification, discovery and scope.</strong> Deciding whether to take the work, and writing the boundary.</li>
+</ul>
+<p>Read 01A and 01B in one sitting. They are the vocabulary. 01C and 01D are the judgment, and they need a second sitting.</p>
+</div></section>
+
+<section class="topic"><h2>01A · Business models and roles</h2><div class="prose">
+<p>A <strong>business model</strong> is how a business creates value, delivers it, and gets paid. It is not a vibe and it is not a category. Two skincare shops can have completely different models: one sells one-off orders direct to customers, one sells wholesale to hotels, one sells a monthly refill subscription.</p>
+<p>Use the Business Model Canvas as a lens, not a form to fill. It describes nine blocks — who you serve, what you offer, how you deliver it, what it costs, and what it earns <strong><span class="tag">F</span></strong> (Strategyzer). The page's own warning is the useful part: a filled-in canvas isn't a decision, and it asks you to treat it as a claim, not a plan.</p>
+
+<div class="table-wrap">
+<table>
+<caption>six models you will meet · how each one actually gets paid</caption>
+<thead><tr><th>Model</th><th>How money comes in</th><th>Who usually decides</th><th>The unit that matters</th><th>Where clarity usually breaks</th></tr></thead>
+<tbody>
+<tr><td><strong>E-commerce (DTC)</strong></td><td>One-off orders through a store or marketplace.</td><td>The shopper; sometimes a gift buyer.</td><td>An order: average order value × contribution margin.</td><td>Price, shipping, returns, sizing, whether the product fits the need.</td></tr>
+<tr><td><strong>SaaS</strong></td><td>Monthly or annual subscription per seat or per account.</td><td>A team lead or founder; a finance approver for larger plans.</td><td>A recurring account: MRR, churn, payback.</td><td>Total first-year cost, cancellation, data export, what "per seat" includes.</td></tr>
+<tr><td><strong>High-ticket service</strong></td><td>Project fee, phase fee or retainer.</td><td>The owner or a senior partner; sometimes a procurement step.</td><td>A signed project: fee minus direct cost, over hours.</td><td>Scope, who does the work, timeline, what happens if scope changes.</td></tr>
+<tr><td><strong>Creator</strong></td><td>Ads, sponsorships, memberships, products, affiliate income.</td><td>The creator; brand partners for sponsorships.</td><td>An audience relationship: member count, retention, revenue per member.</td><td>What a paid tier includes, who it is for, how to cancel.</td></tr>
+<tr><td><strong>Education</strong></td><td>Course fee, cohort fee, subscription, employer payment.</td><td>The learner; an employer or parent may pay.</td><td>An enrolment: completion, refund, revenue per learner.</td><td>Outcomes, time commitment, prerequisites, refund terms.</td></tr>
+<tr><td><strong>Membership</strong></td><td>Recurring fee for access, community or ongoing service.</td><td>The member; sometimes their employer.</td><td>A retained member: churn, tenure, revenue per member.</td><td>What membership includes, what changes, how to leave.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Four roles, and they are not the same person</h3>
+<p>This is the single most common beginner mistake: writing for the <em>user</em> when the <em>payer</em> decides, or assuming the <em>buyer</em> can approve the spend.</p>
+<ul>
+<li><strong>Buyer</strong> — the person with the problem and the intent to solve it.</li>
+<li><strong>Payer</strong> — who hands over the money. A parent, an employer, a finance team, a gift buyer.</li>
+<li><strong>User</strong> — who actually uses what is bought. Often not the payer.</li>
+<li><strong>Approver</strong> — who can say yes to the spend. In a small business this may be the owner; in a larger one it is a role, a committee or a procurement rule.</li>
+</ul>
+<p><strong>Example.</strong> A team scheduling tool: the buyer is an operations lead with a messy calendar problem; the payer is the company; the users are the team; the approver is a finance manager above a monthly threshold. Four different people, four different questions. A page that speaks only to the operations lead can still lose the sale at approval.</p>
+<p><strong>Example.</strong> A children's course: the buyer may be a parent, the payer the same parent, the user the child, and the approver the other parent. The page has to satisfy two adults and one child.</p>
+
+<h3>Acquisition and retention</h3>
+<p><strong>Acquisition</strong> is how a new buyer arrives: search, referral, an ad, a marketplace, a creator's post, a sales conversation. <strong>Retention</strong> is how many come back or stay: repeat orders, renewals, membership tenure.</p>
+<p>They pull in different directions. A business can be excellent at getting attention and terrible at keeping people, or quiet at acquisition and strong on repeat business. Your audit has to know which one the studied journey belongs to, because a fix for acquisition does nothing for churn.</p>
+<p><strong>What to record:</strong> the model, the four roles, the acquisition path and the retention mechanism. If you cannot name the retention mechanism, write "unknown — no visible repeat or renewal offer". That is a finding about your visibility, not automatically about their business.</p>
+</div></section>
+
+<section class="topic"><h2>01B · Economics you can actually use</h2><div class="prose">
+<p>You do not need accounting. You need enough arithmetic to ask a better question and to spot a number that cannot be true.</p>
+<div class="table-wrap">
+<table>
+<caption>the words, in plain English</caption>
+<thead><tr><th>Term</th><th>What it means</th><th>The trap</th></tr></thead>
+<tbody>
+<tr><td><strong>Revenue</strong></td><td>Money from sales, before costs.</td><td>Revenue is not profit and not cash in the bank.</td></tr>
+<tr><td><strong>Profit</strong></td><td>What remains after costs.</td><td>"Profitable" on a spreadsheet can still mean no cash this month.</td></tr>
+<tr><td><strong>Cash flow</strong></td><td>When money actually arrives and leaves.</td><td>A big invoice paid in 60 days does not cover payroll today.</td></tr>
+<tr><td><strong>Fixed cost</strong></td><td>A cost that does not change much with volume: rent, software, salary.</td><td>It still has to be paid in a quiet month.</td></tr>
+<tr><td><strong>Variable cost</strong></td><td>A cost that rises with each order: materials, packaging, payment fees.</td><td>Easy to forget fees and shipping.</td></tr>
+<tr><td><strong>Contribution margin</strong></td><td>Price minus variable cost. What each sale contributes to fixed costs and profit.</td><td>It is not the same as profit per order after overhead.</td></tr>
+<tr><td><strong>AOV</strong></td><td>Average order value: revenue ÷ number of orders.</td><td>Averages hide a mix of tiny and huge orders.</td></tr>
+<tr><td><strong>Conversion</strong></td><td>The share of a defined group who take the next step.</td><td>Without the denominator, a percentage means nothing.</td></tr>
+<tr><td><strong>CAC</strong></td><td>Customer acquisition cost: acquisition spend ÷ new customers.</td><td>Excludes your own time unless you count it.</td></tr>
+<tr><td><strong>LTV</strong></td><td>Lifetime value: contribution per customer over their life. Needs assumptions.</td><td>Garbage assumptions produce a confident garbage number.</td></tr>
+<tr><td><strong>MRR</strong></td><td>Monthly recurring revenue from subscriptions.</td><td>It is not cash if churn and discounts are ignored.</td></tr>
+<tr><td><strong>Churn / retention</strong></td><td>The share who leave / the share who stay in a period.</td><td>Define the period and the population, or the number is theatre.</td></tr>
+<tr><td><strong>Break-even</strong></td><td>The volume at which contribution covers the cost you are testing.</td><td>It is a threshold, not a forecast.</td></tr>
+<tr><td><strong>ROI</strong></td><td>(Return − cost) ÷ cost, over a stated period.</td><td>Only as honest as the return and the window you chose.</td></tr>
+<tr><td><strong>Implementation and maintenance</strong></td><td>The cost of shipping a change and keeping it true.</td><td>Most "fixes" die here, not in the writing.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Worked example 1 · the pilot's break-even</h3>
+<p>This is the brief's example. All numbers are hypothetical.</p>
+<ul>
+<li>A shop's average order value is <strong>$80</strong>, and its contribution margin is <strong>40%</strong>. Contribution per incremental order: 80 × 0.40 = <strong>$32</strong>.</li>
+<li>The audit is <strong>$495</strong> and a small implementation is <strong>$200</strong>. Total: <strong>$695</strong>.</li>
+<li>Orders needed to recover that from contribution: 695 ÷ 32 = 21.7, so <strong>22 incremental orders</strong> (round up — you cannot sell 0.7 of an order).</li>
+<li>At 25 incremental orders: 25 × 32 = <strong>$800</strong> contribution. Simplified ROI: (800 − 695) ÷ 695 = 0.151, or <strong>15.1%</strong>.</li>
+</ul>
+<p><strong>How to read it.</strong> This is not a promise that 22 orders will happen. It is a way to ask: "Is 22 extra orders in a defined window plausible for this business, and how would we know?" If the shop already does 400 orders a month, 22 is a small lift. If it does 25 a month, 22 is almost doubling — and the honest answer may be that this fix is not the right first one.</p>
+<p><strong>What would change the answer:</strong> a different margin, returns, shipping cost, a discount, or the fact that many orders would have happened anyway. Incremental is the hard word. Most of the arithmetic is easy; deciding what counts as incremental is the skill.</p>
+
+<h3>Worked example 2 · a subscription</h3>
+<p>Hypothetical SaaS: 100 customers at $30 per month. MRR = 100 × 30 = <strong>$3,000</strong>. In the month, 3 customers cancel: churn = 3 ÷ 100 = <strong>3%</strong> for that month.</p>
+<p>Suppose contribution per customer is $18 per month after variable costs, and CAC is $90. Simple payback: 90 ÷ 18 = <strong>5 months</strong>. A very simple LTV, assuming churn stays at 3%: 18 ÷ 0.03 = <strong>$600</strong>, so LTV:CAC = 600 ÷ 90 ≈ <strong>6.7</strong>.</p>
+<p><strong>What the number does not say:</strong> whether churn stays at 3%, whether the customers are comparable, whether expansion revenue exists, or whether the CAC includes your time. State the assumptions or do not use the ratio.</p>
+
+<h3>Worked example 3 · a service</h3>
+<p>Hypothetical project: a $2,000 fee, 20 hours of work, $300 of direct cost (a tool, travel, printing). Contribution = 2,000 − 300 = <strong>$1,700</strong>. Per hour before overhead: 1,700 ÷ 20 = <strong>$85</strong>. That is not your take-home rate: it does not cover acquisition, admin, taxes or the hours you did not bill.</p>
+
+<h3>The $495 pilot, honestly</h3>
+<p>Assume the pilot takes 6, 8 or 10 hours:</p>
+<div class="table-wrap">
+<table>
+<caption>gross hourly before expenses, fees, rework, acquisition and tax</caption>
+<thead><tr><th>Delivery hours</th><th>$495 ÷ hours</th><th>What it still has to cover</th></tr></thead>
+<tbody>
+<tr><td>6</td><td><strong>$82.50</strong></td><td rowspan="3">Acquisition and admin time, payment fees, rework, tools, your own overhead, and tax. Gross revenue is not personal income.</td></tr>
+<tr><td>8</td><td><strong>$61.88</strong></td></tr>
+<tr><td>10</td><td><strong>$49.50</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>If you spend 3 hours finding and qualifying the prospect, add it. If the first draft takes a rework pass, add it. Then compare the result with the minimum you need per hour. The point of the number is not to feel bad; it is to choose a scope that fits the price, or to raise the price after evidence.</p>
+
+<h3>What missing data does to a conclusion</h3>
+<p>Take any of the examples above and delete one input. Without variable cost, contribution is unknown. Without the denominator, conversion is unknown. Without the window, churn is unknown. A good analyst says which input is missing and what they would need — not a number that quietly fills the gap.</p>
+</div></section>
+
+<section class="topic"><h2>01C · Problems, and the question under them</h2><div class="prose">
+<p>A complaint is not a research question. "Nobody can find our prices" is a story. A research question has a place, a unit and evidence you could actually collect.</p>
+<p><strong>Before:</strong> "Nobody can find our prices."</p>
+<p><strong>After:</strong> "When a first-time buyer compares the three plans on the pricing page, can they find the total first-year cost without contacting sales?"</p>
+<p>The second version names the person, the page, the action and what counts as an answer. You could study it. You could also be wrong in a useful way.</p>
+
+<h3>Four kinds of problem</h3>
+<div class="table-wrap">
+<table>
+<caption>classify before you scope</caption>
+<thead><tr><th>Kind</th><th>The question sounds like</th><th>Evidence that fits</th></tr></thead>
+<tbody>
+<tr><td><strong>Clarity</strong></td><td>Can a buyer understand what this is, what it costs and what happens next?</td><td>Page text, AI answers, reviews that ask the same question, support articles.</td></tr>
+<tr><td><strong>Trust</strong></td><td>Can a buyer believe the claim, and check it somewhere else?</td><td>Claims on the page, independent reviews, proof, policy pages, contradictions.</td></tr>
+<tr><td><strong>Access</strong></td><td>Can the right person reach the page or the answer at all?</td><td>Search results, AI answers, crawl/index status, navigation, mobile and keyboard access.</td></tr>
+<tr><td><strong>Choice</strong></td><td>Can a buyer compare options and commit?</td><td>Plan comparison, conditions, refunds, availability, the next step.</td></tr>
+</tbody>
+</table>
+</div>
+<p>A problem can sit in more than one kind. Pick the primary one for the study, and keep the others as secondary notes. If you try to study all four at once, the scope becomes the whole business.</p>
+
+<h3>What makes a research question good</h3>
+<ul>
+<li><strong>Answerable</strong> with evidence you can lawfully get: public pages, public reviews, a documented experiment, a permissioned conversation.</li>
+<li><strong>Specific</strong> about the person, the page or step, and the decision.</li>
+<li><strong>Not a verdict.</strong> "Is our SEO bad?" is a verdict in disguise. "Can a buyer find the refund policy from the pricing page in two clicks?" is a question.</li>
+<li><strong>Falsifiable.</strong> You can say in advance what would count as "no".</li>
+</ul>
+
+<h3>Fact, observation, hypothesis, hypothetical outcome</h3>
+<p><strong>[F]</strong> "The refund policy is linked from the footer of the pricing page." Checked on a dated page. <strong>[O]</strong> "Three recent reviews ask whether refunds are possible." Seen on named pages on a date. <strong>[H]</strong> "Buyers may not connect the footer link to the refund question." An interpretation with a next check. <strong>[HO]</strong> "If a refund line sat beside the price, fewer buyers might ask before ordering." A conditional outcome with a measure — never a result.</p>
+<p>Most bad reports are a hypothesis written in the grammar of a fact. The labels are how you catch yourself.</p>
+</div></section>
+
+<section class="topic"><h2>01D · Qualification, discovery and scope</h2><div class="prose">
+<p><strong>Qualification</strong> is deciding whether to take the work. Run the six checks from module 02: <em>evidence, access, urgency, authority, budget, feasibility</em>. Mark each yes, no or unknown. The decision is <strong>proceed</strong>, <strong>clarify</strong> or <strong>decline</strong>.</p>
+
+<h3>Discovery that does not lead the witness</h3>
+<p>Old training often teaches a pain–dream–vehicle pitch: find the pain, paint the dream, sell the vehicle. It feels efficient and it produces bad evidence, because you are pitching while pretending to listen. Use neutral, past-behaviour questions instead.</p>
+<ul>
+<li>"Walk me through the last time you looked for something like this."</li>
+<li>"What did you look at next?"</li>
+<li>"What did you do instead?"</li>
+<li>"Who else was involved in the decision?"</li>
+<li>"What would have made that easier — and what did you try?"</li>
+<li>"What happened after that?"</li>
+</ul>
+<p><strong>Why past behaviour:</strong> people are poor at predicting what they would do and polite about hypothetical offers. What they did last time is a fact about behaviour, with all its mess. It is still a report, not an observation — but it is a better report than a yes to "would you buy this?"</p>
+<p><strong>Never:</strong> "Would you pay $495 for this?" as the main question. It invites a polite yes. Ask what they spent last time, who approved it, and what happened.</p>
+
+<h3>The scope note</h3>
+<p>Write it before the work, in plain language, and send it. A scope note that fits on one screen:</p>
+<ul>
+<li><strong>Decision it serves:</strong> one sentence, in the owner's words.</li>
+<li><strong>Buyer and roles:</strong> buyer, payer, user, approver — with unknowns marked.</li>
+<li><strong>Journey:</strong> one path, e.g. search → pricing page → checkout.</li>
+<li><strong>Pages in scope:</strong> up to three public pages.</li>
+<li><strong>Evidence:</strong> what you will collect, and what you will not.</li>
+<li><strong>Deliverables:</strong> one-pager, evidence appendix, ranked actions, measurement plan.</li>
+<li><strong>Exclusions:</strong> implementation, monitoring, legal/financial/medical advice, guarantees.</li>
+<li><strong>Access and timing:</strong> what you need from them, and when.</li>
+<li><strong>Price and change rule:</strong> the fee, what happens if scope changes.</li>
+</ul>
+
+<h3>Worked scope note · hypothetical</h3>
+<p><strong>Decision:</strong> whether to add a clear total-cost line beside each plan on the pricing page. <strong>Buyer:</strong> operations lead; <strong>payer/approver:</strong> finance manager above $2k/month; <strong>user:</strong> the team. <strong>Journey:</strong> organic search → pricing page → trial signup. <strong>In scope:</strong> the pricing page, the cancellation help article, and the plan-comparison page. <strong>Out:</strong> billing system, legal terms, implementation. <strong>Evidence:</strong> public pages, public reviews, two documented AI runs per prompt per engine. <strong>Deliverable:</strong> a one-page decision brief plus evidence appendix and a measurement plan. <strong>Fee:</strong> $495 pilot, 8 hours, one revision. <strong>Change rule:</strong> a new journey or a fourth page is a new scope.</p>
+<p>Notice how much is excluded. A small scope is not a small ambition; it is what makes a result checkable.</p>
+
+<h3>When to decline</h3>
+<ul>
+<li>No evidence you can lawfully use, and no permission to get it.</li>
+<li>No one who can approve the work, and no way to find out who can.</li>
+<li>The problem needs regulated advice or implementation you do not provide.</li>
+<li>The buyer wants a guaranteed ranking, revenue number or outcome.</li>
+<li>The scope cannot be delivered for a price that covers your hours.</li>
+</ul>
+<p>Decline with a reason and a next step: "I can't study this without access to X. If that changes, here's what I'd look at." That is a professional answer, not a rejection.</p>
+</div></section>
+
+<section class="topic"><h2>Cross-industry comparison</h2><div class="prose">
+<p><strong>Hypothetical examples · <span class="tag">H</span>.</strong> The same four questions, four different shapes:</p>
+<ul>
+<li><strong>Roofer.</strong> High-ticket service. Buyer and payer often the homeowner; approver sometimes an insurer. Acquisition: local search and referrals. Retention: repeat only for maintenance. Clarity risk: insurance and scope.</li>
+<li><strong>SaaS.</strong> Subscription. Buyer: team lead; payer: company; approver: finance. Acquisition: content and trials. Retention: usage and switching cost. Clarity risk: total cost and cancellation.</li>
+<li><strong>Creator.</strong> Membership. Buyer and payer: the fan; approver: themselves. Acquisition: platform reach. Retention: posting rhythm and community. Clarity risk: what the paid tier includes.</li>
+<li><strong>Online course.</strong> Education. Buyer: learner; payer: sometimes employer; approver: budget holder. Acquisition: search and referrals. Retention: completion and advanced courses. Clarity risk: outcomes and time commitment.</li>
+</ul>
+</div></section>
+
+<section class="topic"><h2>Mistakes that cost you the work</h2><div class="prose">
+<p><strong>Assuming the user pays.</strong> You write for the wrong person and the report dies at approval.</p>
+<p><strong>Using revenue as profit.</strong> A busy shop can be losing money. Say what you know and what you don't.</p>
+<p><strong>Quoting a percentage with no denominator.</strong> "40% of buyers" — of how many, in what window, from where?</p>
+<p><strong>Treating a hypothetical as a result.</strong> The 22-order break-even is arithmetic, not a forecast.</p>
+<p><strong>Scoping the whole business.</strong> Then the audit has no edge and no decision.</p>
+<p><strong>Discovery as a pitch.</strong> If you are talking about your offer, you are not collecting evidence.</p>
+<p><strong>Declining without a reason.</strong> A decline is a judgment; write the check that failed.</p>
+</div></section>
+
+<section class="topic"><h2>Guided practice, with feedback</h2><div class="prose">
+<p><strong>Try it (10 minutes).</strong> A hypothetical shop: $60 AOV, 35% contribution margin, audit $495, no implementation. How many incremental orders recover the audit?</p>
+<div class="practice-box">
+<h3>Worked answer</h3>
+<p>Contribution per order = 60 × 0.35 = $21. 495 ÷ 21 = 23.57, so <strong>24 orders</strong>. Then the real question: is 24 extra orders in a stated window plausible for this shop, and what would make them incremental rather than orders that would have happened anyway?</p>
+</div>
+<p>Now read two responses to "the shop has 900 orders a month, so 24 is easy":</p>
+<div class="practice-box">
+<h3>Feedback A</h3>
+<p>"24 is about 2.7% of 900. That is a modest lift on last month's volume, but I still don't know the window for the 900 or whether the fix affects all orders. I'd ask for the period and the channel mix, then set the measurement window."</p>
+<p><strong>Why this works:</strong> it uses the denominator, names the missing window, and refuses to promise.</p>
+</div>
+<div class="practice-box">
+<h3>Feedback B</h3>
+<p>"Easy — that's only 24 orders, they'll make that back in a week."</p>
+<p><strong>Why this fails:</strong> "a week" is invented, and "they'll make it back" is a promise. Retry: state the denominator, the window you would use, and one thing you still need.</p>
+</div>
+</div></section>
+
+<section class="topic"><h2>Your turn</h2><div class="prose">
+<p>This is the Phase 1 assignment. One assignment, four parts, no outreach needed.</p>
+<ol>
+<li><strong>01A:</strong> choose three real businesses from different industries. For each, name the model, the four roles, the acquisition path and the retention mechanism. Mark unknowns.</li>
+<li><strong>01B:</strong> for one of them, do one hypothetical calculation: contribution per order, and how many orders would recover a $495 audit at your stated margin. State every assumption and what missing data would change.</li>
+<li><strong>01C:</strong> write one research question for the business you are most likely to pick. Check it against the four criteria. Label one fact, one observation, one hypothesis and one hypothetical outcome.</li>
+<li><strong>01D:</strong> run the six checks, write the decision (proceed / clarify / decline), the two questions that would change it, and a scope note.</li>
+</ol>
+<p>Record it in <code>templates/business-comparison.csv</code> plus a short scope note. Pick one business, one buyer and one journey. If you cannot answer something, the answer is <em>unknown</em> and the question you would ask.</p>
+</div></section>
+
+<section class="topic"><h2>Knowledge check, with the reasoning</h2><div class="prose">
+<details><summary>A company has three offers and public prices. What do you know about whether it can pay for an audit?</summary><p>Almost nothing. You know what it charges. You do not know revenue, margin, cash, budget or who approves. Mark budget unknown and ask.</p></details>
+<details><summary>Contribution margin is 40% and AOV is $80. What is contribution per order, and what is it not?</summary><p>$32. It is what each order contributes to fixed costs and profit. It is not profit per order after overhead, and it is not cash in the bank.</p></details>
+<details><summary>Why is "walk me through the last time" better than "would you buy this?"</summary><p>It asks about behaviour that happened, which is more concrete and less polite than a hypothetical yes. It still is a report, not an observation.</p></details>
+<details><summary>Your scope has five pages and two journeys. What is the problem?</summary><p>It has no edge. The result cannot be tied to one decision, and the hours will not fit the fee. Cut to one journey and up to three pages.</p></details>
+<details><summary>When is declining the professional answer?</summary><p>When a check fails in a way you cannot fix: no lawful evidence, no approver you can reach, a request for guarantees, regulated advice, or a scope that cannot cover its cost. Say which check failed.</p></details>
+</div></section>
+
+<section class="topic"><h2>Completion rubric</h2><div class="prose">
+<p>Score 0 (absent), 1 (partial or assisted) or 2 (independent and defensible). This is the Phase 1 gate; the comparison and scope note are the evidence.</p>
+<div class="table-wrap">
+<table>
+<caption>gate 1 · business comparison and scope</caption>
+<thead><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><td><strong>Evidence integrity</strong></td><td>Roles, model or numbers are guessed.</td><td>Some entries cite a source; others are assumed.</td><td>Every entry has a named source, a dated page or an explicit unknown with the question.</td></tr>
+<tr><td><strong>Reasoning</strong></td><td>Conclusion does not follow from the comparison.</td><td>Plausible, but a link is missing.</td><td>The decision follows the six checks and the economics; assumptions are stated.</td></tr>
+<tr><td><strong>Commercial relevance</strong></td><td>No buying decision or money in the picture.</td><td>Mentions marketing in general.</td><td>Names the decision, the buyer, the unit of value and what a result would let them do.</td></tr>
+<tr><td><strong>Feasibility</strong></td><td>Scope is the whole business or needs access you lack.</td><td>Broad but possible.</td><td>One journey, up to three pages, exclusions named, an owner identified or unknown.</td></tr>
+<tr><td><strong>Communication</strong></td><td>Jargon or no structure.</td><td>Understandable but loose.</td><td>An owner could read it once and know what you'd do, what you need and what you won't do.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="scorekey">PASS: at least 8/10, no zero, and evidence integrity = 2.</p>
+<p><strong>Targeted retries.</strong> If evidence integrity is 1: redo one business with a source or an explicit unknown on every line. If reasoning is 0: write the decision and the two questions that would change it. If feasibility is 1: cut the scope to one journey and three pages.</p>
+</div></section>
+
+<section class="topic"><h2>Read only what you need</h2><div class="prose">
+<ul>
+<li><a href="https://www.strategyzer.com/library/the-business-model-canvas" rel="noopener">Strategyzer · Business Model Canvas</a> — nine blocks describing who you serve, what you offer, what it costs and what it earns. A lens, not financial verification; the page itself says a filled-in canvas isn't a decision and to treat it as a claim, not a plan.</li>
+<li><a href="https://www.shopify.com/blog/business-model" rel="noopener">Shopify · Ecommerce business models</a> — defines DTC and B2B and says profitability depends on margins, costs, acquisition and scale. Vendor explainer, not profitability evidence.</li>
+<li><a href="https://www.youtube.com/creators/how-things-work/video-monetization/" rel="noopener">YouTube Creators · Video monetization</a> — earning options and eligibility categories, with no individual earnings promise.</li>
+<li><a href="https://academy.hubspot.com/courses/inbound-sales" rel="noopener">HubSpot Academy · Inbound Sales</a> — one exploratory buyer-conversation lesson. One approach among many; the page promotes a free certification course.</li>
+<li><a href="https://www.sba.gov/counseling/plan-your-business/" rel="noopener">US SBA · Plan your business</a> — what a business plan covers. It does not validate a price or prove demand.</li>
+</ul>
+</div></section>
+
+<section class="topic"><h2>Time and difficulty</h2><div class="prose"><p>About 90 minutes with the practice, in three or four sittings: 01A 20 min, 01B 30 min, 01C 15 min, 01D 25 min. Beginner, with arithmetic. If the economics section feels heavy, do only worked example 1 and the pilot table on the first pass; come back for the rest when you have a real business in front of you.</p></div></section>
+
+<section class="topic"><h2>AI boundaries</h2><div class="prose">
+<p><strong>Green:</strong> explain a term, check arithmetic, format a blank table, rehearse a definition.</p>
+<p><strong>Yellow:</strong> help you list public sources or draft a first version of the comparison from material you gathered; you verify every claim, every role and every number.</p>
+<p><strong>Red:</strong> choose the businesses, decide the scope, decide proceed/clarify/decline, interpret the economics, and write the judgment. No private client data in AI. No invented budget, revenue or decision-maker.</p>
+<p><strong>The test:</strong> read your work back and ask, "Could someone produce this without seeing this business?" If yes, AI or a template did too much. Go back to the specific evidence.</p>
+</div></section>
+
+<section class="topic"><h2>Keep this</h2><div class="prose"><p>Save the comparison sheet, the one calculation with its assumptions, the research question, the six checks and the scope note. Only the chosen business goes into the audit. Keep screened-out businesses and private notes out of anything public.</p></div></section>
+  </section>
+
+  <section class="hw-box">
+    <h2 class="eyebrow">so you actually learn it</h2>
+    <p>Phase 1 has one assignment: compare three businesses, pick one, write the scope. Start with <code>templates/business-comparison.csv</code>. <a href="homework.html#phase-1">See the assignment and the gate</a>.</p>
+    <p>Optional rehearsal, 15 minutes: take a business you use and name buyer, payer, user and approver. If two of them are the same person, say why. If you cannot name the approver, write the question you would ask.</p>
+  </section>
+
+  <section class="notes">
+    <label for="note-p01">notes for this one</label>
+    <textarea id="note-p01" data-id="p01" rows="6" placeholder="the bit that clicked, the bit that didn't, the thing you want to try"></textarea>
+    <span class="saved" id="saved-p01" aria-live="polite"></span>
+  </section>
+
+  <nav class="mod-actions" aria-label="Lesson">
+    <a class="btn primary stop-first" href="module-02.html">next: 02 Reading a business before testing</a>
+    <a class="btn stop-first" href="module-00.html">back: 00</a>
+    <a class="btn stop-first" href="lessons.html">all the lessons</a>
+    <a class="btn stop-first" href="index.html">go home</a>
+  </nav>
+  <p class="mod-hint">leaving through these buttons stops the clock and saves the minutes.</p>
+</main>
+<footer class="site-foot">
+  <span class="sign">stay soft with me.</span>
+  <span class="foot-note">made for giselle — with love, spark</span>
+</footer>
+<script src="js/grove.js"></script>
+<script>Grove.modulePage("p01");</script>
+</body>
+</html>

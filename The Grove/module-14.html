@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 — Getting clients — the grove</title>
+<meta name="description" content="A relevant observation, a specific question, and a boundary you can live with.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">skip to the page</a>
+<header class="site-head">
+  <a class="brand stop-first" href="index.html">the <em>Grove</em></a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="stop-first" href="index.html">home</a>
+    <a class="stop-first" href="lessons.html">lessons</a>
+    <a class="stop-first" href="homework.html">practice</a>
+    <a class="stop-first" href="tracker.html">progress</a>
+  </nav>
+</header>
+<main class="mod" id="main">
+  <section class="mod-head">
+    <p class="eyebrow">module 14 · phase 6 · validate</p>
+    <h1>Getting clients</h1>
+    <p class="mod-tag">A relevant observation, a specific question, and a boundary you can live with.</p>
+    <p class="reading">one sitting · 13 parts · 30 minutes</p>
+  </section>
+
+  <section class="timer-wrap" aria-label="timer">
+    <div class="timer" id="timer" data-module="p14">
+      <div class="timer-left">
+        <span class="timer-label">time on this one</span>
+        <span class="timer-clock" id="clock" role="timer" aria-label="time on this page">00:00</span>
+      </div>
+      <div class="timer-actions">
+        <button class="btn primary" id="tstart" type="button">start the clock</button>
+        <button class="btn" id="tstop" type="button" hidden>stop &amp; log it</button>
+      </div>
+    </div>
+    <p class="timer-note" id="tnote" aria-live="polite">Nothing counted yet. Start when you actually start reading.</p>
+  </section>
+
+  <section class="mod-body">
+<details class="legend">
+  <summary><span class="legend-tags" aria-hidden="true"><span class="tag">F</span><span class="tag">O</span><span class="tag">H</span><span class="tag">HO</span></span> evidence legend · keep it where you can see it</summary>
+  <div class="legend-body">
+    <ul><li><strong>[F] Verified fact.</strong> Checked against an authoritative source for that exact claim. Save the source, date and scope.</li><li><strong>[O] Observed evidence.</strong> What you saw, heard or measured under stated conditions. A review records someone's account; an AI answer records what the run displayed. Neither verifies its claims.</li><li><strong>[H] Hypothesis.</strong> What you think the evidence might mean. Say how you'd check it. “Not checked” is allowed.</li><li><strong>[HO] Hypothetical outcome.</strong> What could happen if the idea holds. Name the condition and how you'd measure it. Never put it in the results column.</li></ul>
+    <p>Label each claim. Add row IDs and a limit to each finding. In a <strong>Hypothetical example</strong>, <strong>[O, simulated]</strong> is not real evidence. Leave [F] out if there isn't one.</p>
+  </div>
+</details>
+
+<aside class="callout" aria-label="note"><p><strong>Outreach is not a broadcast.</strong>One relevant observation, one specific question, one person. No scraped list, no mass email, no "just following up" forever. The point is a conversation, not a volume target.</p></aside>
+
+<section class="frame card" aria-labelledby="fb-14">
+  <h2 id="fb-14">Before you start</h2>
+  <p class="phase-line">Phase 6 · Validate. The one assignment: Test the proposed $495 pilot with potential buyers. <a href="homework.html#phase-6">see it on the practice page</a>.</p>
+  <dl>
+    <dt>prerequisites</dt><dd>Module 13: an assembled audit sample, a scope note and a discovery script. Do not approach a buyer with an offer you have not scoped.</dd>
+    <dt>what you'll be able to do</dt><dd>Find qualified prospects, write a short evidence-led message, respect permission and platform rules, log real responses, and publish a testimonial without overclaiming.</dd>
+    <dt>why a business cares</dt><dd>They can tell the difference between a relevant question and a pitch. The first one gets answered.</dd>
+    <dt>your step on the assignment</dt><dd>Ten qualified prospects, five messages, every response (including silence) in <code>templates/pilot-log.csv</code>.</dd>
+    <dt>the three colours</dt><dd>Green, yellow and red AI use are set out on the <a href="homework.html#colours">practice page</a>.</dd>
+  </dl>
+</section>
+
+<section class="topic"><h2>1 · What you'll be able to do</h2><div class="prose">
+<p>Build a small, qualified prospect list; write a message that could only be sent to that person; ask for a conversation rather than a sale; and keep the record honest, including the noes and the silences.</p>
+</div></section>
+
+<section class="topic"><h2>2 · The plain version</h2><div class="prose">
+<p>You are not selling "AI visibility". You are offering to look at one decision with a business that has a public question it is not answering well.</p>
+<p>The message has three parts: what you noticed, why it might matter to them, and a question about whether it is worth a short conversation. No attachment. No price in the first message. No promise.</p>
+</div></section>
+
+<section class="topic"><h2>3 · Where clients come from</h2><div class="prose">
+<div class="table-wrap">
+<table>
+<caption>five sources, different yields</caption>
+<thead><tr><th>Source</th><th>What it looks like</th><th>Effort</th><th>Honest expectation</th></tr></thead>
+<tbody>
+<tr><td><strong>People who know your work</strong></td><td>Former colleagues, classmates, past clients.</td><td>Low</td><td>Warmest; often one conversation.</td></tr>
+<tr><td><strong>Referrals</strong></td><td>Someone introduces you to a business they know.</td><td>Low</td><td>Best conversion; slow to start.</td></tr>
+<tr><td><strong>Communities</strong></td><td>Owner groups, local associations, trade forums.</td><td>Medium</td><td>Works through participation, not posting links.</td></tr>
+<tr><td><strong>Direct research</strong></td><td>You find a business with a visible, specific gap.</td><td>High</td><td>Low reply rate; high relevance when it lands.</td></tr>
+<tr><td><strong>Public writing</strong></td><td>A useful note about a problem you understand.</td><td>High</td><td>Slow; compounds if you keep it up.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Volumes are not promises.</strong> "Ten messages, one reply" is a planning assumption, not a benchmark. Track your own.</p>
+</div></section>
+
+<section class="topic"><h2>4 · Qualify before you write</h2><div class="prose">
+<p>Use the six checks from module 02. A prospect is worth a message only when:</p>
+<ul>
+<li><strong>Evidence:</strong> you can see a real page or answer that is unclear, wrong or missing.</li>
+<li><strong>Access:</strong> the page is public and the observation can be checked.</li>
+<li><strong>Urgency:</strong> something suggests the problem is live — a launch, a season, a public complaint.</li>
+<li><strong>Authority:</strong> you can identify someone who could decide, or ask who does.</li>
+<li><strong>Budget:</strong> unknown is fine; you are not asking for money in the first message.</li>
+<li><strong>Feasibility:</strong> the fix is within a small scope.</li>
+</ul>
+<p>If evidence or access fails, do not write. A message about a problem you cannot show is a cold pitch with nicer words.</p>
+</div></section>
+
+<section class="topic"><h2>5 · The message</h2><div class="prose">
+<p>Four sentences, under 120 words:</p>
+<ol>
+<li><strong>What you noticed</strong> — a specific page, answer or listing, with the date.</li>
+<li><strong>Why it might matter</strong> — the buying decision it touches, in their terms.</li>
+<li><strong>What you are not saying</strong> — no promise, no diagnosis.</li>
+<li><strong>The question</strong> — "Is this worth fifteen minutes?"</li>
+</ol>
+<div class="practice-box">
+<h3>Example · hypothetical</h3>
+<p>"I looked at your pricing page on 5 December because I was checking how small course businesses describe live versus recorded classes. The page says 'live cohort plus recordings', but the first AI answer I ran described the course as self-paced and cited two review sites instead of your page. I don't know whether that costs you enrolments — I haven't tested it. Is it worth fifteen minutes to see whether it's a real problem?"</p>
+<p><strong>Why it works:</strong> specific, dated, checkable, no promise, and the ask is a conversation.</p>
+<p><strong>Weak version:</strong> "Hi, I help businesses get found by AI. We offer a full audit for $495. Book a call." No observation, no relevance, and the price arrives before the problem.</p>
+</div>
+<p><strong>Never:</strong> attach a report unasked; claim you "noticed" something you did not check; pretend to be a customer; use a fake reply thread; send the same text to fifty people with the name swapped.</p>
+</div></section>
+
+<section class="topic"><h2>6 · Permission, platform rules and one follow-up</h2><div class="prose">
+<p>Public does not mean "email them". Respect the platform's terms, the person's stated preferences and any applicable marketing rules in your country.</p>
+<ul>
+<li><strong>One message, one follow-up.</strong> If there is no reply, stop. Silence is an answer.</li>
+<li><strong>No scraped lists.</strong> A list you did not qualify is spam with a spreadsheet.</li>
+<li><strong>No pretending.</strong> Do not use a fake identity, a fake customer, or a "quick question" that is a sales script.</li>
+<li><strong>Give an easy out.</strong> "If this isn't relevant, tell me and I won't follow up."</li>
+<li><strong>Keep records.</strong> Who, when, what you sent, what happened. The pilot log is the record.</li>
+</ul>
+</div></section>
+
+<section class="topic"><h2>7 · Logging the response</h2><div class="prose">
+<p>In <code>templates/pilot-log.csv</code>, record the truth:</p>
+<ul>
+<li><code>stage</code>: researched, first contact, conversation, proposal, decision, no.</li>
+<li><code>response</code>: replied, asked a question, asked for scope, said no, went quiet.</li>
+<li><code>feedback</code>: what they said, paraphrased.</li>
+<li><code>next_decision</code>: continue, narrow, pause or stop, and why.</li>
+</ul>
+<p><strong>A reply is not a sale.</strong> A meeting is not a sale. A payment is a sale — and one sale is not a market. Keep them separate in the log and in your head.</p>
+</div></section>
+
+<section class="topic"><h2>8 · Testimonials and results</h2><div class="prose">
+<p>If you publish a client result, you need permission and accuracy.</p>
+<p><strong>The FTC rule, in scope:</strong> under its guidance on endorsements that do not reflect the typical consumer experience, a "results not typical" disclaimer does not cure an atypical testimonial; the advertiser must either prove the result is typical or clearly disclose the generally expected performance <strong><span class="tag">F</span></strong> (C-05). That is US federal guidance, not legal advice; check the rules where you operate.</p>
+<p><strong>In practice:</strong></p>
+<ul>
+<li>Get written permission for the quote and the name.</li>
+<li>Keep the numbers exactly as measured, with the window and the method.</li>
+<li>If the result is unusual, say so and give the typical range if you know it.</li>
+<li>Never invent a client, a quote or a before/after.</li>
+<li>Keep private pilot data (fees, objections, hours) out of public case studies.</li>
+</ul>
+</div></section>
+
+<section class="topic"><h2>9 · Same approach, another business</h2><div class="prose">
+<p><strong>Hypothetical examples · <span class="tag">H</span>.</strong> A roofer: "Your service-area page lists two towns, but your Google profile lists five; the AI answer names the two." A SaaS: "Your help article says cancellation is in-app, but the pricing FAQ says email support; the answer quotes both." A creator: "The membership page lists benefits, but the answer can only describe the free tier." Each is specific, dated and checkable.</p>
+</div></section>
+
+<section class="topic"><h2>10 · Mistakes this page is trying to prevent</h2><div class="prose">
+<p><strong>Volume as a strategy.</strong> A hundred bad messages is not a pipeline.</p>
+<p><strong>A pitch disguised as an observation.</strong> Buyers can tell.</p>
+<p><strong>Claiming a result you did not measure.</strong> The fastest way to lose the next client.</p>
+<p><strong>No follow-up log.</strong> You cannot learn from what you did not record.</p>
+<p><strong>Publishing a testimonial without permission.</strong> A legal and ethical problem in one move.</p>
+<p><strong>Treating a friendly reply as demand.</strong> A reply is a conversation; demand is a payment.</p>
+</div></section>
+
+<section class="topic"><h2>11 · Guided practice, with feedback</h2><div class="prose">
+<p><strong>Try it (10 minutes).</strong> Rewrite this: "Hi! I help local businesses dominate AI search. Our proven system gets you recommended by ChatGPT. Only $495 this month. Reply YES."</p>
+<div class="practice-box">
+<h3>Worked answer</h3>
+<p>"I looked at your booking page on 5 December: it says walk-ins are welcome, but the first AI answer about your studio said appointment-only. I haven't tested whether that affects bookings. Is it worth fifteen minutes to check?"</p>
+<p><strong>Why the rewrite works:</strong> one specific observation, a date, a possible consequence, a limit, and a question. <strong>What was removed:</strong> "dominate", "proven", "recommended", the price and the fake urgency.</p>
+</div>
+</div></section>
+
+<section class="topic"><h2>12 · Your turn</h2><div class="prose">
+<p>Part of the Phase 6 assignment:</p>
+<ol>
+<li>Build a list of <strong>10 qualified prospects</strong> with the six checks.</li>
+<li>Write and send <strong>5 messages</strong> — or, if you are not ready to contact real businesses, write them and mark the run <strong>simulated</strong>.</li>
+<li>Log every response, including none, in <code>templates/pilot-log.csv</code>.</li>
+<li>Write three lines: what you learned, what you would change, and whether to continue, narrow, pause or stop.</li>
+</ol>
+<p><strong>A simulated run is practice, not validation.</strong> Label it. Real validation requires real people and real replies.</p>
+</div></section>
+
+<section class="topic"><h2>13 · Knowledge check, with the reasoning</h2><div class="prose">
+<details><summary>What makes a first message worth sending?</summary><p>A specific, dated, checkable observation about a page or answer, tied to a buying decision, with a question rather than a pitch.</p></details>
+<details><summary>How many follow-ups?</summary><p>One. Then stop. Silence is an answer and chasing is not a strategy.</p></details>
+<details><summary>Does "results not typical" make an atypical testimonial okay?</summary><p>No. FTC guidance says that disclaimer does not cure it; prove typicality or disclose generally expected performance.</p></details>
+<details><summary>Is a reply a sale?</summary><p>No. A reply is a conversation; a payment is a sale; one sale is not a market.</p></details>
+<details><summary>What do you do with a no?</summary><p>Record it with the reason. It tells you which qualification check failed.</p></details>
+</div></section>
+
+<section class="topic"><h2>14 · Completion rubric, time and AI boundaries</h2><div class="prose">
+<p>Score 0/1/2. This is the Phase 6 gate.</p>
+<div class="table-wrap">
+<table>
+<caption>gate 6 · outreach and validation</caption>
+<thead><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><td><strong>Evidence integrity</strong></td><td>Messages make claims you did not check.</td><td>Some observations dated; others vague.</td><td>Every message names a dated, checkable observation and a limit.</td></tr>
+<tr><td><strong>Reasoning</strong></td><td>Pitch without a problem.</td><td>Problem stated but the ask is unclear.</td><td>Observation, relevance, limit and question form one coherent ask.</td></tr>
+<tr><td><strong>Commercial relevance</strong></td><td>No decision or buyer.</td><td>Generic "grow your business".</td><td>Tied to a named buying decision and a qualified prospect.</td></tr>
+<tr><td><strong>Feasibility</strong></td><td>Scope or price cannot be delivered.</td><td>Possible but unbounded.</td><td>The ask leads to a scoped pilot with a defined fee.</td></tr>
+<tr><td><strong>Communication</strong></td><td>Hype, jargon, pressure.</td><td>Readable but salesy.</td><td>Short, plain, specific, easy to decline.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="scorekey">PASS: at least 8/10, no zero, and evidence integrity = 2.</p>
+<p><strong>Time:</strong> 30 minutes to read and practise; 90 minutes to build the list, write five messages and log the outcomes. Intermediate.</p>
+<p><strong>Green:</strong> format the log; check a date. <strong>Yellow:</strong> tighten a message you wrote; suggest a subject line. <strong>Red:</strong> choose the prospects, decide what is worth saying, send anything, interpret a reply, publish a result. Never let AI send outreach or write a client quote.</p>
+<p><strong>Keep:</strong> the prospect list, the five messages, the pilot log and the three-line decision.</p>
+</div></section>
+
+<section class="topic"><h2>Read only what you need</h2><div class="prose">
+<ul>
+<li><a href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-faqs" rel="noopener">FTC · Endorsement Guides FAQs</a> — the testimonial/typicality section. US federal guidance, not legal advice.</li>
+<li><a href="https://academy.hubspot.com/courses/inbound-sales" rel="noopener">HubSpot Academy · Inbound Sales</a> — exploratory conversations. One approach among many.</li>
+<li><a href="https://www.sba.gov/counseling/plan-your-business/" rel="noopener">US SBA · Plan your business</a> — planning context, not demand evidence.</li>
+</ul>
+</div></section>
+  </section>
+
+  <section class="hw-box">
+    <h2 class="eyebrow">so you actually learn it</h2>
+    <p>Phase 6 has one assignment: test the pilot with potential buyers. The message and the log are the evidence. <a href="homework.html#phase-6">See the assignment and the gate</a>.</p>
+    <p>Optional rehearsal, 15 minutes: take a cold email you received and mark the observation, the relevance, the ask and the promise. Rewrite it with one of each removed.</p>
+  </section>
+
+  <section class="notes">
+    <label for="note-p14">notes for this one</label>
+    <textarea id="note-p14" data-id="p14" rows="6" placeholder="the bit that clicked, the bit that didn't, the thing you want to try"></textarea>
+    <span class="saved" id="saved-p14" aria-live="polite"></span>
+  </section>
+
+  <nav class="mod-actions" aria-label="Lesson">
+    <a class="btn primary stop-first" href="module-15.html">next: 15 Glossary</a>
+    <a class="btn stop-first" href="module-13.html">back: 13</a>
+    <a class="btn stop-first" href="lessons.html">all the lessons</a>
+    <a class="btn stop-first" href="index.html">go home</a>
+  </nav>
+  <p class="mod-hint">leaving through these buttons stops the clock and saves the minutes.</p>
+</main>
+<footer class="site-foot">
+  <span class="sign">stay soft with me.</span>
+  <span class="foot-note">made for giselle — with love, spark</span>
+</footer>
+<script src="js/grove.js"></script>
+<script>Grove.modulePage("p14");</script>
+</body>
+</html>

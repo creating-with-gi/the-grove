@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 — Reading a business before testing — the grove</title>
+<meta name="description" content="Six checks that decide whether you can study this business, before you run a single prompt.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">skip to the page</a>
+<header class="site-head">
+  <a class="brand stop-first" href="index.html">the <em>Grove</em></a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="stop-first" href="index.html">home</a>
+    <a class="stop-first" href="lessons.html">lessons</a>
+    <a class="stop-first" href="homework.html">practice</a>
+    <a class="stop-first" href="tracker.html">progress</a>
+  </nav>
+</header>
+<main class="mod" id="main">
+  <section class="mod-head">
+    <p class="eyebrow">module 02 · phase 1 · understand</p>
+    <h1>Reading a business before testing</h1>
+    <p class="mod-tag">Before you run anything, find out whether this business can be studied at all — and whether it should be.</p>
+    <p class="reading">one sitting · 14 parts · 25 minutes to read, 40 with the practice</p>
+  </section>
+
+  <section class="timer-wrap" aria-label="timer">
+    <div class="timer" id="timer" data-module="p02">
+      <div class="timer-left">
+        <span class="timer-label">time on this one</span>
+        <span class="timer-clock" id="clock" role="timer" aria-label="time on this page">00:00</span>
+      </div>
+      <div class="timer-actions">
+        <button class="btn primary" id="tstart" type="button">start the clock</button>
+        <button class="btn" id="tstop" type="button" hidden>stop &amp; log it</button>
+      </div>
+    </div>
+    <p class="timer-note" id="tnote" aria-live="polite">Nothing counted yet. Start when you actually start reading.</p>
+  </section>
+
+  <section class="mod-body">
+<details class="legend">
+  <summary><span class="legend-tags" aria-hidden="true"><span class="tag">F</span><span class="tag">O</span><span class="tag">H</span><span class="tag">HO</span></span> evidence legend · keep it where you can see it</summary>
+  <div class="legend-body">
+    <ul><li><strong>[F] Verified fact.</strong> Checked against an authoritative source for that exact claim. Save the source, date and scope.</li><li><strong>[O] Observed evidence.</strong> What you saw, heard or measured under stated conditions. A review records someone's account; an AI answer records what the run displayed. Neither verifies its claims.</li><li><strong>[H] Hypothesis.</strong> What you think the evidence might mean. Say how you'd check it. “Not checked” is allowed.</li><li><strong>[HO] Hypothetical outcome.</strong> What could happen if the idea holds. Name the condition and how you'd measure it. Never put it in the results column.</li></ul>
+    <p>Label each claim. Add row IDs and a limit to each finding. In a <strong>Hypothetical example</strong>, <strong>[O, simulated]</strong> is not real evidence. Leave [F] out if there isn't one.</p>
+  </div>
+</details>
+
+<aside class="callout" aria-label="note"><p><strong>Practice numbers aren't benchmarks.</strong> The $495 pilot is an experimental price with a written scope and agreed timing — not a market rate, not a promise and not proof anyone will buy. Two engines, one capture per run. No raw customer data, implementation, regulated advice or guarantees. Use the evidence legend on every example and finding.</p></aside>
+
+<section class="frame card" aria-labelledby="fb-02">
+  <h2 id="fb-02">Before you start</h2>
+  <p class="phase-line">Phase 1 · Understand. The one assignment: Compare three businesses from different industries; pick one. <a href="homework.html#phase-1">see it on the practice page</a>.</p>
+  <dl>
+    <dt>prerequisites</dt><dd>Module 01. You need the vocabulary of buyer, payer, user, approver, offer and journey, and the six checks in 01D. If those are still foggy, reread 01A and 01D before this page.</dd>
+    <dt>what you'll be able to do</dt><dd>Read a business's public presence, mark what you know and don't know, and make a defensible decision: proceed, clarify, or decline.</dd>
+    <dt>why a business cares</dt><dd>A polished site is not the same as a business that can be studied. A cheap audit of the wrong business wastes their time and your credibility.</dd>
+    <dt>your step on the assignment</dt><dd>Apply the six checks to your three businesses. Put the decision and the unknowns in <code>templates/business-comparison.csv</code>.</dd>
+    <dt>the three colours</dt><dd>Green, yellow and red AI use are set out on the <a href="homework.html#colours">practice page</a>.</dd>
+  </dl>
+</section>
+
+<section class="topic"><h2>1 · What you'll be able to do</h2><div class="prose">
+<p>Look at a business the way a careful stranger would: what it sells, who decides, what is public, what needs permission, and what you would be guessing. Then say one of three things — <strong>proceed</strong>, <strong>clarify</strong>, or <strong>decline</strong> — with a reason you could defend to the owner.</p>
+<p>This is not a score for "good business" or "bad website". It is a study-feasibility check. A quiet, unglamorous business can be an excellent first audit. A beautiful brand can be impossible to study without access you don't have.</p>
+</div></section>
+
+<section class="topic"><h2>2 · The plain version</h2><div class="prose">
+<p>Two questions, in this order.</p>
+<p><strong>Can this business be studied?</strong> Is there enough public or permissioned evidence to answer a real question, without inventing anything? Can you see the pages a buyer sees? Can you find the decision the owner is actually trying to make?</p>
+<p><strong>Should it be studied?</strong> Is there a problem worth the fee now, a person who can act, and a change small enough to test? If yes, say what you'd look at and what you'd leave out.</p>
+<p>Unknown is not no, and unknown is not yes. It is a question to ask or a limit to record. Most beginner mistakes come from turning an unknown into a confident story: "they're too small to pay", "they're obviously losing sales", "their prices are hidden so AI can't quote them". Each of those is a hypothesis wearing a fact's clothes.</p>
+</div></section>
+
+<section class="topic"><h2>3 · The six checks</h2><div class="prose">
+<p>Run these before any prompt, interview or audit. Mark each one <strong>yes</strong>, <strong>no</strong>, or <strong>unknown</strong>, with one line of evidence. The decision comes after, not before.</p>
+<div class="table-wrap">
+<table>
+<caption>the six checks · what you can see publicly vs what needs permission</caption>
+<thead><tr><th>Check</th><th>The real question</th><th>What public pages can tell you</th><th>What needs permission or a conversation</th></tr></thead>
+<tbody>
+<tr><td><strong>Evidence</strong></td><td>Is there enough to study a real decision?</td><td>Pages, prices, listings, public reviews, help articles, public posts.</td><td>Support tickets, sales calls, analytics, customer emails.</td></tr>
+<tr><td><strong>Access</strong></td><td>Can you lawfully see and use it?</td><td>Whether a page is public, gated, or behind a login.</td><td>Permission to quote, record, export or republish.</td></tr>
+<tr><td><strong>Urgency</strong></td><td>Is this problem live now?</td><td>Signals in public posts, announcements, hiring, launches.</td><td>Whether it is actually costing them this quarter.</td></tr>
+<tr><td><strong>Authority</strong></td><td>Who can say yes?</td><td>Team page, about page, published roles.</td><td>The actual decision-maker and who else must agree.</td></tr>
+<tr><td><strong>Budget</strong></td><td>Can they pay for this work?</td><td>Almost nothing reliable. A price list is not a budget.</td><td>Whether money exists and is allocated — ask, never assume.</td></tr>
+<tr><td><strong>Feasibility</strong></td><td>Can a small change be made and measured?</td><td>Whether pages are editable, who owns the site, how changes ship.</td><td>Who implements, what breaks, what window is realistic.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Budget is the one you cannot read from outside.</strong> A business can have visible prices, a big catalogue and a polished brand and still have no money for an audit this quarter. Mark it unknown and ask.</p>
+</div></section>
+
+<section class="topic"><h2>4 · One worked example, with the reasoning</h2><div class="prose">
+<p><strong>Hypothetical example · B2B software.</strong> <strong><span class="tag">O, simulated</span></strong> A small scheduling tool sells a monthly plan. The pricing page lists three tiers and a "contact us" enterprise option. The help centre has articles about cancelling and exporting data. Two public review sites show recent reviews.</p>
+<p>Walk the checks:</p>
+<ul>
+<li><strong>Evidence — yes.</strong> Public pricing, help articles and reviews exist. You can study whether a buyer can find cancellation terms before paying.</li>
+<li><strong>Access — yes for public pages.</strong> No login needed to read them. Quoting a review still needs care.</li>
+<li><strong>Urgency — unknown.</strong> Nothing public says cancellation confusion is costing them now.</li>
+<li><strong>Authority — unknown.</strong> The about page names a founder, not who buys audits.</li>
+<li><strong>Budget — unknown.</strong> A listed price tells you what they charge, not what they can spend.</li>
+<li><strong>Feasibility — yes.</strong> The help article and pricing page are editable, and a wording change could be measured with a repeat check.</li>
+</ul>
+<p><strong>Decision: clarify.</strong> Two questions would settle it: "Is confusion about cancellation showing up in support tickets or refunds?" and "Who would own a wording change on the pricing page?" If both answers are no, decline politely. If they are yes, you have a scoped study of one page and one help article — not the whole product.</p>
+<p>Notice what did not happen: no guess about revenue, no claim that the page is losing sales, no price invented for the work. The reasoning is the deliverable, not the verdict.</p>
+</div></section>
+
+<section class="topic"><h2>5 · Same checks, another business</h2><div class="prose">
+<p><strong>Hypothetical examples · <span class="tag">H</span>.</strong></p>
+<ul>
+<li><strong>High-ticket service (roofing).</strong> Evidence: service pages, service area, public reviews. Access: public. Urgency: unknown. Authority: often the owner. Budget: unknown. Feasibility: depends on who updates the site. Likely decision: clarify.</li>
+<li><strong>Online education.</strong> Evidence: course pages, curriculum, refund policy, reviews. Access: public pages, but student data is private. Urgency: unknown. Authority: a marketing lead, maybe a founder. Budget: unknown. Feasibility: yes if the page is theirs. Likely decision: proceed, scoped to the enrolment page.</li>
+<li><strong>Creator business.</strong> Evidence: public posts, membership page, comments. Access: public. Urgency: unknown. Authority: the creator. Budget: unknown. Feasibility: yes, but the audience is the asset — be careful with quotes and personal stories. Likely decision: clarify.</li>
+</ul>
+<p>The same six checks produce different decisions. That is the point: the decision is about this business, not about a category.</p>
+</div></section>
+
+<section class="topic"><h2>6 · Mistakes this page is trying to prevent</h2><div class="prose">
+<p><strong>Auditing a business with nothing public.</strong> If the only presence is a link-in-bio, you cannot study a buying journey. Say so and stop.</p>
+<p><strong>Treating a polished site as fit.</strong> Design quality says nothing about whether they can pay, who decides, or whether the problem is live.</p>
+<p><strong>Treating unknown budget as no.</strong> You will decline good work. Ask.</p>
+<p><strong>Guessing finances from prices.</strong> A price list is not revenue, margin or cash. Mark it and move on.</p>
+<p><strong>Scoping the whole business.</strong> One journey, up to three public pages. If the scope needs a login you don't have, it isn't in scope yet.</p>
+<p><strong>Declining without a reason.</strong> "Not a fit" is not a finding. Name which check failed and what would change it.</p>
+</div></section>
+
+<section class="topic"><h2>7 · Guided practice, with feedback</h2><div class="prose">
+<p>Take one business you already know. Fill the six checks in three minutes, out loud or in a note. Then read these two responses and decide which one is yours:</p>
+<div class="practice-box">
+<h3>Feedback A</h3>
+<p>"Evidence yes — I found the pricing page and two reviews. Access yes for pages, unknown for quotes. Urgency unknown. Authority unknown. Budget unknown. Feasibility unknown because I can't tell who runs the site. Decision: clarify. My two questions are about urgency and who owns the page."</p>
+<p><strong>Why this works:</strong> every unknown is named, the decision follows the checks, and the questions are the next action.</p>
+</div>
+<div class="practice-box">
+<h3>Feedback B</h3>
+<p>"Looks like a solid business with good reviews. Probably could use better SEO. I'd charge $495 and see."</p>
+<p><strong>Why this fails:</strong> "probably" is doing the work of evidence. No check is marked, no unknown is named, and the price is decided before the problem. Retry: mark all six checks, then write one sentence per unknown.</p>
+</div>
+</div></section>
+
+<section class="topic"><h2>8 · Your turn</h2><div class="prose">
+<p>This is part of the Phase 1 assignment, not a new one. For each of your three businesses, fill one row of <code>templates/business-comparison.csv</code> with the six checks summarised in <code>fit</code> and the gaps in <code>unknowns</code>. Then choose one business and write:</p>
+<ol>
+<li>the decision — proceed, clarify, or decline;</li>
+<li>the two questions that would change the decision;</li>
+<li>a scope note: one journey, up to three public pages, what's in, what's out, and what the owner could decide with the result.</li>
+</ol>
+<p>No outreach required. If you cannot answer a check, write <em>unknown</em> and the question you would ask. That is a complete answer.</p>
+</div></section>
+
+<section class="topic"><h2>9 · Knowledge check, with the reasoning</h2><div class="prose">
+<details><summary>A business has one product, visible prices and no reviews anywhere. Decline?</summary><p>Not automatically. One product can still support a study of one buying decision. No reviews is a gap in customer voice, not a reason to decline. Mark evidence as partial, check access and urgency, and decide on the whole picture.</p></details>
+<details><summary>Their site is beautiful and they list enterprise pricing. Can they pay?</summary><p>Unknown. A listed price is what they charge, not what they have available. Budget needs a conversation, not an inference.</p></details>
+<details><summary>You cannot see who runs the site. Is authority a no?</summary><p>No — it is unknown. The next action is to find out, not to write the business off. Ask, or check public roles and the about page.</p></details>
+<details><summary>Why is "unknown" better than a confident guess here?</summary><p>Because the guess travels into the scope and the report. A named unknown becomes a question you can ask; a guess becomes a claim you have to defend without evidence.</p></details>
+</div></section>
+
+<section class="topic"><h2>10 · Completion rubric</h2><div class="prose">
+<p>Score your own work before anyone else does. Each criterion is 0 (absent), 1 (partial or assisted), or 2 (independent and defensible).</p>
+<div class="table-wrap">
+<table>
+<caption>gate 1 evidence · this page's part</caption>
+<thead><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><td><strong>Evidence integrity</strong></td><td>Checks are guesses or missing.</td><td>Some checks cite a page; others are assumed.</td><td>Every check has a yes/no/unknown and a named source or a named question.</td></tr>
+<tr><td><strong>Reasoning</strong></td><td>Decision doesn't follow the checks.</td><td>Decision is plausible but a check is skipped.</td><td>Decision follows the checks; unknowns are named and the two questions would change it.</td></tr>
+<tr><td><strong>Commercial relevance</strong></td><td>No link to a buying decision or money.</td><td>A vague link to "marketing".</td><td>Names the decision, the buyer and what a result would let them do.</td></tr>
+<tr><td><strong>Feasibility</strong></td><td>Scope is the whole business or needs access you lack.</td><td>Scope is broad but possible.</td><td>One journey, up to three pages, with in/out and an owner for the change.</td></tr>
+<tr><td><strong>Communication</strong></td><td>Jargon or no structure.</td><td>Understandable but loose.</td><td>An owner could read it once and know what you'd do and what you need.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="scorekey">PASS: at least 8/10, no zero, and evidence integrity = 2. Anything else is a retry, not a failure.</p>
+<p>If evidence integrity is below 2, the retry is: pick one business and mark all six checks with a source or a question, before writing any decision.</p>
+</div></section>
+
+<section class="topic"><h2>11 · Read only what you need</h2><div class="prose">
+<ul>
+<li><a href="https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/" rel="noopener">Nielsen Norman Group · How to Conduct a Heuristic Evaluation</a> — an expert inspection against criteria, in three steps, ideally by three to five independent evaluators. It cannot replace user research; use it to structure what <em>you</em> notice, not as customer evidence.</li>
+<li><a href="https://www.sba.gov/counseling/plan-your-business/" rel="noopener">US SBA · Plan your business</a> — what a business plan covers, including market analysis. It does not validate a price or prove demand.</li>
+</ul>
+</div></section>
+
+<section class="topic"><h2>12 · Time and difficulty</h2><div class="prose"><p>25 minutes to read and answer the knowledge check. 40–60 minutes to run the six checks on three businesses and write the scope note. Beginner. If you are stuck for more than ten minutes on one check, write the question you would ask and move on — that is the exercise.</p></div></section>
+
+<section class="topic"><h2>13 · AI boundaries</h2><div class="prose">
+<p><strong>Green:</strong> explain a term; format a blank comparison table; rehearse what a question means.</p>
+<p><strong>Yellow:</strong> let it gather public page links or summarise a page you then open yourself. You check every claim and decide every check.</p>
+<p><strong>Red:</strong> choose the business, mark the checks, decide proceed/clarify/decline, write the scope and make the judgment. Do not paste private notes or client data into AI, and do not let it invent a budget, a decision-maker or a revenue figure.</p>
+</div></section>
+
+<section class="topic"><h2>14 · Keep this</h2><div class="prose"><p>Save the dated comparison row, the six checks and the scope note. The audit uses only the chosen business's row; keep the other two out of the public version. If you later learn a check was wrong, date the correction rather than quietly editing it.</p></div></section>
+  </section>
+
+  <section class="hw-box">
+    <h2 class="eyebrow">so you actually learn it</h2>
+    <p>Your Phase 1 assignment is the three-business comparison. Use <code>templates/business-comparison.csv</code>: one row per business, six checks in <code>fit</code>, gaps in <code>unknowns</code>, and a scope note for the one you pick. <a href="homework.html#phase-1">See the assignment</a>.</p>
+    <p>Optional rehearsal, 15 minutes: take the business you almost declined and write the two questions that would have changed your mind. If you can't write them, your decline was a guess.</p>
+  </section>
+
+  <section class="notes">
+    <label for="note-p02">notes for this one</label>
+    <textarea id="note-p02" data-id="p02" rows="6" placeholder="the bit that clicked, the bit that didn't, the thing you want to try"></textarea>
+    <span class="saved" id="saved-p02" aria-live="polite"></span>
+  </section>
+
+  <nav class="mod-actions" aria-label="Lesson">
+    <a class="btn primary stop-first" href="module-03.html">next: 03 Think like a researcher</a>
+    <a class="btn stop-first" href="module-01.html">back: 01</a>
+    <a class="btn stop-first" href="lessons.html">all the lessons</a>
+    <a class="btn stop-first" href="index.html">go home</a>
+  </nav>
+  <p class="mod-hint">leaving through these buttons stops the clock and saves the minutes.</p>
+</main>
+<footer class="site-foot">
+  <span class="sign">stay soft with me.</span>
+  <span class="foot-note">made for giselle — with love, spark</span>
+</footer>
+<script src="js/grove.js"></script>
+<script>Grove.modulePage("p02");</script>
+</body>
+</html>

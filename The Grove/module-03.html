@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 — Think like a researcher — the grove</title>
+<meta name="description" content="Collect a sample you can defend, code it the same way twice, and keep the row that doesn't fit.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">skip to the page</a>
+<header class="site-head">
+  <a class="brand stop-first" href="index.html">the <em>Grove</em></a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="stop-first" href="index.html">home</a>
+    <a class="stop-first" href="lessons.html">lessons</a>
+    <a class="stop-first" href="homework.html">practice</a>
+    <a class="stop-first" href="tracker.html">progress</a>
+  </nav>
+</header>
+<main class="mod" id="main">
+  <section class="mod-head">
+    <p class="eyebrow">module 03 · phase 2 · investigate</p>
+    <h1>Think like a researcher</h1>
+    <p class="mod-tag">Collect a sample you can defend, code it the same way twice, and keep the row that doesn't fit.</p>
+    <p class="reading">two sittings · 14 parts · 25 minutes to read, 2 hours with the practice</p>
+  </section>
+
+  <section class="timer-wrap" aria-label="timer">
+    <div class="timer" id="timer" data-module="p03">
+      <div class="timer-left">
+        <span class="timer-label">time on this one</span>
+        <span class="timer-clock" id="clock" role="timer" aria-label="time on this page">00:00</span>
+      </div>
+      <div class="timer-actions">
+        <button class="btn primary" id="tstart" type="button">start the clock</button>
+        <button class="btn" id="tstop" type="button" hidden>stop &amp; log it</button>
+      </div>
+    </div>
+    <p class="timer-note" id="tnote" aria-live="polite">Nothing counted yet. Start when you actually start reading.</p>
+  </section>
+
+  <section class="mod-body">
+<details class="legend">
+  <summary><span class="legend-tags" aria-hidden="true"><span class="tag">F</span><span class="tag">O</span><span class="tag">H</span><span class="tag">HO</span></span> evidence legend · keep it where you can see it</summary>
+  <div class="legend-body">
+    <ul><li><strong>[F] Verified fact.</strong> Checked against an authoritative source for that exact claim. Save the source, date and scope.</li><li><strong>[O] Observed evidence.</strong> What you saw, heard or measured under stated conditions. A review records someone's account; an AI answer records what the run displayed. Neither verifies its claims.</li><li><strong>[H] Hypothesis.</strong> What you think the evidence might mean. Say how you'd check it. “Not checked” is allowed.</li><li><strong>[HO] Hypothetical outcome.</strong> What could happen if the idea holds. Name the condition and how you'd measure it. Never put it in the results column.</li></ul>
+    <p>Label each claim. Add row IDs and a limit to each finding. In a <strong>Hypothetical example</strong>, <strong>[O, simulated]</strong> is not real evidence. Leave [F] out if there isn't one.</p>
+  </div>
+</details>
+
+<aside class="callout" aria-label="note"><p><strong>Your sample is not the market.</strong> Twenty reviews are twenty accounts, not twenty percent of buyers. People choose whether to post; platforms choose what to show. Say what your sample is, how you chose it, and what it cannot tell you — every time.</p></aside>
+
+<section class="frame card" aria-labelledby="fb-03">
+  <h2 id="fb-03">Before you start</h2>
+  <p class="phase-line">Phase 2 · Investigate. The one assignment: Collect and categorise 20–30 customer observations. <a href="homework.html#phase-2">see it on the practice page</a>.</p>
+  <dl>
+    <dt>prerequisites</dt><dd>Module 01 (buyer, journey, research question) and module 02 (evidence and access checks). You need a chosen business and one research question before you collect anything.</dd>
+    <dt>what you'll be able to do</dt><dd>Write a sampling plan, collect traceable observations, code them consistently, handle duplicates and counterexamples, and state the limits of what you gathered.</dd>
+    <dt>why a business cares</dt><dd>What the owner thinks buyers ask and what buyers actually say are two different inputs. This is how you get the second one without inventing it.</dd>
+    <dt>your step on the assignment</dt><dd>Use <code>templates/research-log.csv</code>. One observation per row, with ID, source, date, rule, code and limitation.</dd>
+    <dt>the three colours</dt><dd>Green, yellow and red AI use are set out on the <a href="homework.html#colours">practice page</a>.</dd>
+  </dl>
+</section>
+
+<section class="topic"><h2>1 · What you'll be able to do</h2><div class="prose">
+<p>Gather usable customer observations, tag them by buying question, and explain what your sample can and cannot tell you. Then run one interview that produces a concrete story rather than a polite opinion.</p>
+</div></section>
+
+<section class="topic"><h2>2 · The plain version</h2><div class="prose">
+<p><strong>Voice of the Customer</strong> is what people say about what they need, expected or ran into. It lives in reviews, interviews, forum posts and feedback. A company's help page is not the customer's voice; it is a place to check whether the question has an answer.</p>
+<p><strong>Triangulation</strong> means looking at the same question from more than one angle: a review, a forum thread, an interview, a page you read yourself. Different methods have different blind spots, so several methods can strengthen a conclusion <strong><span class="tag">F</span></strong> (NN/g). What triangulation does not do is turn a small sample into a representative one. The same article says a small sample is a real limitation; two sources agreeing is not a market study.</p>
+<p><strong>Interviews collect reported behaviour, not observed behaviour.</strong> People misremember, leave out details, and tell you what makes them look reasonable <strong><span class="tag">F</span></strong> (NN/g). That does not make interviews useless. It tells you what to do with them: ask about a specific past event, ask what happened next, and treat the answer as a report.</p>
+</div></section>
+
+<section class="topic"><h2>3 · Start with a research question and a sampling plan</h2><div class="prose">
+<p>Before you open a single tab, write the question and the rule for collecting. A sample without a rule is a pile.</p>
+<div class="table-wrap">
+<table>
+<caption>the sampling plan · six lines you can write in five minutes</caption>
+<thead><tr><th>Line</th><th>What to write</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Question</strong></td><td>The one question this sample is for.</td><td>Can a first-time buyer tell whether the course is live or recorded before paying?</td></tr>
+<tr><td><strong>Frame</strong></td><td>Where the observations come from.</td><td>Public reviews on two review sites and the course's public comments.</td></tr>
+<tr><td><strong>Selection rule</strong></td><td>Which ones you take, in advance.</td><td>All reviews from the last 12 months that mention scheduling, live classes or recordings.</td></tr>
+<tr><td><strong>Date window</strong></td><td>Publication or collection dates included.</td><td>Published 2025-12-01 to 2026-12-01; collected 2026-12-04.</td></tr>
+<tr><td><strong>Target and stopping</strong></td><td>How many, and when you stop.</td><td>20–30 distinct observations, stop when three new rows add no new code, or when the frame is exhausted.</td></tr>
+<tr><td><strong>Known bias</strong></td><td>What this frame over- or under-represents.</td><td>Only people who chose to post; platform moderation; recent buyers over-represented.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Duplicates are not extra evidence.</strong> The same review syndicated on two sites is one origin. Ten people quoting one blog post is one claim. Mark duplicates and count them once.</p>
+<p><strong>Counterexamples are not noise.</strong> A row that contradicts your emerging pattern is the most useful row you have. Keep it, code it, and write what it might mean.</p>
+<p><strong>If the frame is thin, document insufficiency.</strong> "I found six usable observations, not 20–30; here is the search I ran and what I would need" is a complete, honest result. Padding with weak rows is worse than a small number.</p>
+</div></section>
+
+<section class="topic"><h2>4 · One worked example, with the reasoning</h2><div class="prose">
+<p><strong>Hypothetical example · telecom.</strong> <strong><span class="tag">O, simulated</span></strong> A commenter couldn't tell whether installation was included. The plan page you checked doesn't show it.</p>
+<p><strong><span class="tag">H</span></strong> Setup costs might be hard to find. Check the order flow and a separate source. <strong><span class="tag">HO</span></strong> If unclear terms cause repeat questions, clearer terms might reduce them. Track the questions.</p>
+<p><strong>What makes this a good row:</strong> it cites the comment and the page, separates the observation from the interpretation, and names the next check. <strong>What it is not:</strong> proof that installation confusion causes lost sales. That would need a different study.</p>
+</div></section>
+
+<section class="topic"><h2>5 · The 8-row coding exercise</h2><div class="prose">
+<p><strong>Hypothetical · <span class="tag">O, simulated</span>.</strong> Eight observations about an online course. Code each one: stage, primary topic, FOHHO label, and a flag for duplicate or counterexample. Then compare with the key below. Do not look at the key first.</p>
+<div class="table-wrap">
+<table>
+<caption>synthetic observations · invented for practice</caption>
+<thead><tr><th>ID</th><th>Observation (paraphrased)</th><th>Stage</th><th>Primary topic</th><th>Flag</th></tr></thead>
+<tbody>
+<tr><td>R-01</td><td>"I couldn't tell if the course was live or recorded before I paid."</td><td></td><td></td><td></td></tr>
+<tr><td>R-02</td><td>"The refund page says 14 days, but checkout said 7."</td><td></td><td></td><td></td></tr>
+<tr><td>R-03</td><td>"The cohort calls were the best part for me."</td><td></td><td></td><td></td></tr>
+<tr><td>R-04</td><td>"Couldn't find whether classes are live." (different site, same complaint as R-01)</td><td></td><td></td><td></td></tr>
+<tr><td>R-05</td><td>"Too expensive for what it is."</td><td></td><td></td><td></td></tr>
+<tr><td>R-06</td><td>"I finished in three weeks while working full time; the 10-hours-a-week estimate was too high for me."</td><td></td><td></td><td></td></tr>
+<tr><td>R-07</td><td>"The syllabus PDF was genuinely helpful."</td><td></td><td></td><td></td></tr>
+<tr><td>R-08</td><td>"I cancelled because nobody replied about the live schedule."</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<details class="practice-box">
+<h3>Worked key — open after you code all eight</h3>
+<p><strong>R-01</strong> decide / format and schedule clarity / O / —. <strong>R-02</strong> buy / refund terms contradiction / O / counterexample to "the policy is clear". <strong>R-03</strong> use / positive experience / O / counterexample to "the format is unclear". <strong>R-04</strong> decide / schedule clarity / O / <strong>duplicate in meaning</strong> of R-01 — different site, same origin of claim; count the theme once, keep both rows. <strong>R-05</strong> decide / value for price / O / —. <strong>R-06</strong> use / workload estimate / O / counterexample to "the estimate is accurate". <strong>R-07</strong> discover / syllabus usefulness / O / —. <strong>R-08</strong> after / support response / O / —.</p>
+<p><strong>What the key teaches:</strong> two rows can share a theme without being independent evidence. A positive row can still be a counterexample. "Too expensive" is a value judgment, not proof of a pricing error — code it as stated, not as a diagnosis.</p>
+<p><strong>What this sample cannot tell you:</strong> whether these eight are typical, whether the course is good, or whether anyone left because of the schedule. It is eight accounts, selected for practice.</p>
+</details>
+</div></section>
+
+<section class="topic"><h2>6 · Interview practice, with feedback</h2><div class="prose">
+<p>One interview, 15 minutes, about a real past purchase the person made — not your offer. A friend or colleague can play the buyer; a synthetic persona is fine for the first run. Record only with permission; otherwise take notes.</p>
+<p><strong>Ask:</strong> "Walk me through the last time you looked for something like this." Then: what did you look at next, what did you do instead, who else was involved, what happened after.</p>
+<p><strong>Do not ask:</strong> "Would you buy this?", "Don't you think it's confusing?", "How much would you pay?" Those are leading or hypothetical.</p>
+<div class="table-wrap">
+<table>
+<caption>observer feedback · score 0/1/2</caption>
+<thead><tr><th>Check</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><td>Asked about a specific past event</td><td>Only hypotheticals</td><td>Mixed</td><td>At least three concrete past-behaviour questions before any opinion</td></tr>
+<tr><td>Avoided leading wording</td><td>Put the answer in the question</td><td>One or two slips</td><td>Neutral wording throughout</td></tr>
+<tr><td>Followed up on detail</td><td>Moved on</td><td>One follow-up</td><td>Asked "what happened next" and "what did you do instead" at least twice</td></tr>
+<tr><td>Captured a usable row</td><td>No note or a summary opinion</td><td>A note without a source or date</td><td>A research-log row with source, date, paraphrase and limitation</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Feedback rule:</strong> name the error, explain why it matters, offer a retry. Example: "You asked 'wasn't the pricing confusing?' — that puts the answer in the question. Retry with 'what did you look at when you compared prices?' and note what they say before you interpret it."</p>
+</div></section>
+
+<section class="topic"><h2>7 · Privacy and ethics</h2><div class="prose">
+<p>Public does not mean yours to republish. Respect platform terms and copyright. Paraphrase; keep links restricted; leave out identifiers and sensitive facts.</p>
+<p>For interviews: explain purpose, use and retention. Participation is optional. Ask before recording or using an identifiable quote. Agree on access, storage, sharing and deletion before collecting client data. Use redacted notes or aggregates. For regulated work, avoid raw records and leave legal, financial and health claims to qualified reviewers.</p>
+<p><strong>Never</strong> paste private customer data into an AI tool, and never let an AI invent a response or a persona's quote and then treat it as evidence.</p>
+</div></section>
+
+<section class="topic"><h2>8 · Mistakes to catch in your own log</h2><div class="prose">
+<p><strong>One heated thread as the whole sample.</strong> Name the limit or broaden the frame.</p>
+<p><strong>Counting syndicated copies.</strong> Same origin, one signal.</p>
+<p><strong>Dropping the row that doesn't fit.</strong> That row is your best check on your own story.</p>
+<p><strong>Coding by conclusion.</strong> If every row supports your hypothesis, you are labelling, not coding.</p>
+<p><strong>Padding to hit 20–30.</strong> A documented six is better than twenty weak rows.</p>
+<p><strong>Forgetting the date.</strong> A 2019 review may describe a different business.</p>
+</div></section>
+
+<section class="topic"><h2>9 · Your turn</h2><div class="prose">
+<p>Collect and categorise <strong>20–30 distinct customer observations</strong> for your chosen buyer and journey. Keep one meaningful observation per row in <code>templates/research-log.csv</code>. Log your date window, selection rule and known bias.</p>
+<p>Aim for two independent sources or methods. If you can't, write what that limits. An interview is optional; a walkthrough can corroborate a customer row, not replace it. Tag in the customer's language first, then map to your code key. Keep an "unclear" category instead of forcing a fit.</p>
+<p><strong>If the evidence isn't there, say so.</strong> Write the searches you ran and what you would need. That is the assignment completed honestly, not failed.</p>
+</div></section>
+
+<section class="topic"><h2>10 · Knowledge check, with the reasoning</h2><div class="prose">
+<details><summary>Two sites carry the same review. Is that two independent signals?</summary><p>No. One origin, one signal. Keep both rows if you need the trail, but count the theme once and note the duplication.</p></details>
+<details><summary>What would you ask instead of "Would you buy if the terms were clearer?"</summary><p>About the last time they compared plans and what they did next. Behaviour that happened beats a polite hypothetical.</p></details>
+<details><summary>You found six usable observations. What now?</summary><p>Document the frame, the searches and the shortfall, and proceed with six clearly labelled rows — or broaden the frame. Do not pad.</p></details>
+<details><summary>A review says "too expensive". Is that a pricing finding?</summary><p>It is an observation about perceived value. It is not proof the price is wrong, and it does not tell you what would happen at a different price. Code it, then look for corroboration and a next check.</p></details>
+<details><summary>Why keep a counterexample row?</summary><p>Because it tests your interpretation. If your finding cannot survive one contradictory row, it is not a finding yet.</p></details>
+</div></section>
+
+<section class="topic"><h2>11 · Completion rubric</h2><div class="prose">
+<p>Score 0/1/2. This is the Phase 2 gate; the research log is the evidence.</p>
+<div class="table-wrap">
+<table>
+<caption>gate 2 · research plan and log</caption>
+<thead><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><td><strong>Evidence integrity</strong></td><td>Rows have no source, date or ID.</td><td>Most rows traceable; duplicates or dates missing.</td><td>Every row has ID, source, date and a stated limitation; duplicates marked.</td></tr>
+<tr><td><strong>Reasoning</strong></td><td>Codes don't match the rows.</td><td>Codes are plausible but inconsistent.</td><td>A small key is applied consistently; counterexamples kept and discussed.</td></tr>
+<tr><td><strong>Commercial relevance</strong></td><td>No buying decision in view.</td><td>Some link to the journey.</td><td>Rows cluster around the research question and a real decision.</td></tr>
+<tr><td><strong>Feasibility</strong></td><td>No sampling plan.</td><td>A rule exists but is vague.</td><td>Frame, selection rule, window, stopping rule and bias are written.</td></tr>
+<tr><td><strong>Communication</strong></td><td>Unreadable log.</td><td>Readable but inconsistent.</td><td>Another person could audit the log and repeat the collection.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="scorekey">PASS: at least 8/10, no zero, and evidence integrity = 2.</p>
+<p><strong>Targeted retry:</strong> if evidence integrity is 1, re-source five rows with a URL, a date and one limitation each. If reasoning is 1, write the code key first, then re-code ten rows without looking at your conclusion.</p>
+</div></section>
+
+<section class="topic"><h2>12 · Read only what you need</h2><div class="prose">
+<ul>
+<li><a href="https://www.qualtrics.com/articles/customer-experience/what-is-voice-of-customer/" rel="noopener">Qualtrics · What Is the Voice of the Customer?</a> — definition and channel list, including reviews and feedback forms. Vendor perspective; a sheet is enough here.</li>
+<li><a href="https://www.nngroup.com/articles/user-interviews/" rel="noopener">Nielsen Norman Group · User Interviews 101</a> — preparation and the limits of self-reported behaviour.</li>
+<li><a href="https://www.nngroup.com/articles/triangulation-better-research-results-using-multiple-ux-methods/" rel="noopener">Nielsen Norman Group · Triangulation</a> — different methods can check a result from different angles; they don't make a small sample representative.</li>
+<li><a href="https://www.momtestbook.com/" rel="noopener">Rob Fitzpatrick · The Mom Test</a> — the book's official page. It is a reading pointer for reducing biased feedback, not evidence that a tactic predicts a sale.</li>
+</ul>
+</div></section>
+
+<section class="topic"><h2>13 · Time and difficulty</h2><div class="prose"><p>25 minutes to read and code the eight rows. 90–120 minutes to collect and code 20–30 observations, split across sittings. Add 30 minutes for the interview practice. Beginner, with patience. A small, well-documented sample is the goal — not a big, vague one.</p></div></section>
+
+<section class="topic"><h2>14 · AI boundaries and what to keep</h2><div class="prose">
+<p><strong>Green:</strong> explain bias, format a blank log, role-play a synthetic interviewee for practice.</p>
+<p><strong>Yellow:</strong> help locate public leads or group a copy of de-identified notes; you check the original and make the final tags.</p>
+<p><strong>Red:</strong> run real interviews, decide what is credible, code the rows and write the findings. No invented responses, no private data in AI.</p>
+<p><strong>Keep:</strong> the restricted evidence log, the sampling plan, the code key and a plain sentence about the sample's limits. Put a redacted sample in the audit; never publish the raw log.</p>
+</div></section>
+  </section>
+
+  <section class="hw-box">
+    <h2 class="eyebrow">so you actually learn it</h2>
+    <p>Phase 2 has one assignment: the research log. Use <code>templates/research-log.csv</code>, write the sampling plan in the first tab, and code the eight practice rows before you code your own. <a href="homework.html#phase-2">See the assignment and the gate</a>.</p>
+    <p>Optional rehearsal, 15 minutes: interview someone about the last thing they bought online. Ask only about what happened. Write one row. Then note every question you wanted to ask but didn't, and why.</p>
+  </section>
+
+  <section class="notes">
+    <label for="note-p03">notes for this one</label>
+    <textarea id="note-p03" data-id="p03" rows="6" placeholder="the bit that clicked, the bit that didn't, the thing you want to try"></textarea>
+    <span class="saved" id="saved-p03" aria-live="polite"></span>
+  </section>
+
+  <nav class="mod-actions" aria-label="Lesson">
+    <a class="btn primary stop-first" href="module-04.html">next: 04 Think like an analyst</a>
+    <a class="btn stop-first" href="module-02.html">back: 02</a>
+    <a class="btn stop-first" href="lessons.html">all the lessons</a>
+    <a class="btn stop-first" href="index.html">go home</a>
+  </nav>
+  <p class="mod-hint">leaving through these buttons stops the clock and saves the minutes.</p>
+</main>
+<footer class="site-foot">
+  <span class="sign">stay soft with me.</span>
+  <span class="foot-note">made for giselle — with love, spark</span>
+</footer>
+<script src="js/grove.js"></script>
+<script>Grove.modulePage("p03");</script>
+</body>
+</html>

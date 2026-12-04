@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 — Measuring the delta — the grove</title>
+<meta name="description" content="Rerun the same conditions, name the measure, and report what did not move.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">skip to the page</a>
+<header class="site-head">
+  <a class="brand stop-first" href="index.html">the <em>Grove</em></a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="stop-first" href="index.html">home</a>
+    <a class="stop-first" href="lessons.html">lessons</a>
+    <a class="stop-first" href="homework.html">practice</a>
+    <a class="stop-first" href="tracker.html">progress</a>
+  </nav>
+</header>
+<main class="mod" id="main">
+  <section class="mod-head">
+    <p class="eyebrow">module 12 · phase 5 · solve</p>
+    <h1>Measuring the delta</h1>
+    <p class="mod-tag">Rerun under the same conditions, name the measure, and report what did not move.</p>
+    <p class="reading">one sitting · 12 parts · 25 minutes</p>
+  </section>
+
+  <section class="timer-wrap" aria-label="timer">
+    <div class="timer" id="timer" data-module="p12">
+      <div class="timer-left">
+        <span class="timer-label">time on this one</span>
+        <span class="timer-clock" id="clock" role="timer" aria-label="time on this page">00:00</span>
+      </div>
+      <div class="timer-actions">
+        <button class="btn primary" id="tstart" type="button">start the clock</button>
+        <button class="btn" id="tstop" type="button" hidden>stop &amp; log it</button>
+      </div>
+    </div>
+    <p class="timer-note" id="tnote" aria-live="polite">Nothing counted yet. Start when you actually start reading.</p>
+  </section>
+
+  <section class="mod-body">
+<details class="legend">
+  <summary><span class="legend-tags" aria-hidden="true"><span class="tag">F</span><span class="tag">O</span><span class="tag">H</span><span class="tag">HO</span></span> evidence legend · keep it where you can see it</summary>
+  <div class="legend-body">
+    <ul><li><strong>[F] Verified fact.</strong> Checked against an authoritative source for that exact claim. Save the source, date and scope.</li><li><strong>[O] Observed evidence.</strong> What you saw, heard or measured under stated conditions. A review records someone's account; an AI answer records what the run displayed. Neither verifies its claims.</li><li><strong>[H] Hypothesis.</strong> What you think the evidence might mean. Say how you'd check it. “Not checked” is allowed.</li><li><strong>[HO] Hypothetical outcome.</strong> What could happen if the idea holds. Name the condition and how you'd measure it. Never put it in the results column.</li></ul>
+    <p>Label each claim. Add row IDs and a limit to each finding. In a <strong>Hypothetical example</strong>, <strong>[O, simulated]</strong> is not real evidence. Leave [F] out if there isn't one.</p>
+  </div>
+</details>
+
+<aside class="callout" aria-label="note"><p><strong>A before and after is not a cause.</strong>Something changed, and something else may have changed too — a model update, a launch, a season, a tracking change. Your job is to name the measure, the window and the alternatives, then say what the comparison does and does not support.</p></aside>
+
+<section class="frame card" aria-labelledby="fb-12">
+  <h2 id="fb-12">Before you start</h2>
+  <p class="phase-line">Phase 5 · Solve. The one assignment: Deliver one complete Customer Clarity Audit. <a href="homework.html#phase-5">see it on the practice page</a>.</p>
+  <dl>
+    <dt>prerequisites</dt><dd>Modules 08–11: a 16-row baseline, three findings, the audit page and a ranked action. A measurement plan without a baseline cannot compute a delta.</dd>
+    <dt>what you'll be able to do</dt><dd>Write a measurement plan that separates a measured outcome from a proxy, names confounders, and reports no change honestly.</dd>
+    <dt>why a business cares</dt><dd>They need to know whether the money did anything — and whether to keep going.</dd>
+    <dt>your step on the assignment</dt><dd>Fill <code>templates/measurement-plan.csv</code>: metric, definition, baseline, window, source, target hypothesis, owner, confounders.</dd>
+    <dt>the three colours</dt><dd>Green, yellow and red AI use are set out on the <a href="homework.html#colours">practice page</a>.</dd>
+  </dl>
+</section>
+
+<section class="topic"><h2>1 · What you'll be able to do</h2><div class="prose">
+<p>Define one measure precisely, set a window you can defend, name what else could move it, and report four possible results — including the one where nothing happened.</p>
+</div></section>
+
+<section class="topic"><h2>2 · The plain version</h2><div class="prose">
+<p>There are two different things you can measure, and they are not interchangeable.</p>
+<ul>
+<li><strong>The answer state:</strong> what the engine says. Presence, accuracy, citations. You can rerun the same prompts and count.</li>
+<li><strong>The business outcome:</strong> enquiries, orders, revenue. It depends on many things, moves slowly, and may not be visible to you at all.</li>
+</ul>
+<p>The audit can measure the first directly. The second is a hypothesis with a plan. Confusing them is how a report promises a lift it cannot prove.</p>
+</div></section>
+
+<section class="topic"><h2>3 · Measured outcome, proxy, and wish</h2><div class="prose">
+<div class="table-wrap">
+<table>
+<caption>be explicit about which one you have</caption>
+<thead><tr><th>Kind</th><th>Example</th><th>What it supports</th><th>What it cannot</th></tr></thead>
+<tbody>
+<tr><td><strong>Measured outcome</strong></td><td>Share of 16 runs where the answer states the format correctly.</td><td>"Correct format statements rose from 4/16 to 9/16 in this rerun."</td><td>That buyers noticed, or that sales moved.</td></tr>
+<tr><td><strong>Proxy</strong></td><td>Sessions on the pricing page.</td><td>"More people reached the page."</td><td>That they understood it or bought.</td></tr>
+<tr><td><strong>Business outcome</strong></td><td>Enquiries or orders attributed to the journey.</td><td>"Enquiries rose in the window, alongside other changes."</td><td>That your change caused the rise.</td></tr>
+<tr><td><strong>Wish</strong></td><td>"Conversions will increase by 20%."</td><td>Nothing.</td><td>Anything.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>GA4 funnels</strong> can show sequential step counts, open or closed entry, and elapsed time, but they cannot tell you why people dropped off, and they count a user's first sequence only <strong><span class="tag">F</span></strong> (C-04). A funnel is a description, not an explanation.</p>
+</div></section>
+
+<section class="topic"><h2>4 · The plan, in eight fields</h2><div class="prose">
+<div class="table-wrap">
+<table>
+<caption>templates/measurement-plan.csv</caption>
+<thead><tr><th>Field</th><th>What good looks like</th></tr></thead>
+<tbody>
+<tr><td><code>metric</code></td><td>One number: "share of runs stating the format correctly".</td></tr>
+<tr><td><code>definition</code></td><td>Numerator, denominator, what counts as a pass, and the exact question.</td></tr>
+<tr><td><code>baseline</code></td><td>The value today with its date and source. "Not measured" if you could not.</td></tr>
+<tr><td><code>window</code></td><td>Before and after, with a reason. Two weeks may be too soon for re-crawl; six months may be too late to be useful.</td></tr>
+<tr><td><code>source</code></td><td>Your own log, the client's analytics, or a named page. Never "the dashboard".</td></tr>
+<tr><td><code>target_hypothesis</code></td><td><strong>[HO]</strong> a direction or range, labelled as a hypothesis.</td></tr>
+<tr><td><code>owner</code></td><td>Who can actually produce the number.</td></tr>
+<tr><td><code>confounders</code></td><td>Seasonality, a launch, a price change, a model update, a tracking change, a different sample.</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section class="topic"><h2>5 · Rerun under the same conditions</h2><div class="prose">
+<p>Same prompts, same engines, same mode, same locale, same signed-in state, same two runs. The only intended change is the date and the work done.</p>
+<p><strong>Version the rerun:</strong> `EXP-01 · baseline 2026-12-05 · rerun 2026-12-19`. If a prompt must change, it is a new version, not a silent edit.</p>
+<p><strong>Run on a similar day and time.</strong> Not because models have a calendar, but because you want to remove every difference you can control. Say what you could not control.</p>
+<p><strong>Copy the columns, do not retype them.</strong> Retyping is where numbers drift.</p>
+</div></section>
+
+<section class="topic"><h2>6 · Four results, and how to report each</h2><div class="prose">
+<ul>
+<li><strong>Movement:</strong> the change appears consistently across both runs, on prompts tied to the fix. Report the numbers and the window; do not add a sales claim.</li>
+<li><strong>Marginal:</strong> one run changed, the other did not. Report it as "one of two runs — at the boundary". That is honest and useful.</li>
+<li><strong>No change:</strong> nothing moved. Report it as information: the fix may not have been the blocker, the window may be too short, or the engine may not have re-crawled. Name the next check.</li>
+<li><strong>Backwards:</strong> it got worse. Report it. A competitor published, a directory dropped the listing, a model updated. The person who tells the client first is the person they keep.</li>
+</ul>
+<p><strong>A null result is a result.</strong> "No movement in 14 days on 16 runs" is worth more than a vague "improvements are underway".</p>
+</div></section>
+
+<section class="topic"><h2>7 · One worked example, with the reasoning</h2><div class="prose">
+<p><strong>Hypothetical · <span class="tag">O, simulated</span>.</strong> Baseline: 4 of 16 runs state "live cohort plus recordings" correctly. The format block ships on 8 December. Rerun on 22 December under the same conditions.</p>
+<p><strong>Result:</strong> 9 of 16 runs state it correctly; 5 still say "self-paced"; 2 do not mention format at all. One of the two engines changed its answer between runs.</p>
+<p><strong>Report:</strong> "Correct format statements rose from 4/16 to 9/16 between 5 and 22 December, under the same prompts and conditions. The remaining five wrong answers cited two review sites that predate the change. One engine was unstable between runs. This is a change in the answer, not evidence of more enrolments."</p>
+<p><strong>Measurement plan:</strong> metric = share of runs stating the format correctly; window = 14 days; source = the experiment log; confounders = model update, review recency, one unstable engine; owner = you for the rerun, the course team for the page; target hypothesis = at least 12/16 by the next rerun.</p>
+<p><strong>What would make it a business result:</strong> the client's own enquiry numbers over a longer window, with permission, and the other changes in that window named. Even then: associated, not proven.</p>
+</div></section>
+
+<section class="topic"><h2>8 · What this module does not cover</h2><div class="prose">
+<p><strong>Monitoring.</strong> A pilot measures one change in one window. Ongoing monitoring is a different service with its own price and cadence. Say so, and do not smuggle a subscription into a $495 audit.</p>
+<p><strong>Attribution.</strong> If a business runs three changes at once, no single audit can separate them. Say that.</p>
+<p><strong>Statistical significance.</strong> Sixteen runs is not a significance test. Do not use the word.</p>
+</div></section>
+
+<section class="topic"><h2>9 · Mistakes this page is trying to prevent</h2><div class="prose">
+<p><strong>Two weeks, always.</strong> The window should fit the change and the engine's recrawl, and you should say why.</p>
+<p><strong>Changing prompts between runs.</strong> The comparison dies.</p>
+<p><strong>Reporting only the good run.</strong> Cherry-picking is the fastest way to lose trust.</p>
+<p><strong>Hiding a null result.</strong> It is the most useful thing you can tell an owner.</p>
+<p><strong>Calling association causation.</strong> "Alongside" is not "because".</p>
+<p><strong>Promising a revenue lift.</strong> You cannot see their P&L and you did not run a controlled trial.</p>
+</div></section>
+
+<section class="topic"><h2>10 · Guided practice, with feedback</h2><div class="prose">
+<p><strong>Try it (10 minutes).</strong> A client says: "Since your fix, we've had three more enquiries — it worked." What do you reply?</p>
+<div class="practice-box">
+<h3>Worked answer</h3>
+<p>"Three more enquiries is good news. I can't attribute them to the format change from three data points: the window is short, and a launch, a review or a seasonal shift could explain it. What I can show is the answer change — 4/16 to 9/16 under the same conditions. A longer window on your enquiry numbers, with the other changes named, would tell us more."</p>
+<p><strong>Why this works:</strong> it accepts the good news, refuses the false cause, offers the measured evidence, and proposes a better test. <strong>Weak reply:</strong> "Absolutely, the fix worked." That is a promise you cannot support.</p>
+</div>
+</div></section>
+
+<section class="topic"><h2>11 · Your turn</h2><div class="prose">
+<p>Write the <strong>measurement plan</strong> for your audit in <code>templates/measurement-plan.csv</code>, plus one paragraph titled "What we will not be able to tell".</p>
+<p>If no fix has shipped yet, the plan is the deliverable: baseline, window, source, confounders and owner. A plan with no baseline is a wish.</p>
+</div></section>
+
+<section class="topic"><h2>12 · Knowledge check, with the reasoning</h2><div class="prose">
+<details><summary>Can a before/after show that your change caused the difference?</summary><p>No. It shows a difference in a window. Other changes, seasonality and model updates can explain it.</p></details>
+<details><summary>What is the difference between a proxy and an outcome?</summary><p>A proxy stands in for something you cannot see directly, such as sessions for interest. An outcome is the thing itself, such as enquiries.</p></details>
+<details><summary>Why report a null result?</summary><p>Because it is information: the fix may not have been the blocker, the window may be short, or the engine has not re-crawled. It protects the client from spending more on the wrong thing.</p></details>
+<details><summary>Is 16 runs enough for statistical significance?</summary><p>No. Do not use the phrase. It is a dated sample under stated conditions.</p></details>
+<details><summary>Why is monitoring out of scope?</summary><p>It is an ongoing service with its own cadence and cost. A pilot measures one change in one window.</p></details>
+</div></section>
+
+<section class="topic"><h2>13 · Completion rubric, time and AI boundaries</h2><div class="prose">
+<p>Score 0/1/2. This is part of the Phase 5 gate.</p>
+<div class="table-wrap">
+<table>
+<caption>gate 5 · measurement</caption>
+<thead><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><td><strong>Evidence integrity</strong></td><td>No baseline or source.</td><td>Baseline exists but the definition is loose.</td><td>Metric, definition, baseline, window, source and owner are all named.</td></tr>
+<tr><td><strong>Reasoning</strong></td><td>Difference treated as cause.</td><td>Confounders mentioned but not used.</td><td>The four result types are recognised; confounders are specific; the claim matches the evidence.</td></tr>
+<tr><td><strong>Commercial relevance</strong></td><td>No decision.</td><td>Vague "keep improving".</td><td>The measure tells the owner whether to continue, narrow or stop.</td></tr>
+<tr><td><strong>Feasibility</strong></td><td>Needs data no one has.</td><td>Possible but unowned.</td><td>Owner, window and source are realistic.</td></tr>
+<tr><td><strong>Communication</strong></td><td>Numbers without meaning.</td><td>Readable but imprecise.</td><td>One paragraph a non-analyst can act on.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="scorekey">PASS: at least 8/10, no zero, and evidence integrity = 2.</p>
+<p><strong>Time:</strong> 25 minutes to read and practise; 40 minutes to write the plan. Beginner-plus.</p>
+<p><strong>Green:</strong> check arithmetic. <strong>Yellow:</strong> format the plan from your numbers. <strong>Red:</strong> choose the measure, the window, the confounders and the claim. Never let AI compute a delta from data it did not see.</p>
+<p><strong>Keep:</strong> the plan and the "what we cannot tell" paragraph. They close the audit.</p>
+</div></section>
+
+<section class="topic"><h2>Read only what you need</h2><div class="prose">
+<ul>
+<li><a href="https://support.google.com/analytics/answer/9327974?hl=en" rel="noopener">Google Analytics Help · Funnel exploration</a> — what a funnel shows and what it cannot explain.</li>
+<li><a href="https://www.nngroup.com/articles/triangulation-better-research-results-using-multiple-ux-methods/" rel="noopener">Nielsen Norman Group · Triangulation</a> — why one method or one run is not enough.</li>
+</ul>
+</div></section>
+  </section>
+
+  <section class="hw-box">
+    <h2 class="eyebrow">so you actually learn it</h2>
+    <p>Phase 5 has one assignment: the complete audit, including this plan. Use <code>templates/measurement-plan.csv</code>. <a href="homework.html#phase-5">See the assignment and the gate</a>.</p>
+    <p>Optional rehearsal, 15 minutes: take a before/after claim from a case study and list five other things that could explain it. Then rewrite the claim honestly.</p>
+  </section>
+
+  <section class="notes">
+    <label for="note-p12">notes for this one</label>
+    <textarea id="note-p12" data-id="p12" rows="6" placeholder="the bit that clicked, the bit that didn't, the thing you want to try"></textarea>
+    <span class="saved" id="saved-p12" aria-live="polite"></span>
+  </section>
+
+  <nav class="mod-actions" aria-label="Lesson">
+    <a class="btn primary stop-first" href="module-13.html">next: 13 The Customer Clarity Audit</a>
+    <a class="btn stop-first" href="module-11.html">back: 11</a>
+    <a class="btn stop-first" href="lessons.html">all the lessons</a>
+    <a class="btn stop-first" href="index.html">go home</a>
+  </nav>
+  <p class="mod-hint">leaving through these buttons stops the clock and saves the minutes.</p>
+</main>
+<footer class="site-foot">
+  <span class="sign">stay soft with me.</span>
+  <span class="foot-note">made for giselle — with love, spark</span>
+</footer>
+<script src="js/grove.js"></script>
+<script>Grove.modulePage("p12");</script>
+</body>
+</html>

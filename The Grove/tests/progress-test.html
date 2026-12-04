@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress tests — the grove</title>
+<style>
+body{font:16px/1.5 ui-monospace,Menlo,Consolas,monospace; margin:24px; color:#1E2A1B; background:#FAFBF2}
+h1{font-size:20px} .pass{color:#2F5A1F} .fail{color:#9A2B12; font-weight:700}
+#summary{font-weight:700; font-size:18px; margin:12px 0}
+iframe{width:390px; height:600px; border:1px solid #ccc; position:absolute; left:-9999px}
+</style>
+</head>
+<body>
+<h1>The Grove · progress schema tests</h1>
+<p>Runs in this browser with its own storage prefix (<code>aeo-grove-test-…</code>). Real learner progress is never read or written; the run checks that and clears its own keys afterwards. Each scenario loads a fresh frame, which is a real page reload.</p>
+<p id="summary" role="status">running…</p>
+<ol id="out"></ol>
+<div id="host" aria-hidden="true" style="position:absolute;left:-9999px;width:390px"></div>
+<!-- Copies of the tracker.html <main> and the index.html "your place" block, used only when the browser blocks frames (file://). Keep in step with those pages. -->
+<template id="tpl-tracker">
+
+<section class="block" id="upgrade" aria-labelledby="upgrade-h" hidden><div class="card upgrade">
+  <h2 id="upgrade-h">Save your old progress first</h2>
+  <p>The grove has a new way of keeping your progress. Before anything changes, save what you have now to a file on your device, so you can always go back to it.</p>
+  <ol>
+    <li><button class="btn primary" id="v2-backup" type="button">save my old progress to a file</button> <span class="label" id="v2-backup-state">not saved yet</span></li>
+    <li><button class="btn" id="v2-upgrade" type="button" disabled aria-describedby="v2-upgrade-why">upgrade my progress</button> <span class="label" id="v2-upgrade-why">available after you save the file</span></li>
+  </ol>
+  <p>What carries over: page ticks, notes, clock time, weekly hours, your pilot log and phase statuses. A finished old Module 01 is kept as <strong>prior work — not a gate pass</strong>, because that page was rewritten. Gates start empty: they are scored on the evidence, not on what was read. Your old saved copy stays in this browser too.</p>
+</div></section>
+
+<section class="block" aria-labelledby="now-h"><div class="card">
+<div id="warn" class="warn" role="alert">This browser is blocking saved progress. Keep the tab open, or try another browser. Nothing else is affected.</div>
+<p class="eyebrow">progress</p>
+<h1 class="page-title" id="now-h">Where you are</h1>
+<p class="now-next" id="now-next">Phase 1 · Understand. Next: <a href="module-00.html">read 00 · Start here</a></p>
+<dl class="now-grid">
+  <div><dt>current phase</dt><dd id="now-phase">Phase 1 · Understand</dd></div>
+  <div><dt>time for the next step</dt><dd id="now-est">about 15 min</dd></div>
+  <div><dt>left in this week's 10 hours</dt><dd id="now-left">10 h</dd></div>
+  <div><dt>competency · this gate</dt><dd id="now-comp">not marked yet · not scored yet</dd></div>
+  <div><dt>latest feedback</dt><dd id="now-fb">none yet</dd></div>
+  <div><dt>retry</dt><dd id="now-retry">none yet</dd></div>
+</dl>
+<h2 class="eyebrow" id="art-h" style="margin:18px 0 0">the six evidence artifacts</h2>
+<ul class="artifacts" id="artifacts" aria-labelledby="art-h"></ul>
+<p class="label" style="color:var(--muted); margin:14px 0 0">no streaks. no guilt. just your place, kept. <a href="#gates">how your work is checked</a></p>
+</div></section>
+
+<section class="block prose" aria-labelledby="gates-h" id="gates">
+<h2 id="gates-h">How your work is checked</h2>
+<p>Each phase ends with one gate. Reading the pages, ticking them or finishing a checklist never passes a gate. A gate passes only when you score the artifact on all five criteria, note the evidence you checked, and it reaches <strong>at least 8 of 10, with no zero, and evidence integrity at 2</strong>.</p>
+<p>Score each criterion <strong>0</strong> absent, <strong>1</strong> partial or assisted, <strong>2</strong> independent and defensible. Competency moves through <strong>Introduced → Guided → Independent → Demonstrated</strong>; you choose it, the page never awards it. Feedback names the error and why it matters. A retry uses a different small scenario, not the same one again.</p>
+</section>
+<section class="block" aria-label="Six gates">
+<div class="phase-rows" id="gate-rows"></div>
+</section>
+
+<section class="block" aria-labelledby="pages-h">
+<h2 id="pages-h">17 pages</h2>
+<p class="prose">Ticking a page means you read it. It is not a gate pass.</p>
+<ul class="tasklist pages" id="pages"></ul>
+</section>
+
+<section class="block" aria-labelledby="week-h"><div class="card">
+<h2 id="week-h">your week · 10 hours max</h2>
+<p class="prose">5 practice · 2 targeted learning · 2 market research and outreach · 1 content. Move hours if you need to; don&#x27;t add them. Log the time you actually spent. If you hit the ceiling, leave yourself a note and stop.</p>
+<div class="week" id="week"></div>
+<p>This week: <span class="sum" id="week-total">0</span> of 10 hours logged. <span id="week-note" aria-live="polite"></span></p>
+<p class="label" style="color:var(--muted)">clock time from the lesson pages: <span id="clock-total">0 h</span></p>
+</div></section>
+
+<section class="block">
+<div class="io">
+  <button class="btn" id="export" type="button">save my progress to a file</button>
+  <button class="btn" id="import" type="button">load my progress from a file</button>
+  <input type="file" id="importfile" accept="application/json,.json" hidden aria-label="progress file">
+</div>
+<p class="io-msg" id="io-msg" role="status" aria-live="polite"></p>
+<p style="margin-top:18px"><button class="btn ghost" id="reset" type="button">reset everything</button></p>
+</section>
+
+<hr class="private-divider" aria-hidden="true">
+<section class="block" aria-labelledby="pilot-h" id="pilot-section"><div class="card">
+<p class="eyebrow">private · not part of the audit</p>
+<h2 id="pilot-h">your pilot log</h2>
+<p class="private-note">Buyer signals are not the audit. Nothing here counts toward a gate, and a compliment, a meeting or a simulated sale is not paid demand.</p>
+<p class="prose">Log acquisition, delivery and follow-up time, fee quoted and collected, direct expenses, objections, buyer feedback, next step and follow-on demand. Keep compliments, a meeting, a request for scope, a written commitment and a payment separate. Track net before tax as collected fee minus direct expenses; divide by all hours for an effective rate and compare it with your own minimum. Keep taxes and other obligations separate. No sales yet? Write that, then decide what to test next. Begin paid work only after applicable self-employment and benefits reporting requirements are clarified and addressed. Keep client names and personal details out of this page.</p>
+<div class="pilot" id="pilot"></div>
+<p>Net before tax: <span class="sum" id="net">—</span> · effective rate: <span class="sum" id="rate">—</span> <span class="label" style="color:var(--muted)">saved in this browser only</span></p>
+</div></section>
+
+</template>
+<template id="tpl-index"><section class="block" aria-labelledby="place-h">
+  <div class="comeback">
+    <h2 class="eyebrow" id="place-h">your place</h2>
+    <p class="phase-now" id="phase-now">Phase 1 · Understand</p>
+    <p class="comeback-line" id="comeback-line">Haven&#x27;t started? <strong>start at 00</strong>. Then compare three businesses. That&#x27;s the first assignment. The rest can wait.</p>
+    <p class="assign-now" id="assign-now"><strong>The one open assignment:</strong> Compare three businesses from different industries; pick one and write a scope note.</p>
+    <p class="assign-now" id="place-time"><strong>Next step:</strong> about 15 min · <strong>left this week:</strong> 10 h of 10</p>
+    <a class="btn primary" id="comeback-btn" href="module-00.html">start at 00</a>
+    <p class="comeback-soft" id="comeback-soft">Coming back? <strong>pick up where you stopped</strong>. Show just the current phase and its one assignment. After Phase 6: <strong>open your audit and validation notes</strong>. No streaks.</p>
+    <p class="label" style="margin:12px 0 0"><a href="tracker.html#gates">how your work is checked</a></p>
+  </div>
+</section>
+
+</template>
+<template id="tpl-module"><span id="clock">00:00</span><button id="tstart" type="button">start the clock</button><button id="tstop" type="button" hidden>stop &amp; log it</button><p id="tnote"></p><label for="note-p03">notes for this one</label><textarea id="note-p03"></textarea><span id="saved-p03"></span></template>
+<script>
+(function(){
+  var RUN = "aeo-grove-test-" + Date.now() + "-";
+  var out = document.getElementById("out"), passed = 0, failed = 0, n = 0;
+  function line(ok, name, detail){
+    var li = document.createElement("li"); li.className = ok ? "pass" : "fail";
+    li.textContent = (ok ? "PASS " : "FAIL ") + name + (detail ? " — " + detail : "");
+    out.appendChild(li); ok ? passed++ : failed++;
+  }
+  function ok(c, name, detail){ line(!!c, name, c ? "" : (detail || "")); }
+  function eq(a, b, name){ var A = JSON.stringify(a), B = JSON.stringify(b); line(A === B, name, A === B ? "" : "got " + A + " expected " + B); }
+
+  function realSnapshot(){
+    var o = {};
+    for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k.indexOf("aeo-grove-") === 0 && k.indexOf("aeo-grove-test-") !== 0) o[k] = localStorage.getItem(k); }
+    return o;
+  }
+  function clearPrefix(p){
+    var ks = [];
+    for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k.indexOf(p) === 0) ks.push(k); }
+    ks.forEach(function(k){ localStorage.removeItem(k); });
+  }
+  function seed(px, obj){ Object.keys(obj).forEach(function(k){ localStorage.setItem(px + k, JSON.stringify(obj[k])); }); }
+  function get(px, k){ var r = localStorage.getItem(px + k); return r == null ? null : JSON.parse(r); }
+
+  /* A "page load". Real pages (tracker.html, index.html) load in a frame when the browser allows access to it
+     (http://, or Chrome with file access between files). Over plain file:// Chrome blocks that, so the same scripts
+     run in this page instead, on a fresh copy of the page markup kept in the templates below: a fresh run of
+     grove.js + tracker.js against the same storage is the reload. "lib" is grove.js alone. */
+  var FRAME_ERR = "", MODE = null, host = document.getElementById("host");
+  function inject(src){ return new Promise(function(res, rej){ var sc = document.createElement("script"); sc.src = src + "?r=" + Math.random(); sc.className = "under-test"; sc.onload = res; sc.onerror = function(){ rej(new Error("could not load " + src)); }; document.body.appendChild(sc); }); }
+  async function inPage(px, kind){
+    [].forEach.call(document.querySelectorAll("script.under-test"), function(x){ x.remove(); });
+    host.innerHTML = ""; delete window.Grove; window.GROVE_PREFIX = px;
+    if(kind !== "lib") host.appendChild(document.getElementById("tpl-" + kind).content.cloneNode(true));
+    await inject("../js/grove.js");
+    if(kind === "tracker") await inject("../js/tracker.js");
+    if(kind === "index") window.Grove.homePlace();
+    return {w:window, doc:document, G:window.Grove, close:function(){ host.innerHTML = ""; }};
+  }
+  function inFrame(px, kind){
+    return new Promise(function(res, rej){
+      var f = document.createElement("iframe"); f.title = "test frame";
+      var t = setTimeout(function(){ f.remove(); rej(new Error("frame timeout")); }, 8000);
+      f.onload = function(){ clearTimeout(t); setTimeout(function(){
+        try{ var w = f.contentWindow; if(!w.Grove) throw new Error("grove.js did not load in the frame"); res({w:w, doc:w.document, G:w.Grove, close:function(){ f.remove(); }}); }
+        catch(e){ FRAME_ERR = e.message; f.remove(); res(null); }
+      }, 30); };
+      f.src = "../" + kind + ".html?testprefix=" + encodeURIComponent(px);
+      document.body.appendChild(f);
+    });
+  }
+  async function frame(px, kind){
+    if(kind === "lib") return inPage(px, kind);
+    if(MODE !== "in-page"){
+      var r = await inFrame(px, kind);
+      if(r){ MODE = "real pages in frames"; return r; }
+      MODE = "in-page";
+    }
+    return inPage(px, kind);
+  }
+  function drop(f){ f.close(); }
+  function scen(){ n++; return RUN + "s" + n + "-"; }
+
+  var V1 = {"v1":{done:{m00:"done", m01:true, m04:"done"}, hours:3.5}, "notes-v1":{m00:"old note zero", m01:"aeo note"}, "time-v1":{m00:600, m01:1200}, "place-v1":{current:"m02"}};
+  var WK = "2026-W49";
+  var V2 = {
+    "v2":{done:{p00:true, p01:true, p02:true, p03:true}, hours:4.25,
+          phases:{ph1:{status:"done", evidence:"comparison sheet, 1 Dec", comp:"can do with notes", keep:"clear rows", fix:"date sources"}, ph2:{status:"in progress", evidence:"", comp:"", keep:"", fix:""}},
+          week:{"2026-W49":{practice:3, learning:1.5, research:0.5}}, pilot:{acq:"1.5", quoted:"495", signals:"one reply asking for scope", objections:"price"}},
+    "notes-v2":{p00:"what I want in my hands", p01:"buyer vs payer — tricky", p03:"sample plan draft"},
+    "time-v2":{p00:900, p01:2400, p03:1800},
+    "place-v2":{current:"p03", lastSeen:"2026-12-02T10:00:00.000Z"}
+  };
+  var V2FILE = {version:2, tracker:V2["v2"], notes:V2["notes-v2"], time:V2["time-v2"], place:V2["place-v2"]};
+
+  async function run(){
+    var before = realSnapshot();
+    var f, G, px, d;
+
+    /* 1 · v1 state */
+    px = scen(); seed(px, V1);
+    f = await frame(px, "lib"); G = f.G;
+    ok(G.PREFIX === px, "v1: frame uses the test prefix, not the real one");
+    d = get(px, "v2");
+    eq(d && d.done, {p00:true, p05:true, p02:true}, "v1: old ticks move to new page ids (m00→p00, m01→p05, m04→p02)");
+    eq(d && d.hours, 3.5, "v1: hours carried");
+    eq(get(px, "notes-v2"), {p00:"old note zero", p05:"aeo note"}, "v1: notes carried to new ids");
+    eq(get(px, "time-v2"), {p00:600, p05:1200}, "v1: time carried to new ids");
+    eq(get(px, "place-v2"), {current:"p06"}, "v1: place carried");
+    ok(get(px, "v1") !== null, "v1: v1 key left in place");
+    eq(G.bootStatus, "pending", "v1: content found, so v3 waits for a backup (no silent migration)");
+    ok(get(px, "v3") === null, "v1: no v3 state written before backup");
+    drop(f); clearPrefix(px);
+
+    /* 2 · v2 state on the tracker page: panel, export-first gating, migration */
+    px = scen(); seed(px, V2);
+    f = await frame(px, "tracker"); var w = f.w, doc = w.document; G = w.Grove;
+    eq(G.bootStatus, "pending", "v2: boot does not migrate silently");
+    ok(get(px, "v3") === null, "v2: no v3 key before export");
+    var panel = doc.getElementById("upgrade");
+    ok(panel && !panel.hidden, "v2: upgrade panel is shown");
+    eq(doc.getElementById("upgrade-h").textContent, "Save your old progress first", "v2: panel heading text");
+    ok(doc.getElementById("v2-upgrade").disabled, "v2: 'Upgrade my progress' disabled before export");
+    var r0 = G.upgrade();
+    ok(!r0.ok && get(px, "v3") === null, "v2: upgrade() refuses before export", JSON.stringify(r0));
+    var grab = [], blobs = [];
+    var origClick = w.HTMLAnchorElement.prototype.click;
+    w.HTMLAnchorElement.prototype.click = function(){ grab.push(this.download); };
+    var oc = w.URL.createObjectURL; w.URL.createObjectURL = function(b){ blobs.push(b); return oc.call(w.URL, b); };
+    doc.getElementById("v2-backup").click();
+    eq(grab[0], "grove-progress-v2-backup.json", "v2: backup button exports grove-progress-v2-backup.json");
+    var btxt = blobs[0] ? await blobs[0].text() : "{}", bk = JSON.parse(btxt);
+    eq(bk.version, 2, "v2: backup file is version 2");
+    eq(bk.tracker, V2["v2"], "v2: backup tracker equals stored v2 state");
+    eq(bk.notes, V2["notes-v2"], "v2: backup carries notes");
+    ok(!doc.getElementById("v2-upgrade").disabled, "v2: upgrade enabled after export");
+    w.HTMLAnchorElement.prototype.click = origClick;
+    w.URL.createObjectURL = oc;
+    doc.getElementById("v2-upgrade").click();
+    d = get(px, "v3");
+    ok(d && d.schema === 3, "migration: v3 state written after upgrade");
+    eq(d && d.priorWork, {p01:true}, "migration: p01 tick → priorWork.p01 = true");
+    ok(d && !d.done.p01, "migration: p01 not in done");
+    eq(d && d.done, {p00:true, p02:true, p03:true}, "migration: other page ticks preserved");
+    eq(d && d.hours, 4.25, "migration: hours preserved");
+    eq(d && d.week, V2["v2"].week, "migration: week preserved");
+    eq(d && d.pilot, V2["v2"].pilot, "migration: pilot preserved");
+    eq(d && d.phases, V2["v2"].phases, "migration: phase statuses (and old feedback) preserved");
+    var allEmpty = d && [1,2,3,4,5,6].every(function(i){ var g = d.gates["g"+i]; return g && g.status === "" && Object.keys(g.scores).length === 0 && g.feedback === "" && g.retry === "" && g.evidence === ""; });
+    ok(allEmpty, "migration: all six gate records start empty");
+    ok(!G.gateResult(d.gates.g1).pass, "migration: gate 1 not passed although phase 1 status was 'done'");
+    eq(G.currentPhase(G.state()).n, 1, "migration: current phase stays 1 (no pass from ticks or status)");
+    eq(get(px, "v2"), V2["v2"], "migration: v2 key kept unchanged for rollback");
+    eq(get(px, "notes-v2"), V2["notes-v2"], "migration: notes untouched");
+    eq(get(px, "time-v2"), V2["time-v2"], "migration: time untouched");
+    ok(panel.hidden, "migration: panel hides after upgrade");
+    ok(doc.body.textContent.indexOf("prior work — not a gate pass") > -1, "migration: tracker shows 'prior work — not a gate pass'");
+    ok(doc.getElementById("now-comp").textContent.indexOf("prior work — not a gate pass") > -1, "migration: above-the-fold competency shows the prior-work label");
+    drop(f);
+
+    /* 3 · reload persistence (same storage, fresh page) */
+    f = await frame(px, "tracker"); G = f.G; doc = f.doc;
+    eq(G.bootStatus, "v3", "reload: boots straight into v3");
+    ok(doc.getElementById("upgrade").hidden, "reload: upgrade panel stays hidden");
+    eq(G.state().priorWork, {p01:true}, "reload: priorWork persists");
+    var sel = doc.getElementById("g1-evidence"); sel.value = "2"; sel.dispatchEvent(new Event("change"));
+    ok(get(px, "v3").gates.g1.scores.evidence === 2, "reload: a gate score typed in the UI is saved");
+    drop(f);
+    f = await frame(px, "tracker"); doc = f.doc;
+    eq(doc.getElementById("g1-evidence").value, "2", "reload: the saved gate score is shown after reload");
+    drop(f); clearPrefix(px);
+
+    /* 4 · gate rule (pure) */
+    px = scen(); f = await frame(px, "lib"); G = f.G;
+    eq(G.bootStatus, "v3", "fresh: empty storage starts v3 directly");
+    function gr(sc, ev){ return G.gateResult({scores:sc, evidence:ev == null ? "rows R1–R20" : ev}); }
+    ok(gr({evidence:2, reasoning:2, commercial:2, feasibility:1, communication:1}).pass, "gate: 8/10, no zero, evidence 2 → pass");
+    ok(!gr({evidence:1, reasoning:2, commercial:2, feasibility:2, communication:2}).pass, "gate: 9/10 but evidence 1 → not passed");
+    ok(!gr({evidence:2, reasoning:2, commercial:2, feasibility:2, communication:0}).pass, "gate: 8/10 with a zero → not passed");
+    ok(!gr({evidence:2, reasoning:2, commercial:1, feasibility:1, communication:1}).pass, "gate: 7/10 → not passed");
+    ok(!gr({evidence:2, reasoning:2, commercial:2, feasibility:2}).pass, "gate: missing a criterion → not passed");
+    ok(!gr({evidence:2, reasoning:2, commercial:2, feasibility:2, communication:2}, "").pass, "gate: no evidence reference → not passed");
+    eq(gr({evidence:2, reasoning:2, commercial:2, feasibility:1, communication:1}).total, 8, "gate: total computed");
+    var st = G.state(); ["p00","p01","p02"].forEach(function(p){ st.done[p] = true; }); st.phases.ph1 = {status:"done"}; G.saveState(st);
+    eq(G.currentPhase(G.state()).n, 1, "gate: all phase-1 pages ticked + status done still leaves phase 1 current");
+    eq(G.nextAction(G.state()).kind, "gate", "gate: next action becomes the gate artifact, not a pass");
+    drop(f); clearPrefix(px);
+
+    /* 5 · export round-trip (v3) */
+    px = scen(); f = await frame(px, "lib"); G = f.G;
+    st = G.state();
+    st.done = {p00:true, p03:true}; st.priorWork = {p01:true}; st.hours = 7.5;
+    st.week[WK] = {practice:4, content:1}; st.pilot = {acq:"2", collected:"495", signals:"asked for scope", validation:"buyer signals only"};
+    st.phases.ph1 = {status:"ready to check", evidence:"comparison.csv"};
+    st.gates.g1 = {status:"Guided", scores:{evidence:2, reasoning:1, commercial:2, feasibility:1, communication:2}, feedback:"payer and user conflated in row 2", retry:"redo the roles for a dental practice", evidence:"rows 1–3", updated:"2026-12-03T10:00:00.000Z"};
+    st.gates.g4.scores = {evidence:0}; st.gates.g4.feedback = "only one run per prompt";
+    G.saveState(st);
+    G.write(G.K.notes, {p00:"line one\nline two — “quoted”", p03:"sample"}); G.write(G.K.time, {p00:120, p03:3600}); G.write(G.K.place, {current:"p04"});
+    var exp = G.exportData(), txt = JSON.stringify(exp);
+    eq(exp.version, 3, "round-trip: export is version 3");
+    var snap = {tracker:G.normalize(G.read(G.K.state)), notes:G.read(G.K.notes), time:G.read(G.K.time), place:G.read(G.K.place)};
+    clearPrefix(px);
+    var pr = G.parseImport(txt);
+    ok(pr.ok && pr.version === 3, "round-trip: v3 file parses");
+    ok(G.applyImport(pr), "round-trip: import applied");
+    var after = {tracker:G.normalize(G.read(G.K.state)), notes:G.read(G.K.notes), time:G.read(G.K.time), place:G.read(G.K.place)};
+    eq(after.notes, snap.notes, "round-trip: notes lossless");
+    eq(after.time, snap.time, "round-trip: time lossless");
+    eq(after.tracker.week, snap.tracker.week, "round-trip: week lossless");
+    eq(after.tracker.pilot, snap.tracker.pilot, "round-trip: pilot lossless");
+    eq(after.tracker.phases, snap.tracker.phases, "round-trip: phase statuses lossless");
+    eq(after.tracker.gates, snap.tracker.gates, "round-trip: gate records lossless");
+    eq(after.tracker.priorWork, snap.tracker.priorWork, "round-trip: priorWork lossless");
+    eq(after.tracker, snap.tracker, "round-trip: whole tracker identical");
+    eq(JSON.stringify(G.exportData().tracker), JSON.stringify(exp.tracker), "round-trip: second export equals first");
+    drop(f); clearPrefix(px);
+
+    /* 6 · import of a v2 file (through the real file input) */
+    px = scen(); f = await frame(px, "tracker"); w = f.w; doc = w.document; G = w.Grove;
+    var dt = new w.DataTransfer(); dt.items.add(new w.File([JSON.stringify(V2FILE)], "grove-progress.json", {type:"application/json"}));
+    var inp = doc.getElementById("importfile"); inp.files = dt.files; inp.dispatchEvent(new w.Event("change"));
+    /* FileReader is async; wait for the import to land instead of guessing a delay. */
+    for(var wait = 0; wait < 60; wait++){
+      d = get(px, "v3");
+      if(d && d.priorWork && d.priorWork.p01) break;
+      await new Promise(function(r){ setTimeout(r, 50); });
+    }
+    d = get(px, "v3");
+    ok(d && d.schema === 3, "import v2: stored as v3");
+    eq(d && d.priorWork, {p01:true}, "import v2: p01 → priorWork");
+    ok(d && !d.done.p01, "import v2: p01 not counted as done");
+    eq(d && d.phases, V2FILE.tracker.phases, "import v2: phase statuses kept");
+    eq(d && d.week, V2FILE.tracker.week, "import v2: week kept");
+    eq(d && d.pilot, V2FILE.tracker.pilot, "import v2: pilot kept");
+    eq(get(px, "notes-v2"), V2FILE.notes, "import v2: notes kept");
+    eq(get(px, "time-v2"), V2FILE.time, "import v2: time kept");
+    ok(d && [1,2,3,4,5,6].every(function(i){ return !G.gateResult(d.gates["g"+i]).pass; }), "import v2: no gate passed");
+    ok(doc.getElementById("io-msg").textContent.indexOf("prior work — not a gate pass") > -1, "import v2: message shows the prior-work label");
+    ok(doc.body.textContent.indexOf("prior work — not a gate pass") > -1, "import v2: page shows the prior-work label");
+    drop(f); clearPrefix(px);
+
+    /* 7 · malformed files: rejected, nothing written */
+    px = scen(); f = await frame(px, "lib"); G = f.G;
+    st = G.state(); st.done.p00 = true; G.saveState(st); G.write(G.K.notes, {p00:"keep me"});
+    var keep = JSON.stringify([G.read(G.K.state), G.read(G.K.notes), G.read(G.K.time), G.read(G.K.place)]);
+    [["not JSON", "{oops"], ["empty object", "{}"], ["no tracker", '{"version":3}'], ["version 1", '{"version":1,"tracker":{}}'],
+     ["done is an array", '{"version":3,"tracker":{"done":[1]}}'], ["hours is text", '{"version":2,"tracker":{"hours":"lots"}}'],
+     ["notes not text", '{"version":3,"tracker":{},"notes":{"p00":5}}'], ["time not numbers", '{"version":3,"tracker":{},"time":{"p00":"x"}}'],
+     ["a JSON array", "[1,2]"], ["null", "null"]].forEach(function(c){
+      var r = G.parseImport(c[1]);
+      ok(!r.ok && typeof r.error === "string" && r.error.length > 10, "malformed: " + c[0] + " rejected with a message");
+      ok(!G.applyImport(r), "malformed: " + c[0] + " cannot be applied");
+    });
+    eq(JSON.stringify([G.read(G.K.state), G.read(G.K.notes), G.read(G.K.time), G.read(G.K.place)]), keep, "malformed: stored progress unchanged");
+    drop(f); clearPrefix(px);
+
+    /* 8 · timer and notes still write through, during pending and after v3 */
+    px = scen(); seed(px, V2); f = await frame(px, "lib"); G = f.G;
+    st = G.state(); ok(st.pendingUpgrade, "pending: state() reads v2 while upgrade waits");
+    st.hours += 1; G.saveState(st);
+    eq(get(px, "v2").hours, 5.25, "pending: clock time keeps landing in v2 until upgrade");
+    ok(get(px, "v3") === null, "pending: still no v3 written");
+    drop(f); clearPrefix(px);
+
+    /* 8b · module page timer and notes, after v3 (always in-page: needs the clock to be moved back) */
+    px = scen(); seed(px, {"v3":{schema:3, done:{p00:true}, priorWork:{}, hours:1, phases:{}, week:{}, pilot:{}, gates:{}}, "notes-v2":{p03:"old"}, "time-v2":{p03:60}});
+    f = await inPage(px, "lib"); G = f.G; host.appendChild(document.getElementById("tpl-module").content.cloneNode(true));
+    G.modulePage("p03");
+    eq(document.getElementById("note-p03").value, "old", "module: saved note loads into the box");
+    eq(G.read(G.K.place).current, "p03", "module: place set to this page");
+    document.getElementById("tstart").click();
+    ok(document.getElementById("tstart").hidden && !document.getElementById("tstop").hidden, "module: start shows stop");
+    var tm = G.read(G.K.timer); tm.startedAt = new Date(Date.now() - 120000).toISOString(); G.write(G.K.timer, tm);
+    document.getElementById("tstop").click();
+    eq(G.read(G.K.time).p03, 180, "module: 120 s added to page time (60 → 180)");
+    eq(get(px, "v3").hours, 1.03, "module: hours rounded to 2 dp (1 + 120/3600)");
+    eq(G.read(G.K.timer), null, "module: timer cleared");
+    ok(/logged 2 min/.test(document.getElementById("tnote").textContent), "module: 'logged 2 min' message");
+    document.getElementById("tstart").click(); document.getElementById("tstop").click();
+    eq(G.read(G.K.time).p03, 180, "module: under 30 s is not logged");
+    var ta = document.getElementById("note-p03"); ta.value = "new line"; ta.dispatchEvent(new Event("input"));
+    eq(G.read(G.K.notes).p03, "new line", "module: note saved on input");
+    await new Promise(function(r){ setTimeout(r, 1000); });
+    ok(get(px, "v3").done.p03 === true, "module: page marked read after typing");
+    eq(G.read(G.K.place).current, "p04", "module: place moves to next unread page");
+    ok(get(px, "v2") === null, "module: nothing written to the v2 key after upgrade");
+    drop(f); clearPrefix(px);
+
+    /* 9 · index page shows phase, next action, estimate and budget */
+    px = scen(); f = await frame(px, "index"); doc = f.doc;
+    ok(/Phase 1 · Understand/.test(doc.getElementById("phase-now").textContent), "index: current phase shown");
+    ok(/about 15 min/.test(doc.getElementById("place-time").textContent), "index: time estimate shown");
+    ok(/10 h of 10/.test(doc.getElementById("place-time").textContent), "index: weekly budget left shown");
+    ok(!!doc.querySelector('a[href="tracker.html#gates"]'), "index: 'how your work is checked' links to tracker.html#gates");
+    drop(f); clearPrefix(px);
+
+    /* 10 · isolation */
+    eq(realSnapshot(), before, "isolation: real aeo-grove-* keys untouched by the whole run");
+    clearPrefix(RUN);
+    var left = 0; for(var i = 0; i < localStorage.length; i++){ if(localStorage.key(i).indexOf(RUN) === 0) left++; }
+    eq(left, 0, "isolation: test keys cleared");
+  }
+
+  run().catch(function(e){ line(false, "test run crashed", e && e.message); clearPrefix(RUN); }).then(function(){
+    line(true, "loader mode: " + (MODE || "in-page") + (FRAME_ERR && MODE === "in-page" ? " (frames blocked by this browser; tracker and index markup run from the in-page copies)" : ""));
+    var s = document.getElementById("summary");
+    s.textContent = (failed ? "FAILED" : "ALL PASSED") + " · " + passed + " passed · " + failed + " failed";
+    s.className = failed ? "fail" : "pass";
+    document.title = (failed ? "FAIL " : "PASS ") + passed + "/" + (passed + failed) + " — progress tests";
+  });
+})();
+</script>
+</body>
+</html>

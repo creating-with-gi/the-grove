@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 — The prompt log — the grove</title>
+<meta name="description" content="Sixteen rows, controlled conditions, and a source check for every claim the answer makes.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">skip to the page</a>
+<header class="site-head">
+  <a class="brand stop-first" href="index.html">the <em>Grove</em></a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="stop-first" href="index.html">home</a>
+    <a class="stop-first" href="lessons.html">lessons</a>
+    <a class="stop-first" href="homework.html">practice</a>
+    <a class="stop-first" href="tracker.html">progress</a>
+  </nav>
+</header>
+<main class="mod" id="main">
+  <section class="mod-head">
+    <p class="eyebrow">module 08 · phase 4 · test</p>
+    <h1>The prompt log</h1>
+    <p class="mod-tag">Sixteen rows, controlled conditions, and a source check for every claim the answer makes.</p>
+    <p class="reading">two sittings · 12 parts · 25 minutes to read, 90 with the runs</p>
+  </section>
+
+  <section class="timer-wrap" aria-label="timer">
+    <div class="timer" id="timer" data-module="p08">
+      <div class="timer-left">
+        <span class="timer-label">time on this one</span>
+        <span class="timer-clock" id="clock" role="timer" aria-label="time on this page">00:00</span>
+      </div>
+      <div class="timer-actions">
+        <button class="btn primary" id="tstart" type="button">start the clock</button>
+        <button class="btn" id="tstop" type="button" hidden>stop &amp; log it</button>
+      </div>
+    </div>
+    <p class="timer-note" id="tnote" aria-live="polite">Nothing counted yet. Start when you actually start reading.</p>
+  </section>
+
+  <section class="mod-body">
+<details class="legend">
+  <summary><span class="legend-tags" aria-hidden="true"><span class="tag">F</span><span class="tag">O</span><span class="tag">H</span><span class="tag">HO</span></span> evidence legend · keep it where you can see it</summary>
+  <div class="legend-body">
+    <ul><li><strong>[F] Verified fact.</strong> Checked against an authoritative source for that exact claim. Save the source, date and scope.</li><li><strong>[O] Observed evidence.</strong> What you saw, heard or measured under stated conditions. A review records someone's account; an AI answer records what the run displayed. Neither verifies its claims.</li><li><strong>[H] Hypothesis.</strong> What you think the evidence might mean. Say how you'd check it. “Not checked” is allowed.</li><li><strong>[HO] Hypothetical outcome.</strong> What could happen if the idea holds. Name the condition and how you'd measure it. Never put it in the results column.</li></ul>
+    <p>Label each claim. Add row IDs and a limit to each finding. In a <strong>Hypothetical example</strong>, <strong>[O, simulated]</strong> is not real evidence. Leave [F] out if there isn't one.</p>
+  </div>
+</details>
+
+<aside class="callout" aria-label="note"><p><strong>Sixteen rows is a sample, not a survey.</strong>4 prompts × 2 engines × 2 runs. It can show you what happened in those runs on that date. It cannot tell you how often it happens to all buyers.</p></aside>
+
+<section class="frame card" aria-labelledby="fb-08">
+  <h2 id="fb-08">Before you start</h2>
+  <p class="phase-line">Phase 4 · Test. The one assignment: Run one documented AI visibility experiment. <a href="homework.html#phase-4">see it on the practice page</a>.</p>
+  <dl>
+    <dt>prerequisites</dt><dd>Module 07 and a frozen prompt card. Do not start logging until the four prompts are fixed.</dd>
+    <dt>what you'll be able to do</dt><dd>Run the same prompts twice on two engines under recorded conditions, capture each answer, check its claims, and write a limitation for every row.</dd>
+    <dt>why a business cares</dt><dd>This log is the only thing between an opinion and a documented observation. It is also what lets someone else repeat you.</dd>
+    <dt>your step on the assignment</dt><dd>Fill <code>templates/baseline-log.csv</code>: 16 rows, 21 columns, one capture per row.</dd>
+    <dt>the three colours</dt><dd>Green, yellow and red AI use are set out on the <a href="homework.html#colours">practice page</a>.</dd>
+  </dl>
+</section>
+
+<section class="topic"><h2>1 · What you'll be able to do</h2><div class="prose">
+<p>Produce a log another person could repeat: exact prompt, engine, mode, locale, personalization state, run number, capture, excerpt, citations, presence, accuracy, verified source, tentative tag and limitation. Then read the log without over-claiming.</p>
+</div></section>
+
+<section class="topic"><h2>2 · The plain version</h2><div class="prose">
+<p>A prompt log is a record of conditions and outputs. The columns exist because each one changes the answer or the interpretation. Drop one, and the row stops being repeatable.</p>
+<p>You are not collecting answers to prove a point. You are collecting a small, honest sample that you can look at twice.</p>
+</div></section>
+
+<section class="topic"><h2>3 · The sixteen rows</h2><div class="prose">
+<div class="table-wrap">
+<table>
+<caption>the design · one experiment</caption>
+<thead><tr><th>Factor</th><th>Values</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Prompt</td><td>4, frozen</td><td>One per question type, each tied to evidence.</td></tr>
+<tr><td>Engine</td><td>2, named as shown on screen</td><td>Different engines retrieve differently.</td></tr>
+<tr><td>Run</td><td>2 per prompt per engine</td><td>Tests stability without pretending to measure frequency.</td></tr>
+<tr><td>Conditions</td><td>Same mode, locale, signed-in state, day</td><td>Otherwise the comparison is not controlled.</td></tr>
+<tr><td>Capture</td><td>One screenshot or saved page per row</td><td>The answer can change; the capture is the evidence.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Total: 4 × 2 × 2 = 16 rows.</strong> If a run fails, log the failure as a row with `accuracy_status = uncheckable` and a note; do not delete it.</p>
+</div></section>
+
+<section class="topic"><h2>4 · The columns, and why each exists</h2><div class="prose">
+<div class="table-wrap">
+<table>
+<caption>templates/baseline-log.csv · the fields that do the work</caption>
+<thead><tr><th>Field</th><th>Why it is there</th></tr></thead>
+<tbody>
+<tr><td><code>experiment_id</code></td><td>Keeps a second experiment separate from this one.</td></tr>
+<tr><td><code>date_time_timezone</code></td><td>Answers change; a date without a zone is not a time.</td></tr>
+<tr><td><code>business</code>, <code>journey</code></td><td>Scope. One business, one path.</td></tr>
+<tr><td><code>question_type</code></td><td>Which point on the buying path this row tests.</td></tr>
+<tr><td><code>evidence_ids</code></td><td>The research rows that justify the prompt.</td></tr>
+<tr><td><code>prompt_text</code></td><td>Verbatim. Punctuation included.</td></tr>
+<tr><td><code>engine</code>, <code>model_if_visible</code></td><td>What product, and what version if the interface names one.</td></tr>
+<tr><td><code>mode</code>, <code>locale_if_relevant</code>, <code>personalization_state</code></td><td>The conditions that change retrieval.</td></tr>
+<tr><td><code>run</code></td><td>1 or 2. Enables the stability check.</td></tr>
+<tr><td><code>capture_path</code></td><td>Where the evidence lives.</td></tr>
+<tr><td><code>answer_excerpt</code></td><td>A short verbatim quote that supports the accuracy call.</td></tr>
+<tr><td><code>citations</code></td><td>What the answer displayed as sources.</td></tr>
+<tr><td><code>presence</code></td><td>Named / mentioned among others / absent / not applicable.</td></tr>
+<tr><td><code>accuracy_status</code></td><td>Supported / partly supported / contradicted / uncheckable.</td></tr>
+<tr><td><code>verified_source</code></td><td>The page you checked to decide accuracy.</td></tr>
+<tr><td><code>gap_tag</code></td><td>One tentative tag; the next module defines the set.</td></tr>
+<tr><td><code>limitation</code></td><td>What this row cannot establish.</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section class="topic"><h2>5 · Checking an answer's claims</h2><div class="prose">
+<p>Do not mark an answer "accurate" because it sounds right. Pick the specific claim, find the page that should settle it, and record both.</p>
+<ul>
+<li><strong>Supported:</strong> the named source says the same thing, in the same scope.</li>
+<li><strong>Partly supported:</strong> the source says some of it, or says it for a different product/region/period.</li>
+<li><strong>Contradicted:</strong> the source says otherwise.</li>
+<li><strong>Uncheckable:</strong> no source you can lawfully use settles it. Say why.</li>
+</ul>
+<p><strong>Example.</strong> Answer: "Delivery takes 2–3 days." Shipping page: "5–7 working days." Status: contradicted; verified source: the shipping page; capture: row 7. The finding is the mismatch, not a guess about lost sales.</p>
+</div></section>
+
+<section class="topic"><h2>6 · One worked row</h2><div class="prose">
+<p><strong>Hypothetical · <span class="tag">O, simulated</span>.</strong></p>
+<div class="table-wrap">
+<table>
+<caption>a complete row, for shape only — not real evidence</caption>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>experiment_id</td><td>EXP-01</td></tr>
+<tr><td>date_time_timezone</td><td>2026-12-05T14:20-05:00</td></tr>
+<tr><td>business / journey</td><td>Course X / search → syllabus → enrol</td></tr>
+<tr><td>question_type</td><td>brand</td></tr>
+<tr><td>evidence_ids</td><td>R-02, R-08</td></tr>
+<tr><td>prompt_text</td><td>"Does Course X offer refunds if I can't attend the live sessions?"</td></tr>
+<tr><td>engine / model</td><td>Engine A / not shown</td></tr>
+<tr><td>mode / locale / personalization</td><td>chat / en-US / signed out</td></tr>
+<tr><td>run</td><td>1</td></tr>
+<tr><td>capture_path</td><td>captures/exp01-r1.png</td></tr>
+<tr><td>answer_excerpt</td><td>"Refunds are available within 7 days."</td></tr>
+<tr><td>citations</td><td>reviewsite.example, forum.example</td></tr>
+<tr><td>presence</td><td>named</td></tr>
+<tr><td>accuracy_status</td><td>contradicted</td></tr>
+<tr><td>verified_source</td><td>course refund page, checked 2026-12-05</td></tr>
+<tr><td>gap_tag</td><td>trust</td></tr>
+<tr><td>limitation</td><td>One run, one engine, en-US, signed out; no prevalence claim.</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section class="topic"><h2>7 · What the log can and cannot say</h2><div class="prose">
+<p><strong>Can:</strong> "In 16 rows on 5 December, the business was named in 6, absent in 9, and not applicable in 1. Two answers contradicted the refund page."</p>
+<p><strong>Cannot:</strong> "The business is invisible to AI." "70% of buyers won't find you." "Fixing this will increase sales." Each of those is a different study or a promise.</p>
+<p><strong>Disagreement between runs is a result.</strong> Record it, do not average it away. If run 1 says live and run 2 says self-paced, that instability is the finding.</p>
+</div></section>
+
+<section class="topic"><h2>8 · Mistakes this page is trying to prevent</h2><div class="prose">
+<p><strong>Changing conditions between runs.</strong> Different day, mode or account makes the pair useless.</p>
+<p><strong>No capture.</strong> A memory of an answer is not evidence.</p>
+<p><strong>Averaging two runs into one row.</strong> You lose the disagreement, which is the interesting part.</p>
+<p><strong>Marking accuracy from vibes.</strong> Name the source or write uncheckable.</p>
+<p><strong>Logging only the interesting answers.</strong> Log every run, including the boring and the failed.</p>
+<p><strong>Prevalence language.</strong> Sixteen rows is sixteen rows.</p>
+</div></section>
+
+<section class="topic"><h2>9 · Guided practice, with feedback</h2><div class="prose">
+<p><strong>Try it (10 minutes).</strong> A row has: prompt, engine, run 1, capture, answer, presence "absent", accuracy blank, limitation blank. What is missing, and what would you do?</p>
+<div class="practice-box">
+<h3>Worked answer</h3>
+<p>Missing: conditions (mode, locale, personalization), citations, the specific claim checked, the verified source, and a limitation. With presence "absent" there may be no claim to check — so accuracy becomes "not applicable", and the limitation says "absence in one run; does not show prevalence". Retry: add the conditions and the two sentences before moving to the next row.</p>
+</div>
+<p><strong>Second check.</strong> Two rows have the same prompt, engine and run, but different dates and one is signed in. What is wrong? They are not a controlled pair. Either re-run under the same conditions or label the difference and stop calling it a repeat.</p>
+</div></section>
+
+<section class="topic"><h2>10 · Your turn</h2><div class="prose">
+<p>Complete the <strong>16 rows</strong> in <code>templates/baseline-log.csv</code>. One capture per row. Then write a short methods note: the date window, the two engines, the mode, the locale, the signed-in state, and what you could not control.</p>
+<p>If a run cannot be completed, log it as a row with the reason. Do not pad the count with an invented row.</p>
+</div></section>
+
+<section class="topic"><h2>11 · Knowledge check, with the reasoning</h2><div class="prose">
+<details><summary>Why two runs per prompt per engine?</summary><p>To see whether the answer is stable. Two runs is not a frequency measure; it is a check that stops you treating one output as the truth.</p></details>
+<details><summary>Run 1 and run 2 disagree. What do you record?</summary><p>Both rows, the disagreement, and a note. Averaging hides the instability that a reader needs to know about.</p></details>
+<details><summary>The answer names a delivery time; how do you decide "accurate"?</summary><p>Find the page that should settle it, compare the exact claim, and record supported / partly / contradicted / uncheckable with the source.</p></details>
+<details><summary>What can 16 rows not tell you?</summary><p>Prevalence, causation, what other buyers see, or what happens after a change. It is a dated sample under stated conditions.</p></details>
+<details><summary>Why write "uncheckable" instead of leaving accuracy blank?</summary><p>A blank is ambiguous. "Uncheckable" says you tried and could not settle it, which is a finding about the evidence available.</p></details>
+</div></section>
+
+<section class="topic"><h2>12 · Completion rubric, time and AI boundaries</h2><div class="prose">
+<p>Score 0/1/2. This is the core evidence for the Phase 4 gate.</p>
+<div class="table-wrap">
+<table>
+<caption>gate 4 · the experiment log</caption>
+<thead><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><td><strong>Evidence integrity</strong></td><td>Rows missing or invented.</td><td>Most rows complete; a capture or condition missing.</td><td>16 repeatable rows, every condition and capture recorded; failures logged.</td></tr>
+<tr><td><strong>Reasoning</strong></td><td>One run treated as truth.</td><td>Disagreement noted but not interpreted.</td><td>Disagreement and accuracy are read honestly; no prevalence claim.</td></tr>
+<tr><td><strong>Commercial relevance</strong></td><td>No buying decision.</td><td>Generic visibility goal.</td><td>Rows map to the decisions in the prompt card.</td></tr>
+<tr><td><strong>Feasibility</strong></td><td>Conditions impossible to repeat.</td><td>Repeatable in principle.</td><td>Another person could rerun it from the log.</td></tr>
+<tr><td><strong>Communication</strong></td><td>Unreadable log.</td><td>Readable but inconsistent.</td><td>Fields used consistently; the methods note states the limits.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="scorekey">PASS: at least 8/10, no zero, and evidence integrity = 2.</p>
+<p><strong>Time:</strong> 25 minutes to read and practise; 90 minutes for the 16 runs and the methods note, split across two sittings. Beginner-plus.</p>
+<p><strong>Green:</strong> explain a field; format the blank CSV. <strong>Yellow:</strong> help tabulate a capture you took. <strong>Red:</strong> run the prompts, read the answers, check the sources, decide accuracy and write the limits. Never let AI generate an answer and log it as observed.</p>
+<p><strong>Keep:</strong> the 16-row log, the captures and the methods note. They are the evidence appendix of the audit.</p>
+</div></section>
+
+<section class="topic"><h2>Read only what you need</h2><div class="prose">
+<ul>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Google Search Central · AI optimization guide</a> — why conditions and query wording change retrieval. Google-specific.</li>
+<li><a href="https://platform.openai.com/docs/bots" rel="noopener">OpenAI · Bots</a> — crawler controls and eligibility. No citation promise.</li>
+<li><a href="https://www.nngroup.com/articles/triangulation-better-research-results-using-multiple-ux-methods/" rel="noopener">Nielsen Norman Group · Triangulation</a> — why one method or one run is not enough.</li>
+</ul>
+</div></section>
+  </section>
+
+  <section class="hw-box">
+    <h2 class="eyebrow">so you actually learn it</h2>
+    <p>Phase 4 has one assignment: the 16-row experiment. Use <code>templates/baseline-log.csv</code> and the worked row above as a shape, not as data. <a href="homework.html#phase-4">See the assignment and the gate</a>.</p>
+    <p>Optional rehearsal, 20 minutes: run one prompt twice on one engine and write down every difference you can see. Then name three conditions that could explain it.</p>
+  </section>
+
+  <section class="notes">
+    <label for="note-p08">notes for this one</label>
+    <textarea id="note-p08" data-id="p08" rows="6" placeholder="the bit that clicked, the bit that didn't, the thing you want to try"></textarea>
+    <span class="saved" id="saved-p08" aria-live="polite"></span>
+  </section>
+
+  <nav class="mod-actions" aria-label="Lesson">
+    <a class="btn primary stop-first" href="module-09.html">next: 09 The six gaps</a>
+    <a class="btn stop-first" href="module-07.html">back: 07</a>
+    <a class="btn stop-first" href="lessons.html">all the lessons</a>
+    <a class="btn stop-first" href="index.html">go home</a>
+  </nav>
+  <p class="mod-hint">leaving through these buttons stops the clock and saves the minutes.</p>
+</main>
+<footer class="site-foot">
+  <span class="sign">stay soft with me.</span>
+  <span class="foot-note">made for giselle — with love, spark</span>
+</footer>
+<script src="js/grove.js"></script>
+<script>Grove.modulePage("p08");</script>
+</body>
+</html>

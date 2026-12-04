@@ -1,0 +1,13 @@
+page,page_type,sessions_90d,product_views_90d,add_to_cart_90d,checkout_started_90d,orders_90d,revenue_usd_90d,note
+Home,home,4200,,,,,,
+Shop all,collection,1800,1500,260,140,96,3264,
+Calendula Hand Balm 30g,product,640,610,120,70,48,768,
+Lavender & Oat Body Butter 120g,product,720,690,150,88,61,1464,
+Rosehip Facial Oil 30ml,product,520,500,90,52,33,1056,
+Unscented Shea Lip Balm,product,910,880,210,130,102,663,
+Gift sets,collection,410,395,88,60,41,1435,
+Travel Kit - Five Minis,product,300,285,70,44,29,986,
+Checkout,checkout,300,300,,260,180,5040,
+Shipping & returns,support,380,,,,,,
+Face masks,collection,460,440,60,31,18,396,tracking gap 14 days (2026-10-02 to 2026-10-16)
+Winter bundle,product,240,230,52,30,21,714,

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 — Fix, Build, Influence — the grove</title>
+<meta name="description" content="Three kinds of recommendation, ranked by evidence and consequence — with cost, dependency and owner.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">skip to the page</a>
+<header class="site-head">
+  <a class="brand stop-first" href="index.html">the <em>Grove</em></a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="stop-first" href="index.html">home</a>
+    <a class="stop-first" href="lessons.html">lessons</a>
+    <a class="stop-first" href="homework.html">practice</a>
+    <a class="stop-first" href="tracker.html">progress</a>
+  </nav>
+</header>
+<main class="mod" id="main">
+  <section class="mod-head">
+    <p class="eyebrow">module 10 · phase 5 · solve</p>
+    <h1>Fix, Build, Influence</h1>
+    <p class="mod-tag">Three kinds of recommendation, ranked by evidence and consequence — with cost, dependency and owner.</p>
+    <p class="reading">one sitting · 12 parts · 25 minutes</p>
+  </section>
+
+  <section class="timer-wrap" aria-label="timer">
+    <div class="timer" id="timer" data-module="p10">
+      <div class="timer-left">
+        <span class="timer-label">time on this one</span>
+        <span class="timer-clock" id="clock" role="timer" aria-label="time on this page">00:00</span>
+      </div>
+      <div class="timer-actions">
+        <button class="btn primary" id="tstart" type="button">start the clock</button>
+        <button class="btn" id="tstop" type="button" hidden>stop &amp; log it</button>
+      </div>
+    </div>
+    <p class="timer-note" id="tnote" aria-live="polite">Nothing counted yet. Start when you actually start reading.</p>
+  </section>
+
+  <section class="mod-body">
+<details class="legend">
+  <summary><span class="legend-tags" aria-hidden="true"><span class="tag">F</span><span class="tag">O</span><span class="tag">H</span><span class="tag">HO</span></span> evidence legend · keep it where you can see it</summary>
+  <div class="legend-body">
+    <ul><li><strong>[F] Verified fact.</strong> Checked against an authoritative source for that exact claim. Save the source, date and scope.</li><li><strong>[O] Observed evidence.</strong> What you saw, heard or measured under stated conditions. A review records someone's account; an AI answer records what the run displayed. Neither verifies its claims.</li><li><strong>[H] Hypothesis.</strong> What you think the evidence might mean. Say how you'd check it. “Not checked” is allowed.</li><li><strong>[HO] Hypothetical outcome.</strong> What could happen if the idea holds. Name the condition and how you'd measure it. Never put it in the results column.</li></ul>
+    <p>Label each claim. Add row IDs and a limit to each finding. In a <strong>Hypothetical example</strong>, <strong>[O, simulated]</strong> is not real evidence. Leave [F] out if there isn't one.</p>
+  </div>
+</details>
+
+<aside class="callout" aria-label="note"><p><strong>Fix is not automatically first.</strong>The old course ranked "cheap, fast, visible" as a rule. A cheap fix on a page nobody visits is not first. Rank by evidence, commercial relevance and feasibility — and show the trade-off.</p></aside>
+
+<section class="frame card" aria-labelledby="fb-10">
+  <h2 id="fb-10">Before you start</h2>
+  <p class="phase-line">Phase 5 · Solve. The one assignment: Deliver one complete Customer Clarity Audit. <a href="homework.html#phase-5">see it on the practice page</a>.</p>
+  <dl>
+    <dt>prerequisites</dt><dd>Module 09 and three ranked findings. A recommendation without a finding is a preference.</dd>
+    <dt>what you'll be able to do</dt><dd>Turn findings into three kinds of action, each with a cost, dependency, owner and measure, and say what you would leave alone.</dd>
+    <dt>why a business cares</dt><dd>Someone has to be able to do the next thing on Monday. A report that lists everything recommends nothing.</dd>
+    <dt>your step on the assignment</dt><dd>Fill <code>templates/recommendations.csv</code>: finding_id, action, alternatives, assumption, cost, effort, dependency, owner, metric.</dd>
+    <dt>the three colours</dt><dd>Green, yellow and red AI use are set out on the <a href="homework.html#colours">practice page</a>.</dd>
+  </dl>
+</section>
+
+<section class="topic"><h2>1 · What you'll be able to do</h2><div class="prose">
+<p>Write a short, ranked action list that a business owner can start, and explain what you are not recommending. You will be able to defend the order without hiding behind a template.</p>
+</div></section>
+
+<section class="topic"><h2>2 · The plain version</h2><div class="prose">
+<p>Three kinds of work, distinguished by what they change and how long they take.</p>
+<ul>
+<li><strong>Fix</strong> — make the existing page or listing clear, accurate and readable. Days. Often the owner or a web person can do it.</li>
+<li><strong>Build</strong> — create the page or answer that does not exist. Weeks. Needs content and a decision about who writes it.</li>
+<li><strong>Influence</strong> — get other people to say the true thing: reviews, directories, press, partners. Months. Slow and cumulative.</li>
+</ul>
+<p>The categories are a planning tool, not a sequence. Sometimes a build is the only thing that matters; sometimes an influence problem cannot be fixed by another page.</p>
+</div></section>
+
+<section class="topic"><h2>3 · Which action, and why</h2><div class="prose">
+<div class="table-wrap">
+<table>
+<caption>match the action to the finding</caption>
+<thead><tr><th>Finding</th><th>Likely action</th><th>What it needs</th><th>How it can fail</th></tr></thead>
+<tbody>
+<tr><td>The page describes the business wrongly</td><td>Fix</td><td>One accurate sentence, updated wherever the old description appears.</td><td>The old text lives on a directory nobody updates.</td></tr>
+<tr><td>No page answers the buyer's question</td><td>Build</td><td>One page, question-shaped, answered in the first two sentences.</td><td>Content nobody maintains, or a page that repeats the brochure.</td></tr>
+<tr><td>The answer cites only the business's own site</td><td>Influence</td><td>Reviews, listings, partner mentions, local coverage.</td><td>Slow; cannot be promised; needs the owner's participation.</td></tr>
+<tr><td>The page cannot be read by a machine</td><td>Fix</td><td>Real text, headings, product pages, visible prices.</td><td>A theme change that reintroduces the same problem.</td></tr>
+<tr><td>Competitors are named and the business is not</td><td>Build + Influence</td><td>A clear comparison page plus third-party corroboration.</td><td>Treating one page as a complete answer.</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section class="topic"><h2>4 · Every action carries five facts</h2><div class="prose">
+<p>In <code>recommendations.csv</code>, each row answers:</p>
+<ol>
+<li><strong>Which finding?</strong> The finding ID. No orphan actions.</li>
+<li><strong>What exactly?</strong> A verb and a thing: "add the total first-year cost to each plan card", not "improve pricing clarity".</li>
+<li><strong>What else could work?</strong> At least one alternative and why you did not pick it.</li>
+<li><strong>What has to be true?</strong> The assumption behind the expected effect, labelled <strong>[HO]</strong> — never a promised result.</li>
+<li><strong>Who, how much, and how measured?</strong> Owner, cost, effort, dependency, metric.</li>
+</ol>
+<p><strong>Implementation and maintenance are part of the cost.</strong> A page that ships but is never updated decays. Say who keeps it true. If nobody will, recommend less.</p>
+</div></section>
+
+<section class="topic"><h2>5 · Ranking, with the trade-off visible</h2><div class="prose">
+<p>Order by three things, in this order:</p>
+<ol>
+<li><strong>Evidence strength.</strong> How many independent rows, how consistent, how checkable.</li>
+<li><strong>Commercial relevance.</strong> Proximity to the decision, plausible volume or margin, and whether the owner can act.</li>
+<li><strong>Feasibility.</strong> Cost, dependency, owner, and the window.</li>
+</ol>
+<p><strong>Then write one sentence about the trade-off.</strong> "The checkout wording is the highest-consequence change but needs a developer; the pricing line is smaller and can ship this week." That sentence is the recommendation. Without it, the list is a menu.</p>
+<p><strong>What to leave alone.</strong> A real finding that is out of scope, or too small to matter, goes in a short "not now" line with the reason. Leaving it out silently looks like you missed it; recommending it anyway looks like padding.</p>
+</div></section>
+
+<section class="topic"><h2>6 · One worked example, with the reasoning</h2><div class="prose">
+<p><strong>Hypothetical · <span class="tag">O, simulated</span>.</strong> Findings: (1) format and weekly time are unclear at the compare stage; (2) the brand answer cites review sites and not the course page; (3) support replies are slow after enrolment.</p>
+<ul>
+<li><strong>Finding 1 → Build:</strong> a "format and time" block above the syllabus, plus a matching FAQ. Owner: course team. Two weeks. Metric: the same four prompts, plus the sales inbox questions. Assumption: buyers compare on format and time.</li>
+<li><strong>Finding 2 → Influence:</strong> ask 20 past students for a review, refresh two directory listings. Owner: founder. Six weeks. Metric: citations in the same runs; review count and recency.</li>
+<li><strong>Finding 3 → Not now / different scope:</strong> support is a CX finding, not an answer-engine one. Say so, and do not smuggle it into the AEO list.</li>
+</ul>
+<p><strong>Recommendation sentence:</strong> "Do the format block first because it is the compare-stage blocker and can ship in two weeks; start the review ask in parallel because it is slow; leave support out of this scope and price it separately."</p>
+<p>No promised conversion lift. No "identity first". No six-item wall.</p>
+</div></section>
+
+<section class="topic"><h2>7 · Same decision, another business</h2><div class="prose">
+<p><strong>Hypothetical examples · <span class="tag">H</span>.</strong> A roofer: fix the service-area page and the insurance explainer (Fix), build a "what to ask before you hire" page (Build), ask for reviews after each job (Influence). A SaaS: fix the pricing table (Fix), build a migration guide (Build), publish two customer stories with permission (Influence). A creator: fix the membership benefits block (Fix), build a sample lesson (Build), collect member testimonials (Influence).</p>
+</div></section>
+
+<section class="topic"><h2>8 · Mistakes this page is trying to prevent</h2><div class="prose">
+<p><strong>Twelve actions.</strong> That is a wish list. Three to seven, ranked.</p>
+<p><strong>Fix first as a law.</strong> It ignores volume and consequence.</p>
+<p><strong>Action without a finding.</strong> You are guessing, not advising.</p>
+<p><strong>No owner.</strong> "The business" cannot do anything on Monday.</p>
+<p><strong>No maintenance.</strong> The page rots and the recommendation becomes a liability.</p>
+<p><strong>Promising the outcome.</strong> Write the assumption, not the result.</p>
+<p><strong>Smuggling a different problem in.</strong> If it is a CX or product issue, say so and scope it separately.</p>
+</div></section>
+
+<section class="topic"><h2>9 · Guided practice, with feedback</h2><div class="prose">
+<p><strong>Try it (10 minutes).</strong> A finding: "The brand answer says the studio is a 'wellness blog'; it is a yoga studio with classes." Write the action, the alternative, the assumption, the owner and the metric.</p>
+<div class="practice-box">
+<h3>Worked answer</h3>
+<p><strong>Action:</strong> correct the description on the site, the Google Business Profile and the two directories that still say "blog". <strong>Alternative:</strong> a new About page — rejected because the wrong description lives in listings, not only on the site. <strong>Assumption [HO]:</strong> correcting the noun changes how the studio is described in answers. <strong>Owner:</strong> studio manager. <strong>Cost/effort:</strong> 2 hours, no cash. <strong>Metric:</strong> rerun the brand prompt twice; check the three listings on a date.</p>
+<p><strong>Weak version:</strong> "Improve your online presence." No finding, no owner, no measure. Retry with one verb and one thing.</p>
+</div>
+</div></section>
+
+<section class="topic"><h2>10 · Your turn</h2><div class="prose">
+<p>Write the ranked action list for your audit. <strong>Three to seven actions</strong>, each in <code>templates/recommendations.csv</code>, plus:</p>
+<ul>
+<li>one sentence on the order and the trade-off;</li>
+<li>one line on what you are <em>not</em> recommending and why;</li>
+<li>one line on maintenance: who keeps each change true.</li>
+</ul>
+<p>If an action cannot be measured, say so and explain what would make it measurable later.</p>
+</div></section>
+
+<section class="topic"><h2>11 · Knowledge check, with the reasoning</h2><div class="prose">
+<details><summary>Is Fix always first?</summary><p>No. Rank by evidence, relevance and feasibility. A cheap fix on a page with almost no traffic may not be first.</p></details>
+<details><summary>Why name an alternative action?</summary><p>It shows the recommendation is a judgment, not the only idea you had. It also gives the owner a choice when the first is blocked.</p></details>
+<details><summary>What is the difference between cost and effort?</summary><p>Cost is money; effort is time and skill. A fix can be cheap and still need a developer.</p></details>
+<details><summary>Where does maintenance belong?</summary><p>In the recommendation. If nobody maintains it, the change decays and the expected effect fades.</p></details>
+<details><summary>How do you handle a real finding outside the scope?</summary><p>Say it exists, name the scope it belongs to, and do not smuggle it into the ranked list.</p></details>
+</div></section>
+
+<section class="topic"><h2>12 · Completion rubric, time and AI boundaries</h2><div class="prose">
+<p>Score 0/1/2. This contributes to the Phase 5 gate.</p>
+<div class="table-wrap">
+<table>
+<caption>gate 5 · recommendations</caption>
+<thead><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><td><strong>Evidence integrity</strong></td><td>Actions have no finding.</td><td>Some links; assumptions vague.</td><td>Every action cites a finding, an assumption and a metric.</td></tr>
+<tr><td><strong>Reasoning</strong></td><td>Rank is arbitrary.</td><td>Order plausible but unexplained.</td><td>Rank follows evidence, relevance and feasibility, with the trade-off stated.</td></tr>
+<tr><td><strong>Commercial relevance</strong></td><td>No decision or cost.</td><td>Generic improvements.</td><td>Names the decision, the plausible stake and the owner.</td></tr>
+<tr><td><strong>Feasibility</strong></td><td>Needs a rebuild nobody asked for.</td><td>Broad but possible.</td><td>Small, owned, costed, with dependencies and a window.</td></tr>
+<tr><td><strong>Communication</strong></td><td>Jargon or a wall of items.</td><td>Readable but unranked.</td><td>Three to seven actions, plain verbs, one clear first step.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="scorekey">PASS: at least 8/10, no zero, and evidence integrity = 2.</p>
+<p><strong>Time:</strong> 25 minutes to read and practise; 45 minutes to write the list. Beginner-plus.</p>
+<p><strong>Green:</strong> explain a category; check arithmetic. <strong>Yellow:</strong> format the table from your notes. <strong>Red:</strong> choose the actions, the order, the assumptions and the exclusions. Never let AI invent an owner, a cost or an outcome.</p>
+<p><strong>Keep:</strong> the action list, the trade-off sentence and the not-now line. They become the recommendation section of the audit.</p>
+</div></section>
+
+<section class="topic"><h2>Read only what you need</h2><div class="prose">
+<ul>
+<li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" rel="noopener">Google Search Central · Creating helpful content</a> — people-first content and who/how/why. Not a ranking guarantee.</li>
+<li><a href="https://schema.org/docs/gs.html" rel="noopener">Schema.org · Getting started</a> — markup labels visible content; it does not establish placement.</li>
+<li><a href="https://www.nngroup.com/articles/heuristic-evaluation/" rel="noopener">Nielsen Norman Group · Heuristic evaluation</a> — an expert inspection can structure fixes, but it is not customer evidence.</li>
+</ul>
+</div></section>
+  </section>
+
+  <section class="hw-box">
+    <h2 class="eyebrow">so you actually learn it</h2>
+    <p>Phase 5 has one assignment: the complete audit. The action list is its middle. Use <code>templates/recommendations.csv</code>. <a href="homework.html#phase-5">See the assignment and the gate</a>.</p>
+    <p>Optional rehearsal, 15 minutes: take a report you have seen and mark each action Fix, Build or Influence. Then cross out every action with no owner.</p>
+  </section>
+
+  <section class="notes">
+    <label for="note-p10">notes for this one</label>
+    <textarea id="note-p10" data-id="p10" rows="6" placeholder="the bit that clicked, the bit that didn't, the thing you want to try"></textarea>
+    <span class="saved" id="saved-p10" aria-live="polite"></span>
+  </section>
+
+  <nav class="mod-actions" aria-label="Lesson">
+    <a class="btn primary stop-first" href="module-11.html">next: 11 Saying it in plain English</a>
+    <a class="btn stop-first" href="module-09.html">back: 09</a>
+    <a class="btn stop-first" href="lessons.html">all the lessons</a>
+    <a class="btn stop-first" href="index.html">go home</a>
+  </nav>
+  <p class="mod-hint">leaving through these buttons stops the clock and saves the minutes.</p>
+</main>
+<footer class="site-foot">
+  <span class="sign">stay soft with me.</span>
+  <span class="foot-note">made for giselle — with love, spark</span>
+</footer>
+<script src="js/grove.js"></script>
+<script>Grove.modulePage("p10");</script>
+</body>
+</html>

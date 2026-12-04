@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 — What AEO actually is — the grove</title>
+<meta name="description" content="One method among several: what answer-engine work can show, and when it is the wrong tool.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">skip to the page</a>
+<header class="site-head">
+  <a class="brand stop-first" href="index.html">the <em>Grove</em></a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="stop-first" href="index.html">home</a>
+    <a class="stop-first" href="lessons.html">lessons</a>
+    <a class="stop-first" href="homework.html">practice</a>
+    <a class="stop-first" href="tracker.html">progress</a>
+  </nav>
+</header>
+<main class="mod" id="main">
+  <section class="mod-head">
+    <p class="eyebrow">module 05 · phase 4 · test</p>
+    <h1>What AEO actually is</h1>
+    <p class="mod-tag">One method among several. Here is what it can show, and when it is the wrong tool.</p>
+    <p class="reading">one sitting · 12 parts · 25 minutes</p>
+  </section>
+
+  <section class="timer-wrap" aria-label="timer">
+    <div class="timer" id="timer" data-module="p05">
+      <div class="timer-left">
+        <span class="timer-label">time on this one</span>
+        <span class="timer-clock" id="clock" role="timer" aria-label="time on this page">00:00</span>
+      </div>
+      <div class="timer-actions">
+        <button class="btn primary" id="tstart" type="button">start the clock</button>
+        <button class="btn" id="tstop" type="button" hidden>stop &amp; log it</button>
+      </div>
+    </div>
+    <p class="timer-note" id="tnote" aria-live="polite">Nothing counted yet. Start when you actually start reading.</p>
+  </section>
+
+  <section class="mod-body">
+<details class="legend">
+  <summary><span class="legend-tags" aria-hidden="true"><span class="tag">F</span><span class="tag">O</span><span class="tag">H</span><span class="tag">HO</span></span> evidence legend · keep it where you can see it</summary>
+  <div class="legend-body">
+    <ul><li><strong>[F] Verified fact.</strong> Checked against an authoritative source for that exact claim. Save the source, date and scope.</li><li><strong>[O] Observed evidence.</strong> What you saw, heard or measured under stated conditions. A review records someone's account; an AI answer records what the run displayed. Neither verifies its claims.</li><li><strong>[H] Hypothesis.</strong> What you think the evidence might mean. Say how you'd check it. “Not checked” is allowed.</li><li><strong>[HO] Hypothetical outcome.</strong> What could happen if the idea holds. Name the condition and how you'd measure it. Never put it in the results column.</li></ul>
+    <p>Label each claim. Add row IDs and a limit to each finding. In a <strong>Hypothetical example</strong>, <strong>[O, simulated]</strong> is not real evidence. Leave [F] out if there isn't one.</p>
+  </div>
+</details>
+
+<aside class="callout" aria-label="note"><p><strong>AEO is not a trick, and it is not a guarantee.</strong>Google's own guidance says its AI features are built on the Search index and ordinary ranking systems, and that many AEO/GEO "hacks" are not effective for Google Search. That does not make answer work pointless. It makes it narrower than the sales pages claim.</p></aside>
+
+<section class="frame card" aria-labelledby="fb-05">
+  <h2 id="fb-05">Before you start</h2>
+  <p class="phase-line">Phase 4 · Test. The one assignment: Run one documented AI visibility experiment. <a href="homework.html#phase-4">see it on the practice page</a>.</p>
+  <dl>
+    <dt>prerequisites</dt><dd>Modules 01–04. You need a chosen business, a research question, and three findings. Without a finding to test, an AEO experiment has nothing to be about.</dd>
+    <dt>what you'll be able to do</dt><dd>Decide whether answer-engine testing is the right method for a problem, and say exactly what a test can and cannot establish.</dd>
+    <dt>why a business cares</dt><dd>If buyers ask questions in AI tools, the answer a tool gives is part of the buying path. A wrong or missing answer is a fact about that path — not a verdict on the business.</dd>
+    <dt>your step on the assignment</dt><dd>Write a half-page method memo: the question, why AEO fits, what you will observe, what you will not claim. Then build the prompts.</dd>
+    <dt>the three colours</dt><dd>Green, yellow and red AI use are set out on the <a href="homework.html#colours">practice page</a>.</dd>
+  </dl>
+</section>
+
+<section class="topic"><h2>1 · What you'll be able to do</h2><div class="prose">
+<p>Explain AEO in plain words, choose it only when it fits the question, and describe the four things a documented run can actually observe. You will also be able to say, without hedging, when it is not useful.</p>
+</div></section>
+
+<section class="topic"><h2>2 · The plain version</h2><div class="prose">
+<p><strong>Answer-engine optimization</strong> is the practice of making a business's public information easy for an AI-mediated answer to find, quote and check. That is the whole of it. It is not a secret file, a magic tag or a promise that a model will name the business.</p>
+<p>Google describes its generative features — AI Overviews and AI Mode — as using retrieval-augmented generation and query fan-out over the core Search index <strong><span class="tag">F</span></strong> (S-01). In plain terms: the model rewrites the question into several related searches, retrieves pages, and writes an answer with links. It also says there is no special optimization for these features beyond foundational SEO and useful content, and that terms like AEO and GEO are often attached to hacks that do not work.</p>
+<p>So why study it? Because the <em>answer</em> is now part of the buying path. A buyer may read a generated summary before ever opening a page. If the summary is wrong, incomplete or silent on the thing that decides the purchase, that is worth knowing — and worth showing, carefully, with the exact question, engine and date.</p>
+</div></section>
+
+<section class="topic"><h2>3 · What AEO is not</h2><div class="prose">
+<ul>
+<li><strong>Not "getting cited".</strong> You can document what a run displayed. You cannot promise a citation, a position or a frequency.</li>
+<li><strong>Not ranking.</strong> AEO work is not a ranking factor and not a replacement for technical SEO.</li>
+<li><strong>Not a substitute for customer research.</strong> An AI answer is not a buyer. It is an output you observed.</li>
+<li><strong>Not universal.</strong> Google's documentation describes Google. Other engines document their own crawlers and behaviour, and their answers can differ.</li>
+<li><strong>Not a diagnosis.</strong> "The answer omits the price" is an observation. "The business is losing sales because of it" is a hypothesis you have not tested.</li>
+</ul>
+</div></section>
+
+<section class="topic"><h2>4 · The four things a run can observe</h2><div class="prose">
+<div class="table-wrap">
+<table>
+<caption>define each measure before you run anything</caption>
+<thead><tr><th>Measure</th><th>Definition</th><th>What it supports</th><th>What it does not</th></tr></thead>
+<tbody>
+<tr><td><strong>Presence</strong></td><td>Whether the business is named, mentioned among others, absent, or not applicable, in the captured answer.</td><td>"In this run, on this date, the business was not named."</td><td>How often it happens across all buyers or engines.</td></tr>
+<tr><td><strong>Accuracy</strong></td><td>Whether a specific claim in the answer is supported, partly supported, contradicted, or uncheckable against a named source.</td><td>"The answer said delivery takes 2 days; the shipping page says 5–7."</td><td>Why the error exists, or what it costs.</td></tr>
+<tr><td><strong>Citations</strong></td><td>The sources the answer displayed, recorded verbatim.</td><td>"The answer cited two review sites and not the business's own page."</td><td>That the engine ranks or trusts those sources above others in general.</td></tr>
+<tr><td><strong>Access</strong></td><td>Whether a public page can be reached, read and understood: crawl directives, rendered text, links, mobile and keyboard access.</td><td>"The pricing content is rendered only after a script that the crawler does not run."</td><td>That access caused the answer, or that a fix will change it.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Four prompts, two engines, two runs each, is sixteen rows. That is the assignment. It is a documented sample, not a survey.</p>
+</div></section>
+
+<section class="topic"><h2>5 · When AEO is not useful</h2><div class="prose">
+<p>This is the part most courses skip. If the question is not answer-shaped, or the business cannot change the page, an answer-engine test will produce a tidy report with nothing to act on.</p>
+<div class="table-wrap">
+<table>
+<caption>choose the method that fits the question</caption>
+<thead><tr><th>Situation</th><th>Better method</th><th>Why AEO fails here</th></tr></thead>
+<tbody>
+<tr><td>The problem is why customers leave after signing up.</td><td>Behavioural data, interviews, support tickets.</td><td>AI answers describe public information, not a customer's private experience.</td></tr>
+<tr><td>There is almost no public information.</td><td>Customer research or a strategy conversation.</td><td>Nothing to retrieve; the test documents absence, not a fix.</td></tr>
+<tr><td>The decision is made offline, by phone or referral.</td><td>Buyer interviews, sales-call review.</td><td>The buying path does not pass through an answer engine.</td></tr>
+<tr><td>The product needs trial or expert assessment.</td><td>Usability testing, expert review.</td><td>An answer cannot substitute for the experience.</td></tr>
+<tr><td>The business cannot edit the pages in scope.</td><td>Refer, or scope a different decision.</td><td>You would document a problem no one can fix.</td></tr>
+<tr><td>The question is regulated: legal, medical, financial.</td><td>A qualified professional.</td><td>You must not interpret or advise in those areas.</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section class="topic"><h2>6 · One worked example, with the reasoning</h2><div class="prose">
+<p><strong>Hypothetical example · online course.</strong> <strong><span class="tag">O, simulated</span></strong> Finding 03 says buyers cannot tell whether the course is live or recorded before paying.</p>
+<p><strong>Question:</strong> when a first-time buyer asks an AI tool whether the course is live or recorded, does the answer say, and is it right?</p>
+<p><strong>Why AEO fits:</strong> the question is public, answer-shaped, and the page can be changed. The answer is part of the buying path.</p>
+<p><strong>What a run can show:</strong> in two runs on two engines, the answer said "live cohort" once and "self-paced" once, neither citing the course page. That is a presence and accuracy observation with a date.</p>
+<p><strong>What it cannot show:</strong> that the inconsistency causes lost enrolments, or that a wording change fixes it. Those need a measurement plan and time.</p>
+<p><strong>If the finding had been "students drop out in week two":</strong> AEO would be the wrong method. The question is about private behaviour after purchase, not public answers. Use interviews and completion data.</p>
+</div></section>
+
+<section class="topic"><h2>7 · Same decision, another business</h2><div class="prose">
+<p><strong>Hypothetical examples · <span class="tag">H</span>.</strong> A roofer: "Does insurance cover this repair?" is answer-shaped, but the honest answer depends on the policy — the page can explain how to check, not whether it is covered. A SaaS tool: "Can I cancel anytime?" is answer-shaped and page-fixable. A creator membership: "What do I get for $9 a month?" is answer-shaped and page-fixable. A high-ticket consultancy: "What does an engagement cost?" may be deliberately private; the test documents that, and the recommendation may be to publish a range, not to chase a citation.</p>
+</div></section>
+
+<section class="topic"><h2>8 · Mistakes this page is trying to prevent</h2><div class="prose">
+<p><strong>Promising a mention.</strong> The fastest way to lose a client's trust when the next run changes.</p>
+<p><strong>Testing before defining the question.</strong> Four generic prompts produce sixteen rows of nothing.</p>
+<p><strong>Treating one run as a rate.</strong> Models vary by run, mode, locale and personalization. Two runs is a check, not a prevalence study.</p>
+<p><strong>Reading causation into an answer.</strong> An omission is not a lost sale.</p>
+<p><strong>Using AEO for a private-behaviour question.</strong> Wrong tool, tidy report, no decision.</p>
+<p><strong>Assuming one engine speaks for all.</strong> Google documents Google. Others differ.</p>
+</div></section>
+
+<section class="topic"><h2>9 · Guided practice, with feedback</h2><div class="prose">
+<p><strong>Try it (10 minutes).</strong> For each problem, choose the method and say why in one sentence.</p>
+<ol>
+<li>"Our checkout has a 70% drop-off and we don't know why."</li>
+<li>"Buyers ask AI whether we ship to Canada, and the answer is wrong."</li>
+<li>"Our renewal rate fell after a price increase."</li>
+</ol>
+<div class="practice-box">
+<h3>Worked answers</h3>
+<p><strong>1 —</strong> Not AEO. Behaviour inside checkout is private; use analytics and usability testing. <strong>2 —</strong> AEO fits: public, answer-shaped, page-fixable. <strong>3 —</strong> Not AEO. Renewal is private behaviour; use cohort data and interviews. AEO could test what the pricing page says, but that is a different question.</p>
+</div>
+<p>Now a weaker answer, and why it fails: <em>"All three could use an AI visibility audit to see what AI says about the business."</em> That is a method looking for a question. The report would be true and useless.</p>
+</div></section>
+
+<section class="topic"><h2>10 · Your turn</h2><div class="prose">
+<p>Write a <strong>half-page method memo</strong> for your chosen business. It is part of the Phase 4 assignment, not a new audit.</p>
+<ol>
+<li>The research question, in one sentence.</li>
+<li>Why an answer-engine test fits — or why another method does.</li>
+<li>The four measures you will record, with your definitions.</li>
+<li>What you will not claim, in one sentence.</li>
+<li>The pages in scope (up to three) and the engines (two).</li>
+</ol>
+<p>If the memo concludes AEO is the wrong method, that is a valid result. Write the method you would use instead and take it to the audit as a recommendation.</p>
+</div></section>
+
+<section class="topic"><h2>11 · Knowledge check, with the reasoning</h2><div class="prose">
+<details><summary>Can you promise a business will be named by an AI engine?</summary><p>No. You can document what a run displayed on a date. You cannot promise presence, position or frequency.</p></details>
+<details><summary>Google says there is no special AEO optimisation. Why study AEO at all?</summary><p>Because answers are part of the buying path, and clarity, accuracy and access are real things to check. The work is narrower than the hype: useful content, a clear structure, accurate claims, reachable pages.</p></details>
+<details><summary>A run shows the business absent from an answer. What do you know?</summary><p>That in this run, on this engine and date, it was not named. You do not know how often that happens, or why, or what it costs.</p></details>
+<details><summary>When is AEO the wrong method?</summary><p>When the question is about private behaviour, offline decisions, trial-based products, regulated advice, or pages nobody can change. Name the better method instead.</p></details>
+<details><summary>Why record the engine's mode and locale?</summary><p>Because answers change with them. Without those fields, the row cannot be repeated and the comparison is not fair.</p></details>
+</div></section>
+
+<section class="topic"><h2>12 · Completion rubric</h2><div class="prose">
+<p>Score 0/1/2. This contributes to the Phase 4 gate; the method memo and the experiment log are the evidence.</p>
+<div class="table-wrap">
+<table>
+<caption>gate 4 · method memo and experiment</caption>
+<thead><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><td><strong>Evidence integrity</strong></td><td>No definitions or captures.</td><td>Some fields; mode or locale missing.</td><td>Every row can be repeated; captures and sources recorded.</td></tr>
+<tr><td><strong>Reasoning</strong></td><td>Method chosen without a question.</td><td>Method fits loosely.</td><td>Method follows the question, with a stated alternative and a limit.</td></tr>
+<tr><td><strong>Commercial relevance</strong></td><td>No decision in view.</td><td>Generic "visibility" goal.</td><td>The answer matters to a named buying decision.</td></tr>
+<tr><td><strong>Feasibility</strong></td><td>Needs access or changes nobody has.</td><td>Scope broad but possible.</td><td>Pages, engines and changes are within reach.</td></tr>
+<tr><td><strong>Communication</strong></td><td>Jargon or no structure.</td><td>Readable but vague.</td><td>An owner could read the memo once and know what you will test and what you won't claim.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="scorekey">PASS: at least 8/10, no zero, and evidence integrity = 2.</p>
+</div></section>
+
+<section class="topic"><h2>Read only what you need</h2><div class="prose">
+<ul>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Google Search Central · AI optimization guide</a> — RAG, query fan-out, and Google's own statement that foundational SEO is the work. Google-specific; last updated 2 December 2026.</li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" rel="noopener">Google Search Central · Creating helpful content</a> — people-first content and what E-E-A-T is not.</li>
+<li><a href="https://schema.org/docs/gs.html" rel="noopener">Schema.org · Getting started</a> — what structured data is for. It makes no ranking or AI-placement claim.</li>
+</ul>
+</div></section>
+
+<section class="topic"><h2>Time, difficulty, AI boundaries and what to keep</h2><div class="prose">
+<p><strong>Time:</strong> 25 minutes to read and answer the check; 30 minutes for the method memo. Beginner-plus.</p>
+<p><strong>Green:</strong> explain a term; check your arithmetic; format a blank memo.</p>
+<p><strong>Yellow:</strong> summarise a public source you then open yourself; suggest candidate prompts you check against the evidence.</p>
+<p><strong>Red:</strong> decide the question, choose the method, run the prompts, read the answers, write the memo and the finding. Never let AI run the experiment or decide what an answer means.</p>
+<p><strong>Keep:</strong> the method memo, the definitions, the scope. They become the opening section of the experiment report.</p>
+</div></section>
+  </section>
+
+  <section class="hw-box">
+    <h2 class="eyebrow">so you actually learn it</h2>
+    <p>Phase 4 has one assignment: one documented experiment. Start with the method memo and the definitions. <a href="homework.html#phase-4">See the assignment and the gate</a>.</p>
+    <p>Optional rehearsal, 15 minutes: take a problem you have at home — a purchase you keep postponing — and write which method would actually tell you why. AEO is probably not it.</p>
+  </section>
+
+  <section class="notes">
+    <label for="note-p05">notes for this one</label>
+    <textarea id="note-p05" data-id="p05" rows="6" placeholder="the bit that clicked, the bit that didn't, the thing you want to try"></textarea>
+    <span class="saved" id="saved-p05" aria-live="polite"></span>
+  </section>
+
+  <nav class="mod-actions" aria-label="Lesson">
+    <a class="btn primary stop-first" href="module-06.html">next: 06 How AI decides what to say</a>
+    <a class="btn stop-first" href="module-04.html">back: 04</a>
+    <a class="btn stop-first" href="lessons.html">all the lessons</a>
+    <a class="btn stop-first" href="index.html">go home</a>
+  </nav>
+  <p class="mod-hint">leaving through these buttons stops the clock and saves the minutes.</p>
+</main>
+<footer class="site-foot">
+  <span class="sign">stay soft with me.</span>
+  <span class="foot-note">made for giselle — with love, spark</span>
+</footer>
+<script src="js/grove.js"></script>
+<script>Grove.modulePage("p05");</script>
+</body>
+</html>

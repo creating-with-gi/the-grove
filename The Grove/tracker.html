@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress — the grove</title>
+<meta name="description" content="Six phases, six gates, 17 pages. Your place, kept.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* tracker-only additions; site.css is shared and left alone */
+.now-grid{display:grid; gap:14px 22px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); margin:0}
+.now-grid div{margin:0}
+.now-grid dt{font-family:var(--label); font-size:16px; letter-spacing:.12em; text-transform:lowercase; color:var(--muted)}
+.now-grid dd{margin:2px 0 0; line-height:1.55}
+.now-next{font-size:1.15rem; line-height:1.6; margin:4px 0 16px}
+.now-next a{font-weight:700}
+.artifacts{list-style:none; padding:0; margin:6px 0 0; display:grid; gap:4px 18px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.artifacts li{font-size:17px; line-height:1.5}
+.upgrade{border:2px solid var(--gold); background:var(--board)}
+.upgrade h2{margin-top:0}
+.upgrade ol{padding-left:1.3em}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.55; cursor:not-allowed}
+.gate-row{background:var(--paper); border:1px solid var(--line); border-left-width:6px; border-radius:16px; padding:16px 18px}
+.gate-row[data-pass="yes"]{border-left-color:var(--moss)}
+.gate-row[data-pass="no"]{border-left-color:var(--now)}
+.gate-row h3{margin:0 0 4px; font-size:1.2rem}
+.gate-row .chk{color:var(--muted); font-size:17px; margin:0 0 10px}
+.gate-result{font-weight:700; margin:12px 0 0}
+.gate-result .why{font-weight:400; color:var(--muted)}
+.prior{font-family:var(--label); font-size:16px; letter-spacing:.08em; color:#7A452F; background:#FBF0E9; border:1px solid #E5C8B8; border-radius:8px; padding:2px 8px; display:inline-block}
+.earlier{font-size:16px; color:var(--muted); margin:10px 0 0}
+.crit{border:1px solid var(--line); border-radius:12px; padding:10px 14px 12px; margin:12px 0 0}
+.crit legend{font-family:var(--label); font-size:16px; letter-spacing:.1em; color:var(--muted); padding:0 6px}
+.field-grid textarea{width:100%; font-family:var(--body); font-size:17px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; min-height:70px; resize:vertical}
+.field-grid .wide{grid-column:1 / -1}
+.hint{display:block; font-size:15px; color:var(--muted); line-height:1.4; margin:2px 0 4px}
+.private-divider{border:0; border-top:3px double var(--muted); margin:48px auto 0; max-width:1080px}
+.private-note{font-weight:700}
+.io-msg{margin:12px 0 0; min-height:1.5em}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">skip to the page</a>
+<header class="site-head">
+  <a class="brand" href="index.html">the <em>Grove</em></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html">home</a>
+    <a href="lessons.html">lessons</a>
+    <a href="homework.html">practice</a>
+    <a href="tracker.html" aria-current="page">progress</a>
+  </nav>
+</header>
+<main id="main">
+
+<section class="block" id="upgrade" aria-labelledby="upgrade-h" hidden><div class="card upgrade">
+  <h2 id="upgrade-h">Save your old progress first</h2>
+  <p>The grove has a new way of keeping your progress. Before anything changes, save what you have now to a file on your device, so you can always go back to it.</p>
+  <ol>
+    <li><button class="btn primary" id="v2-backup" type="button">save my old progress to a file</button> <span class="label" id="v2-backup-state">not saved yet</span></li>
+    <li><button class="btn" id="v2-upgrade" type="button" disabled aria-describedby="v2-upgrade-why">upgrade my progress</button> <span class="label" id="v2-upgrade-why">available after you save the file</span></li>
+  </ol>
+  <p>What carries over: page ticks, notes, clock time, weekly hours, your pilot log and phase statuses. A finished old Module 01 is kept as <strong>prior work — not a gate pass</strong>, because that page was rewritten. Gates start empty: they are scored on the evidence, not on what was read. Your old saved copy stays in this browser too.</p>
+</div></section>
+
+<section class="block" aria-labelledby="now-h"><div class="card">
+<div id="warn" class="warn" role="alert">This browser is blocking saved progress. Keep the tab open, or try another browser. Nothing else is affected.</div>
+<p class="eyebrow">progress</p>
+<h1 class="page-title" id="now-h">Where you are</h1>
+<p class="now-next" id="now-next">Phase 1 · Understand. Next: <a href="module-00.html">read 00 · Start here</a></p>
+<dl class="now-grid">
+  <div><dt>current phase</dt><dd id="now-phase">Phase 1 · Understand</dd></div>
+  <div><dt>time for the next step</dt><dd id="now-est">about 15 min</dd></div>
+  <div><dt>left in this week's 10 hours</dt><dd id="now-left">10 h</dd></div>
+  <div><dt>competency · this gate</dt><dd id="now-comp">not marked yet · not scored yet</dd></div>
+  <div><dt>latest feedback</dt><dd id="now-fb">none yet</dd></div>
+  <div><dt>retry</dt><dd id="now-retry">none yet</dd></div>
+</dl>
+<h2 class="eyebrow" id="art-h" style="margin:18px 0 0">the six evidence artifacts</h2>
+<ul class="artifacts" id="artifacts" aria-labelledby="art-h"></ul>
+<p class="label" style="color:var(--muted); margin:14px 0 0">no streaks. no guilt. just your place, kept. <a href="#gates">how your work is checked</a></p>
+</div></section>
+
+<section class="block prose" aria-labelledby="gates-h" id="gates">
+<h2 id="gates-h">How your work is checked</h2>
+<p>Each phase ends with one gate. Reading the pages, ticking them or finishing a checklist never passes a gate. A gate passes only when you score the artifact on all five criteria, note the evidence you checked, and it reaches <strong>at least 8 of 10, with no zero, and evidence integrity at 2</strong>.</p>
+<p>Score each criterion <strong>0</strong> absent, <strong>1</strong> partial or assisted, <strong>2</strong> independent and defensible. Competency moves through <strong>Introduced → Guided → Independent → Demonstrated</strong>; you choose it, the page never awards it. Feedback names the error and why it matters. A retry uses a different small scenario, not the same one again.</p>
+</section>
+<section class="block" aria-label="Six gates">
+<div class="phase-rows" id="gate-rows"></div>
+</section>
+
+<section class="block" aria-labelledby="pages-h">
+<h2 id="pages-h">17 pages</h2>
+<p class="prose">Ticking a page means you read it. It is not a gate pass.</p>
+<ul class="tasklist pages" id="pages"></ul>
+</section>
+
+<section class="block" aria-labelledby="week-h"><div class="card">
+<h2 id="week-h">your week · 10 hours max</h2>
+<p class="prose">5 practice · 2 targeted learning · 2 market research and outreach · 1 content. Move hours if you need to; don&#x27;t add them. Log the time you actually spent. If you hit the ceiling, leave yourself a note and stop.</p>
+<div class="week" id="week"></div>
+<p>This week: <span class="sum" id="week-total">0</span> of 10 hours logged. <span id="week-note" aria-live="polite"></span></p>
+<p class="label" style="color:var(--muted)">clock time from the lesson pages: <span id="clock-total">0 h</span></p>
+</div></section>
+
+<section class="block">
+<div class="io">
+  <button class="btn" id="export" type="button">save my progress to a file</button>
+  <button class="btn" id="import" type="button">load my progress from a file</button>
+  <input type="file" id="importfile" accept="application/json,.json" hidden aria-label="progress file">
+</div>
+<p class="io-msg" id="io-msg" role="status" aria-live="polite"></p>
+<p style="margin-top:18px"><button class="btn ghost" id="reset" type="button">reset everything</button></p>
+</section>
+
+<hr class="private-divider" aria-hidden="true">
+<section class="block" aria-labelledby="pilot-h" id="pilot-section"><div class="card">
+<p class="eyebrow">private · not part of the audit</p>
+<h2 id="pilot-h">your pilot log</h2>
+<p class="private-note">Buyer signals are not the audit. Nothing here counts toward a gate, and a compliment, a meeting or a simulated sale is not paid demand.</p>
+<p class="prose">Log acquisition, delivery and follow-up time, fee quoted and collected, direct expenses, objections, buyer feedback, next step and follow-on demand. Keep compliments, a meeting, a request for scope, a written commitment and a payment separate. Track net before tax as collected fee minus direct expenses; divide by all hours for an effective rate and compare it with your own minimum. Keep taxes and other obligations separate. No sales yet? Write that, then decide what to test next. Begin paid work only after applicable self-employment and benefits reporting requirements are clarified and addressed. Keep client names and personal details out of this page.</p>
+<div class="pilot" id="pilot"></div>
+<p>Net before tax: <span class="sum" id="net">—</span> · effective rate: <span class="sum" id="rate">—</span> <span class="label" style="color:var(--muted)">saved in this browser only</span></p>
+</div></section>
+
+</main>
+<footer class="site-foot">
+  <span class="sign">stay soft with me.</span>
+  <span class="foot-note">made for giselle — with love, spark</span>
+</footer>
+<script src="js/grove.js"></script>
+<script>window.CHECKS = {"Understand": "can name buyer, fit and scope.", "Investigate": "can gather a traceable, ethical sample.", "Analyze": "can reproduce a count and defend three bounded findings.", "Test": "can repeat a baseline and distinguish output from cause.", "Solve": "can explain one action and its evidence without jargon.", "Validate": "can cost the pilot and read buyer signals without calling interest a sale."};</script>
+<script src="js/tracker.js"></script>
+</body>
+</html>

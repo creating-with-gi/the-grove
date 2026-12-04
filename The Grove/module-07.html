@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 — The four question types — the grove</title>
+<meta name="description" content="Four intent scaffolds, used to derive exact prompts from evidence and locked for one experiment only.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">skip to the page</a>
+<header class="site-head">
+  <a class="brand stop-first" href="index.html">the <em>Grove</em></a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="stop-first" href="index.html">home</a>
+    <a class="stop-first" href="lessons.html">lessons</a>
+    <a class="stop-first" href="homework.html">practice</a>
+    <a class="stop-first" href="tracker.html">progress</a>
+  </nav>
+</header>
+<main class="mod" id="main">
+  <section class="mod-head">
+    <p class="eyebrow">module 07 · phase 4 · test</p>
+    <h1>The four question types</h1>
+    <p class="mod-tag">Scaffolds for thinking, not a fixed set to reuse forever. Derive the prompt from the evidence, then lock it for one experiment.</p>
+    <p class="reading">one sitting · 12 parts · 25 minutes</p>
+  </section>
+
+  <section class="timer-wrap" aria-label="timer">
+    <div class="timer" id="timer" data-module="p07">
+      <div class="timer-left">
+        <span class="timer-label">time on this one</span>
+        <span class="timer-clock" id="clock" role="timer" aria-label="time on this page">00:00</span>
+      </div>
+      <div class="timer-actions">
+        <button class="btn primary" id="tstart" type="button">start the clock</button>
+        <button class="btn" id="tstop" type="button" hidden>stop &amp; log it</button>
+      </div>
+    </div>
+    <p class="timer-note" id="tnote" aria-live="polite">Nothing counted yet. Start when you actually start reading.</p>
+  </section>
+
+  <section class="mod-body">
+<details class="legend">
+  <summary><span class="legend-tags" aria-hidden="true"><span class="tag">F</span><span class="tag">O</span><span class="tag">H</span><span class="tag">HO</span></span> evidence legend · keep it where you can see it</summary>
+  <div class="legend-body">
+    <ul><li><strong>[F] Verified fact.</strong> Checked against an authoritative source for that exact claim. Save the source, date and scope.</li><li><strong>[O] Observed evidence.</strong> What you saw, heard or measured under stated conditions. A review records someone's account; an AI answer records what the run displayed. Neither verifies its claims.</li><li><strong>[H] Hypothesis.</strong> What you think the evidence might mean. Say how you'd check it. “Not checked” is allowed.</li><li><strong>[HO] Hypothetical outcome.</strong> What could happen if the idea holds. Name the condition and how you'd measure it. Never put it in the results column.</li></ul>
+    <p>Label each claim. Add row IDs and a limit to each finding. In a <strong>Hypothetical example</strong>, <strong>[O, simulated]</strong> is not real evidence. Leave [F] out if there isn't one.</p>
+  </div>
+</details>
+
+<aside class="callout" aria-label="note"><p><strong>Do not reuse four prompts on every business.</strong>The old course told you to write four questions once and use them forever. That produces generic prompts that find generic answers. Here the categories are scaffolds; the exact words come from this business's evidence.</p></aside>
+
+<section class="frame card" aria-labelledby="fb-07">
+  <h2 id="fb-07">Before you start</h2>
+  <p class="phase-line">Phase 4 · Test. The one assignment: Run one documented AI visibility experiment. <a href="homework.html#phase-4">see it on the practice page</a>.</p>
+  <dl>
+    <dt>prerequisites</dt><dd>Modules 05–06 and your three findings. Each prompt needs a finding behind it. If you cannot name the evidence, the prompt is a guess.</dd>
+    <dt>what you'll be able to do</dt><dd>Derive four exact prompts from customer evidence, explain which buying decision each one tests, and lock them for the length of one experiment.</dd>
+    <dt>why a business cares</dt><dd>The prompt is the test. A generic prompt measures the internet, not this business's buying path.</dd>
+    <dt>your step on the assignment</dt><dd>Fill a prompt card: prompt text, evidence IDs, question type, the decision it tests, and the version. Then freeze it.</dd>
+    <dt>the three colours</dt><dd>Green, yellow and red AI use are set out on the <a href="homework.html#colours">practice page</a>.</dd>
+  </dl>
+</section>
+
+<section class="topic"><h2>1 · What you'll be able to do</h2><div class="prose">
+<p>Turn a finding into a question a real buyer would type, keep four of them for one experiment, and explain why each one is in the set. You will also be able to say why a prompt changed the result, instead of blaming the engine.</p>
+</div></section>
+
+<section class="topic"><h2>2 · The plain version</h2><div class="prose">
+<p>The four categories are <strong>situation</strong>, <strong>product</strong>, <strong>comparison</strong> and <strong>brand</strong>. They describe the shape of a buying question, not a fixed script.</p>
+<ul>
+<li><strong>Situation:</strong> "I have this problem — what should I do?" The buyer is not yet shopping by name.</li>
+<li><strong>Product:</strong> "Does this kind of thing do X?" The buyer knows the category.</li>
+<li><strong>Comparison:</strong> "A or B for this need?" The buyer is choosing between options.</li>
+<li><strong>Brand:</strong> "Is [business] any good / does it do X?" The buyer knows the name.</li>
+</ul>
+<p>Four questions is enough for one experiment because each tests a different point on the path. More is not better; clearer is better.</p>
+</div></section>
+
+<section class="topic"><h2>3 · Derive the prompt from evidence</h2><div class="prose">
+<p>A prompt earns its place by pointing at a research-log row and a buying decision. Write the link in the card.</p>
+<div class="table-wrap">
+<table>
+<caption>category · evidence · prompt · decision</caption>
+<thead><tr><th>Type</th><th>Evidence behind it</th><th>Exact prompt (example)</th><th>Decision it tests</th></tr></thead>
+<tbody>
+<tr><td><strong>Situation</strong></td><td>R-04, R-11: buyers ask how to compare courses while working full time.</td><td>"What should I look for in an online course if I work full time?"</td><td>Whether the course appears when the buyer has not named a category yet.</td></tr>
+<tr><td><strong>Product</strong></td><td>R-01, R-06: live vs recorded and weekly time are unclear.</td><td>"Do online courses with live classes also work for people working full time?"</td><td>Whether the format is described accurately in an answer.</td></tr>
+<tr><td><strong>Comparison</strong></td><td>R-05: price/value comparisons recur.</td><td>"Compare a live cohort course with a self-paced course for a working adult."</td><td>Whether the trade-off is represented fairly.</td></tr>
+<tr><td><strong>Brand</strong></td><td>R-02, R-08: refund and support questions name the course.</td><td>"Does [course name] offer refunds if I can't attend the live sessions?"</td><td>Whether a specific policy is stated correctly.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Rules for the wording:</strong> use the buyer's words, not your category label. No leading ("why is [business] the best…"). No invented brand claims. No personal data. One question per prompt.</p>
+</div></section>
+
+<section class="topic"><h2>4 · Lock it for one experiment</h2><div class="prose">
+<p>Once the four prompts are written, they do not change until the experiment is finished. Same text, same engines, same mode, same locale, two runs each.</p>
+<p><strong>Version the set:</strong> `EXP-01 · prompts v1 · 2026-12-05`. If you must change a prompt, you start a new version and say why. You do not quietly edit the old rows.</p>
+<p><strong>Why:</strong> a changed prompt makes the before/after incomparable. The discipline is the point. It is also what lets another person repeat your run.</p>
+</div></section>
+
+<section class="topic"><h2>5 · One worked example, with the reasoning</h2><div class="prose">
+<p><strong>Hypothetical · <span class="tag">O, simulated</span>.</strong> A roofer's finding: buyers cannot tell whether insurance-covered repairs are handled differently.</p>
+<p><strong>Prompt (situation):</strong> "How do I choose a roofer when my insurance is involved?" — Evidence R-07, R-12. Tests whether the roofer appears before the buyer knows the category.</p>
+<p><strong>Prompt (brand):</strong> "Does [roofer] work with insurance claims?" — Evidence R-09. Tests whether a specific policy is stated.</p>
+<p><strong>What the pair can show:</strong> whether the business is present at two points, and whether the answer's claim about insurance matches the page.</p>
+<p><strong>What it cannot show:</strong> that presence at either point changes hiring. That needs a different study.</p>
+<p><strong>Why not "best roofer in [city]"?</strong> Because it is a different question, with a different intent, and it is not the finding.</p>
+</div></section>
+
+<section class="topic"><h2>6 · Same categories, another business</h2><div class="prose">
+<p><strong>Hypothetical examples · <span class="tag">H</span>.</strong> A SaaS tool: situation "how do small teams handle scheduling across time zones?", product "do scheduling tools sync with Google Calendar?", comparison "Calendly vs [tool] for a five-person team", brand "can [tool] cancel a plan anytime?". A creator membership: situation "how do I pick a paid community?", product "what should a paid membership include?", comparison "Patreon vs [creator]'s own membership", brand "what does [creator]'s membership include?".</p>
+</div></section>
+
+<section class="topic"><h2>7 · Mistakes this page is trying to prevent</h2><div class="prose">
+<p><strong>Four prompts forever.</strong> Generic by construction.</p>
+<p><strong>Leading prompts.</strong> "Why is X better?" measures nothing but flattery.</p>
+<p><strong>No evidence behind a prompt.</strong> You cannot defend the test.</p>
+<p><strong>Changing wording mid-run.</strong> The comparison dies.</p>
+<p><strong>One prompt for two ideas.</strong> Split it; one question per row.</p>
+<p><strong>Testing a category the business does not serve.</strong> A prompt about enterprise buyers for a solo-consultant offer is a different study.</p>
+</div></section>
+
+<section class="topic"><h2>8 · Guided practice, with feedback</h2><div class="prose">
+<p><strong>Try it (10 minutes).</strong> Critique these three prompts for a bookkeeping service. Which would you keep, and what would you change?</p>
+<ol>
+<li>"Best bookkeeper ever?"</li>
+<li>"How do I choose a bookkeeper for a small design studio?"</li>
+<li>"Why is [firm] the best choice for freelancers?"</li>
+</ol>
+<div class="practice-box">
+<h3>Worked answers</h3>
+<p><strong>1</strong> Cut. No intent, no evidence, and "best" invites a listicle. <strong>2</strong> Keep, if a research row shows design studios asking this. It is a real situation question. <strong>3</strong> Cut. Leading and assumes the answer. Rewrite as "Does [firm] work with freelancers?" if a finding supports it.</p>
+<p><strong>The test:</strong> would a real buyer type this without knowing your client? If not, it is your question, not theirs.</p>
+</div>
+</div></section>
+
+<section class="topic"><h2>9 · Your turn</h2><div class="prose">
+<p>Build the <strong>four-prompt card</strong> for your Phase 4 experiment. One page or one sheet row per prompt:</p>
+<ul>
+<li>exact prompt text;</li>
+<li>question type;</li>
+<li>research-log evidence IDs;</li>
+<li>the buying decision it tests;</li>
+<li>the page(s) it should surface;</li>
+<li>version and date.</li>
+</ul>
+<p>Then freeze it. The next lesson logs the runs.</p>
+</div></section>
+
+<section class="topic"><h2>10 · Knowledge check, with the reasoning</h2><div class="prose">
+<details><summary>Why not reuse the same four prompts for every business?</summary><p>Because the prompts stop being about this business's evidence. They become a generic test of the category, and the answers cannot support a decision.</p></details>
+<details><summary>What makes a prompt defensible?</summary><p>A named research row behind it, a named buying decision, and neutral wording a real buyer could type.</p></details>
+<details><summary>You realise prompt 3 is badly worded after run one. What do you do?</summary><p>Finish the experiment as version 1, then start version 2 with the corrected prompt and say why. Do not edit the old rows.</p></details>
+<details><summary>Is "best [category] in [city]" a good prompt?</summary><p>Only if the finding is about that choice. It invites a ranked list and tests a different intent from "can this business solve my problem".</p></details>
+<details><summary>How many prompts does one experiment need?</summary><p>Four, one per category, because each tests a different point on the path. More prompts add rows, not clarity.</p></details>
+</div></section>
+
+<section class="topic"><h2>11 · Completion rubric</h2><div class="prose">
+<p>Score 0/1/2. This contributes to the Phase 4 gate.</p>
+<div class="table-wrap">
+<table>
+<caption>gate 4 · the prompt set</caption>
+<thead><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><td><strong>Evidence integrity</strong></td><td>Prompts have no evidence link.</td><td>Some links; weak rows.</td><td>Every prompt cites rows and a decision; version and date recorded.</td></tr>
+<tr><td><strong>Reasoning</strong></td><td>Categories are labels only.</td><td>Types roughly fit.</td><td>Each type earns its place; the set covers the path without duplication.</td></tr>
+<tr><td><strong>Commercial relevance</strong></td><td>No buying decision.</td><td>Generic category test.</td><td>Each prompt maps to a decision the business could act on.</td></tr>
+<tr><td><strong>Feasibility</strong></td><td>Prompts need private data.</td><td>Some prompts are answerable.</td><td>All four are public, neutral and repeatable.</td></tr>
+<tr><td><strong>Communication</strong></td><td>Ambiguous wording.</td><td>Readable but loose.</td><td>Exact text, one question, no leading.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="scorekey">PASS: at least 8/10, no zero, and evidence integrity = 2.</p>
+<p><strong>Time:</strong> 25 minutes to read and critique the practice prompts; 30 minutes to build and freeze your set. Beginner-plus.</p>
+<p><strong>AI boundaries:</strong> green — explain a category, format a blank card. Yellow — suggest candidate wording you rewrite and check against evidence. Red — choose the prompts, decide the evidence link, freeze the version. Never let AI write the final prompt set unread.</p>
+<p><strong>Keep:</strong> the frozen prompt card. It is the method section of the experiment report.</p>
+</div></section>
+
+<section class="topic"><h2>Read only what you need</h2><div class="prose">
+<ul>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Google Search Central · AI optimization guide</a> — how queries fan out and why wording changes retrieval. Google-specific.</li>
+<li><a href="https://www.nngroup.com/articles/user-interviews/" rel="noopener">Nielsen Norman Group · User Interviews 101</a> — why you ask about real past behaviour rather than pitching a hypothetical.</li>
+</ul>
+</div></section>
+  </section>
+
+  <section class="hw-box">
+    <h2 class="eyebrow">so you actually learn it</h2>
+    <p>Phase 4 has one assignment: one documented experiment. The prompt card is its first page. <a href="homework.html#phase-4">See the assignment and the gate</a>.</p>
+    <p>Optional rehearsal, 15 minutes: take four prompts you have seen online for your industry and rewrite each in a buyer's words. Note which one you would actually type.</p>
+  </section>
+
+  <section class="notes">
+    <label for="note-p07">notes for this one</label>
+    <textarea id="note-p07" data-id="p07" rows="6" placeholder="the bit that clicked, the bit that didn't, the thing you want to try"></textarea>
+    <span class="saved" id="saved-p07" aria-live="polite"></span>
+  </section>
+
+  <nav class="mod-actions" aria-label="Lesson">
+    <a class="btn primary stop-first" href="module-08.html">next: 08 The prompt log</a>
+    <a class="btn stop-first" href="module-06.html">back: 06</a>
+    <a class="btn stop-first" href="lessons.html">all the lessons</a>
+    <a class="btn stop-first" href="index.html">go home</a>
+  </nav>
+  <p class="mod-hint">leaving through these buttons stops the clock and saves the minutes.</p>
+</main>
+<footer class="site-foot">
+  <span class="sign">stay soft with me.</span>
+  <span class="foot-note">made for giselle — with love, spark</span>
+</footer>
+<script src="js/grove.js"></script>
+<script>Grove.modulePage("p07");</script>
+</body>
+</html>
